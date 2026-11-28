@@ -95,23 +95,14 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtCodigo = new javax.swing.JTextField();
         lblNombre = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
-        txtNombre.setBackground(new java.awt.Color(251, 237, 197));
-        txtNombre.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        txtNombre.setForeground(new java.awt.Color(23, 20, 13));
         lblAnio = new javax.swing.JLabel();
         cboCategoria = new javax.swing.JComboBox<>();
         lblCategoria = new javax.swing.JLabel();
         txtAnio = new javax.swing.JTextField();
-        txtAnio.setBackground(new java.awt.Color(251, 237, 197));
-        txtAnio.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        txtAnio.setForeground(new java.awt.Color(23, 20, 13));
         lblPrecio = new javax.swing.JLabel();
         txtPrecio = new javax.swing.JTextField();
         lblStock = new javax.swing.JLabel();
         txtStock = new javax.swing.JTextField();
-        txtStock.setBackground(new java.awt.Color(251, 237, 197));
-        txtStock.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        txtStock.setForeground(new java.awt.Color(23, 20, 13));
         lblEstado = new javax.swing.JLabel();
         cboEstado = new javax.swing.JComboBox<>();
         btnBuscar = new javax.swing.JButton();
@@ -143,6 +134,10 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         lblNombre.setForeground(new java.awt.Color(252, 245, 224));
         lblNombre.setText("Nombre");
 
+        txtNombre.setBackground(new java.awt.Color(251, 237, 197));
+        txtNombre.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtNombre.setForeground(new java.awt.Color(23, 20, 13));
+
         lblAnio.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
         lblAnio.setForeground(new java.awt.Color(252, 245, 224));
         lblAnio.setText("Año de fabricación");
@@ -156,6 +151,10 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         lblCategoria.setForeground(new java.awt.Color(252, 245, 224));
         lblCategoria.setText("Categoría");
 
+        txtAnio.setBackground(new java.awt.Color(251, 237, 197));
+        txtAnio.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtAnio.setForeground(new java.awt.Color(23, 20, 13));
+
         lblPrecio.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
         lblPrecio.setForeground(new java.awt.Color(252, 245, 224));
         lblPrecio.setText("Precio base (S/)");
@@ -168,6 +167,10 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         lblStock.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
         lblStock.setForeground(new java.awt.Color(252, 245, 224));
         lblStock.setText("Stock");
+
+        txtStock.setBackground(new java.awt.Color(251, 237, 197));
+        txtStock.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtStock.setForeground(new java.awt.Color(23, 20, 13));
 
         lblEstado.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
         lblEstado.setForeground(new java.awt.Color(252, 245, 224));
@@ -258,15 +261,13 @@ public class VentanaJuguetes extends javax.swing.JFrame {
                                             .addComponent(lblCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                     .addComponent(lblPrecio))
                                 .addGap(37, 37, 37)
-                                .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(lblStock)
-                                    .addComponent(txtNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtNombre, javax.swing.GroupLayout.DEFAULT_SIZE, 198, Short.MAX_VALUE)
                                     .addComponent(lblNombre, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(lblAnio)
-                                    .addComponent(txtAnio, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(pnlContenidoLayout.createSequentialGroup()
-                                        .addGap(6, 6, 6)
-                                        .addComponent(txtStock, javax.swing.GroupLayout.PREFERRED_SIZE, 198, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                    .addComponent(txtAnio, javax.swing.GroupLayout.DEFAULT_SIZE, 198, Short.MAX_VALUE)
+                                    .addComponent(txtStock)))
                             .addComponent(cboEstado, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(pnlContenidoLayout.createSequentialGroup()
                                 .addGap(8, 8, 8)
@@ -278,21 +279,22 @@ public class VentanaJuguetes extends javax.swing.JFrame {
                                 .addGap(18, 18, 18)
                                 .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(pnlContenidoLayout.createSequentialGroup()
-                        .addGap(240, 240, 240)
-                        .addComponent(jLabel1))
-                    .addGroup(pnlContenidoLayout.createSequentialGroup()
                         .addGap(163, 163, 163)
                         .addComponent(btnVerJuguetes)
                         .addGap(18, 18, 18)
                         .addComponent(btnLimpiar)))
                 .addContainerGap(12, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlContenidoLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(108, 108, 108))
         );
         pnlContenidoLayout.setVerticalGroup(
             pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlContenidoLayout.createSequentialGroup()
-                .addGap(38, 38, 38)
+                .addGap(48, 48, 48)
                 .addComponent(jLabel1)
-                .addGap(28, 28, 28)
+                .addGap(18, 18, 18)
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCodigo)
                     .addComponent(lblNombre))
@@ -330,7 +332,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
                 .addGroup(pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnVerJuguetes)
                     .addComponent(btnLimpiar))
-                .addContainerGap(38, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         getContentPane().add(pnlContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 531, 573));

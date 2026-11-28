@@ -72,6 +72,9 @@ public class VentanaListaServicios extends javax.swing.JFrame {
 
         pnlContenido.setOpaque(false);
 
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        EstiloTablasRetro.aplicarBarras(jScrollPane1);
+
         tblServicios.setBackground(new java.awt.Color(25, 24, 22));
         tblServicios.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
         tblServicios.setForeground(new java.awt.Color(252, 245, 224));
@@ -80,7 +83,6 @@ public class VentanaListaServicios extends javax.swing.JFrame {
         tblServicios.setRowHeight(24);
         tblServicios.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tblServicios.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tblServicios);
         tblServicios.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -97,8 +99,7 @@ public class VentanaListaServicios extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(jScrollPane1);
+        EstiloTablasRetro.aplicarEncabezado(tblServicios);
         jScrollPane1.setViewportView(tblServicios);
 
         lblTitulo.setFont(new java.awt.Font("Poppins SemiBold", 0, 23)); // NOI18N
@@ -115,16 +116,16 @@ public class VentanaListaServicios extends javax.swing.JFrame {
                         .addGap(33, 33, 33)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 563, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlContenidoLayout.createSequentialGroup()
-                        .addGap(252, 252, 252)
+                        .addGap(174, 174, 174)
                         .addComponent(lblTitulo)))
                 .addContainerGap(51, Short.MAX_VALUE))
         );
         pnlContenidoLayout.setVerticalGroup(
             pnlContenidoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlContenidoLayout.createSequentialGroup()
-                .addContainerGap(51, Short.MAX_VALUE)
+                .addContainerGap(60, Short.MAX_VALUE)
                 .addComponent(lblTitulo)
-                .addGap(53, 53, 53)
+                .addGap(34, 34, 34)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(51, 51, 51))
         );
