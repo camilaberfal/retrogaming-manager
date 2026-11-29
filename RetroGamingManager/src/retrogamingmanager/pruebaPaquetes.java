@@ -35,8 +35,7 @@ public class pruebaPaquetes {
         gs.registrar(s2);
 
         // ABRIR LA VENTANA CON LOS PRODUCTOS
-        VentanaPaquetes ventana =
-                new VentanaPaquetes(gj, gs, gp);
+        VentanaPaquetes ventana = new VentanaPaquetes(gj, gs, gp);
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);

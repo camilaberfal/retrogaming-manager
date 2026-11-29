@@ -120,4 +120,38 @@ public class PaquetePromocional {
     }
     
     
+    public void quitarJuguete(int posicion) {
+
+        if (posicion < 0 || posicion >= contadorJuguetes) {
+            mensaje = "Posición de juguete no válida.";
+            return;
+        }
+
+        for (int i = posicion; i < contadorJuguetes - 1; i++) {
+            juguetes[i] = juguetes[i + 1];
+        }
+
+        juguetes[contadorJuguetes - 1] = null;
+        contadorJuguetes--;
+
+        mensaje = "Juguete quitado correctamente.";
+    }
+    
+    public void quitarServicio(int posicion) {
+
+        if (posicion < 0 || posicion >= contadorServicios) {
+            mensaje = "Posición de servicio no válida.";
+            return;
+        }
+
+        for (int i = posicion; i < contadorServicios - 1; i++) {
+            servicios[i] = servicios[i + 1];
+        }
+
+        servicios[contadorServicios - 1] = null;
+        contadorServicios--;
+
+        mensaje = "Servicio quitado correctamente.";
+    }
+    
 }

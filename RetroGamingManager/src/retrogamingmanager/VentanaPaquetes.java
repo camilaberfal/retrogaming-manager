@@ -18,6 +18,7 @@ public class VentanaPaquetes extends javax.swing.JFrame {
     private GestionServicios gestionServicios;
     private GestionPaquetes gestionPaquetes;
     private PaquetePromocional paqueteActual;
+    private String nombreOriginal = "";
     
     
     public VentanaPaquetes() {
@@ -101,7 +102,21 @@ public class VentanaPaquetes extends javax.swing.JFrame {
     }
     
     
-    
+    private void limpiarCampos() {
+
+        txtNombre.setText("");
+        txtPrecio.setText("");
+
+        cboJuguetes.setSelectedIndex(0);
+        cboServicios.setSelectedIndex(0);
+
+        paqueteActual = new PaquetePromocional("", 0);
+        nombreOriginal = "";
+
+        cargarTabla();
+
+        txtNombre.requestFocus();
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -185,13 +200,16 @@ public class VentanaPaquetes extends javax.swing.JFrame {
         btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
 
         btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
 
         btnModificar.setText("Modificar");
         btnModificar.addActionListener(this::btnModificarActionPerformed);
 
         btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
         btnVerPaquetes.setText("Ver paquetes");
         btnVerPaquetes.addActionListener(this::btnVerPaquetesActionPerformed);
@@ -299,19 +317,97 @@ public class VentanaPaquetes extends javax.swing.JFrame {
     }//GEN-LAST:event_cboServiciosActionPerformed
 
     private void btnQuitarComponenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarComponenteActionPerformed
-        // TODO add your handling code here:
+        int fila = tblComponentes.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar un componente de la tabla.");
+            return;
+        }
+
+        if (fila < paqueteActual.getContadorJuguetes()) {
+
+            paqueteActual.quitarJuguete(fila);
+
+        } else {
+
+            int posicion = fila - paqueteActual.getContadorJuguetes();
+
+            paqueteActual.quitarServicio(posicion);
+        }
+
+        JOptionPane.showMessageDialog(this,
+                paqueteActual.getMensaje());
+
+        cargarTabla();
     }//GEN-LAST:event_btnQuitarComponenteActionPerformed
 
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        // TODO add your handling code here:
+        String nombre = txtNombre.getText().trim();
+
+        if (nombre.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del paquete.");
+            txtNombre.requestFocus();
+            return;
+        }
+
+        try {
+            double precio = Double.parseDouble(txtPrecio.getText().trim());
+
+            paqueteActual.setNombre(nombre);
+            paqueteActual.setPrecioPromocional(precio);
+
+            int cantidadAnterior = gestionPaquetes.getContador();
+
+            gestionPaquetes.registrar(paqueteActual);
+
+            JOptionPane.showMessageDialog(this, gestionPaquetes.getMensaje());
+
+            if (gestionPaquetes.getContador() > cantidadAnterior) {
+                limpiarCampos();
+            }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingrese un precio promocional válido.");
+        }
+        
+        
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void btnVerPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerPaquetesActionPerformed
-        // TODO add your handling code here:
+        VentanaListaPaquetes ventana = new VentanaListaPaquetes(gestionPaquetes);
+        ventana.setVisible(true);
     }//GEN-LAST:event_btnVerPaquetesActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        // TODO add your handling code here:
+        if (nombreOriginal.equals("")) {
+            JOptionPane.showMessageDialog(this, "Primero debe buscar el paquete que desea modificar.");
+            return;
+        }
+
+        String nombreNuevo = txtNombre.getText().trim();
+
+        if (nombreNuevo.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del paquete.");
+            return;
+        }
+
+        try {
+            double precio = Double.parseDouble(txtPrecio.getText().trim());
+
+            paqueteActual.setNombre(nombreNuevo);
+            paqueteActual.setPrecioPromocional(precio);
+
+            gestionPaquetes.modificar(nombreOriginal, paqueteActual);
+
+            JOptionPane.showMessageDialog(this, gestionPaquetes.getMensaje());
+
+            if (gestionPaquetes.buscar(nombreNuevo) == paqueteActual) {
+                nombreOriginal = nombreNuevo;
+            }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingrese un precio promocional válido.");
+        }
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnAgregarJugueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarJugueteActionPerformed
@@ -350,6 +446,88 @@ public class VentanaPaquetes extends javax.swing.JFrame {
         cargarTabla();
         
     }//GEN-LAST:event_btnAgregarServicioActionPerformed
+
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        String nombre = txtNombre.getText().trim();
+
+        if (nombre.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debe ingresar el nombre del paquete.");
+            return;
+        }
+
+        PaquetePromocional encontrado = gestionPaquetes.buscar(nombre);
+
+        if (encontrado != null) {
+
+            txtNombre.setText(encontrado.getNombre());
+            txtPrecio.setText(String.valueOf(encontrado.getPrecioPromocional()));
+
+            PaquetePromocional copia = new PaquetePromocional(
+                    encontrado.getNombre(),
+                    encontrado.getPrecioPromocional());
+
+            for (int i = 0; i < encontrado.getContadorJuguetes(); i++) {
+                copia.agregarJuguete(encontrado.getJuguete(i));
+            }
+
+            for (int i = 0; i < encontrado.getContadorServicios(); i++) {
+                copia.agregarServicio(encontrado.getServicio(i));
+            }
+
+            paqueteActual = copia;
+            nombreOriginal = encontrado.getNombre();
+
+            cboJuguetes.setSelectedIndex(0);
+            cboServicios.setSelectedIndex(0);
+
+            cargarTabla();
+
+            JOptionPane.showMessageDialog(this, "Paquete encontrado correctamente.");
+
+        } else {
+            JOptionPane.showMessageDialog(this, "No se encontró el paquete.");
+        }
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        if (nombreOriginal.equals("")) {
+            JOptionPane.showMessageDialog(this, "Primero debe buscar el paquete que desea eliminar.");
+            return;
+        }
+
+        PaquetePromocional p = gestionPaquetes.buscar(nombreOriginal);
+
+        if (p == null) {
+            JOptionPane.showMessageDialog(this, "No se encontró el paquete.");
+            return;
+        }
+
+        String[] opciones = {"Sí", "No"};
+
+        int opcion = JOptionPane.showOptionDialog(this,
+                "¿Desea eliminar el paquete " + p.getNombre() + "?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                opciones,
+                opciones[1]);
+
+        if (opcion == 0) {
+
+            gestionPaquetes.eliminar(nombreOriginal);
+
+            JOptionPane.showMessageDialog(this, gestionPaquetes.getMensaje());
+
+            if (gestionPaquetes.buscar(nombreOriginal) == null) {
+                limpiarCampos();
+            }
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiarCampos();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
     /**
      * @param args the command line arguments
