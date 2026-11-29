@@ -8,6 +8,10 @@ package retrogamingmanager;
  *
  * @author LENOVO
  */
+
+import javax.swing.table.DefaultTableModel;
+import javax.swing.JOptionPane;
+
 public class VentanaNuevaOrden extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaNuevaOrden.class.getName());
@@ -15,10 +19,136 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
     /**
      * Creates new form VentanaNuevaOrden
      */
+    
+    private GestionJuguetes gestionJuguetes;
+    private GestionServicios gestionServicios;
+    private GestionPaquetes gestionPaquetes;
+    private GestionClientes gestionClientes;
+    private GestionOrdenVenta gestionOrdenVenta;
+    private DetalleVenta[] detalles = new DetalleVenta[100];
+    private int contadorDetalles = 0;
+    private String dniVendedor = "";
+
     public VentanaNuevaOrden() {
         initComponents();
     }
 
+    
+    public VentanaNuevaOrden(GestionJuguetes gj, GestionServicios gs, GestionPaquetes gp, GestionClientes gc, GestionOrdenVenta go) {
+        this();
+
+        gestionJuguetes = gj;
+        gestionServicios = gs;
+        gestionPaquetes = gp;
+        gestionClientes = gc;
+        gestionOrdenVenta = go;
+
+        cargarCombos();
+
+        txtNumeroOrden.setText(String.valueOf(gestionOrdenVenta.getContador() + 1));
+        txtTotal.setText("0.00");
+    }
+    
+    public VentanaNuevaOrden(GestionJuguetes gj, GestionServicios gs, GestionPaquetes gp, GestionClientes gc, GestionOrdenVenta go, String dniVendedor) {
+        this(gj, gs, gp, gc, go);
+        this.dniVendedor = dniVendedor;
+    }
+    
+    private void cargarCombos() {
+        cboTipoProducto.removeAllItems();
+
+        cboTipoProducto.addItem("Seleccione...");
+        cboTipoProducto.addItem("Juguete");
+        cboTipoProducto.addItem("Servicio");
+        cboTipoProducto.addItem("Paquete");
+
+        cboProducto.removeAllItems();
+        cboProducto.addItem("Seleccione...");
+    }
+    
+    private void cargarProductos() {
+        cboProducto.removeAllItems();
+        cboProducto.addItem("Seleccione...");
+
+        String tipo = (String) cboTipoProducto.getSelectedItem();
+
+        if (tipo == null) {
+            return;
+        }
+
+        if (tipo.equals("Juguete")) {
+            for (int i = 0; i < gestionJuguetes.getContador(); i++) {
+                Juguete j = gestionJuguetes.getJuguete(i);
+                cboProducto.addItem(j.getCodigo() + " - " + j.getNombre());
+            }
+
+        } else if (tipo.equals("Servicio")) {
+            for (int i = 0; i < gestionServicios.getContador(); i++) {
+                ServicioAdicional s = gestionServicios.getServicio(i);
+                cboProducto.addItem(s.getCodigo() + " - " + s.getNombre());
+            }
+        } else if (tipo.equals("Paquete")) {
+            for (int i = 0; i < gestionPaquetes.getContador(); i++) {
+                PaquetePromocional p = gestionPaquetes.getPaquete(i);
+                cboProducto.addItem(p.getNombre());
+            }
+        }
+    }
+    
+    
+    private void actualizarTabla() {
+
+        DefaultTableModel modelo = (DefaultTableModel) tblDetalleOrden.getModel();
+        modelo.setRowCount(0);
+        double total = 0;
+
+        for (int i = 0; i < contadorDetalles; i++) {
+            DetalleVenta d = detalles[i];
+
+            modelo.addRow(new Object[]{
+                d.getTipo(),
+                d.getCodigo(),
+                d.getNombre(),
+                d.getCantidad(),
+                d.getImporte()
+            });
+
+            total += d.getImporte();
+        }
+
+        txtTotal.setText(String.valueOf(FacturacionAutomatica.redondear(total)));
+    }
+    
+    private void limpiarCampos() {
+
+        txtDniCliente.setText("");
+
+        cboTipoOrden.setSelectedIndex(0);
+        cboTipoEntrega.setSelectedIndex(0);
+
+        txtFechaEntrega.setText("DD/MM/AAAA");
+        txtHoraEntrega.setText("HH:MM");
+
+        cboTipoProducto.setSelectedIndex(0);
+        cboProducto.setSelectedIndex(0);
+
+        txtCantidad.setText("");
+
+        for (int i = 0; i < contadorDetalles; i++) {
+            detalles[i] = null;
+        }
+
+        contadorDetalles = 0;
+
+        actualizarTabla();
+
+        if (gestionOrdenVenta != null) {
+            txtNumeroOrden.setText(String.valueOf(gestionOrdenVenta.getContador() + 1));
+        }
+
+        txtDniCliente.requestFocus();
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,28 +165,26 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         lblDniCliente = new javax.swing.JLabel();
         lblTipoOrden = new javax.swing.JLabel();
         lblTipoEntrega = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
+        lblFechaHora = new javax.swing.JLabel();
         txtFechaEntrega = new javax.swing.JTextField();
         txtHoraEntrega = new javax.swing.JTextField();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        cboJuguetes = new javax.swing.JComboBox<>();
-        btnAgregarJuguete = new javax.swing.JButton();
-        btnAgregarServicio = new javax.swing.JButton();
-        btnAgregarPaquete = new javax.swing.JButton();
+        lblAgregarProducto = new javax.swing.JLabel();
+        lblTipoProducto = new javax.swing.JLabel();
+        cboTipoProducto = new javax.swing.JComboBox<>();
+        btnAgregarProducto = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblDetalleOrden = new javax.swing.JTable();
         btnQuitarComponente = new javax.swing.JButton();
         btnRegistrarOrden = new javax.swing.JButton();
-        jButton6 = new javax.swing.JButton();
-        cboServicios = new javax.swing.JComboBox<>();
-        cboPaquetes = new javax.swing.JComboBox<>();
+        btnLimpiar = new javax.swing.JButton();
+        cboProducto = new javax.swing.JComboBox<>();
         cboTipoOrden = new javax.swing.JComboBox<>();
         cboTipoEntrega = new javax.swing.JComboBox<>();
         txtCantidad = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        lblCantidad = new javax.swing.JLabel();
+        lblTotal = new javax.swing.JLabel();
         txtTotal = new javax.swing.JTextField();
+        lblSelleccionarProducto = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -73,28 +201,23 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
 
         lblTipoEntrega.setText("Tipo de entrega");
 
-        jLabel5.setText("Fecha y hora de entrega");
+        lblFechaHora.setText("Fecha y hora de entrega");
 
         txtFechaEntrega.setText("DD/MM/AAAA");
 
         txtHoraEntrega.setText("HH:MM");
         txtHoraEntrega.addActionListener(this::txtHoraEntregaActionPerformed);
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jLabel6.setText("Agregar productos a la orden");
+        lblAgregarProducto.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblAgregarProducto.setText("Agregar productos a la orden");
 
-        jLabel7.setText("Juguete / Servicio / Paquete");
+        lblTipoProducto.setText("Tipo de producto");
 
-        cboJuguetes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione..." }));
-        cboJuguetes.addActionListener(this::cboJuguetesActionPerformed);
+        cboTipoProducto.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione..." }));
+        cboTipoProducto.addActionListener(this::cboTipoProductoActionPerformed);
 
-        btnAgregarJuguete.setText("Agregar Juguete");
-
-        btnAgregarServicio.setText("Agregar servicio");
-        btnAgregarServicio.addActionListener(this::btnAgregarServicioActionPerformed);
-
-        btnAgregarPaquete.setText("Agregar paquete");
-        btnAgregarPaquete.addActionListener(this::btnAgregarPaqueteActionPerformed);
+        btnAgregarProducto.setText("Agregar producto");
+        btnAgregarProducto.addActionListener(this::btnAgregarProductoActionPerformed);
 
         tblDetalleOrden.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -118,15 +241,13 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         btnQuitarComponente.addActionListener(this::btnQuitarComponenteActionPerformed);
 
         btnRegistrarOrden.setText("Registrar orden");
+        btnRegistrarOrden.addActionListener(this::btnRegistrarOrdenActionPerformed);
 
-        jButton6.setText("Limpiar");
-        jButton6.addActionListener(this::jButton6ActionPerformed);
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
-        cboServicios.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione..." }));
-        cboServicios.addActionListener(this::cboServiciosActionPerformed);
-
-        cboPaquetes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione..." }));
-        cboPaquetes.addActionListener(this::cboPaquetesActionPerformed);
+        cboProducto.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione..." }));
+        cboProducto.addActionListener(this::cboProductoActionPerformed);
 
         cboTipoOrden.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione...", "Venta", "Apartado" }));
 
@@ -134,83 +255,84 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
 
         txtCantidad.addActionListener(this::txtCantidadActionPerformed);
 
-        jLabel1.setText("Cantidad");
+        lblCantidad.setText("Cantidad");
 
-        jLabel2.setText("Total (S/):");
+        lblTotal.setText("Total (S/):");
 
         txtTotal.setEditable(false);
+
+        lblSelleccionarProducto.setText("Seleccionar producto");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(130, 130, 130)
-                        .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addComponent(btnQuitarComponente)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 0, Short.MAX_VALUE)
-                                .addComponent(cboJuguetes, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(cboServicios, javax.swing.GroupLayout.PREFERRED_SIZE, 161, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(cboPaquetes, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(txtFechaEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGap(18, 18, 18)
-                                        .addComponent(txtHoraEntrega))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                .addGroup(layout.createSequentialGroup()
-                                                    .addComponent(btnAgregarJuguete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                                    .addComponent(btnAgregarServicio, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                                    .addComponent(btnAgregarPaquete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                                .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 510, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(layout.createSequentialGroup()
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                .addComponent(lblNumeroOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(txtNumeroOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGap(30, 30, 30)
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                .addComponent(lblDniCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(txtDniCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                .addComponent(lblTipoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(cboTipoOrden, 0, 240, Short.MAX_VALUE))
-                                            .addGap(30, 30, 30)
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                .addComponent(lblTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addComponent(cboTipoEntrega, 0, 240, Short.MAX_VALUE)))))
-                                .addGap(0, 0, Short.MAX_VALUE)))))
-                .addContainerGap(42, Short.MAX_VALUE))
+                .addGap(130, 130, 130)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(171, 171, 171)
                 .addComponent(btnRegistrarOrden)
                 .addGap(18, 18, 18)
-                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btnLimpiar, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtCantidad)
+                            .addComponent(btnAgregarProducto, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jScrollPane1)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnQuitarComponente)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(lblTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(txtFechaEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtHoraEntrega))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblNumeroOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtNumeroOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(30, 30, 30)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblDniCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(txtDniCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(cboTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(30, 30, 30)
+                                        .addComponent(cboProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(lblTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(lblSelleccionarProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(107, 107, 107))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblAgregarProducto, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(lblTipoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addComponent(cboTipoOrden, 0, 240, Short.MAX_VALUE))
+                                            .addComponent(lblFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(30, 30, 30)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(lblTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(cboTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addGap(42, 42, 42))))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -234,40 +356,38 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                     .addComponent(cboTipoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cboTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26)
-                .addComponent(jLabel5)
+                .addComponent(lblFechaHora)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtFechaEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtHoraEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(27, 27, 27)
-                .addComponent(jLabel6)
+                .addComponent(lblAgregarProducto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel7)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTipoProducto)
+                    .addComponent(lblSelleccionarProducto))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cboJuguetes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cboServicios, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cboPaquetes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cboTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cboProducto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel1)
+                .addComponent(lblCantidad)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnAgregarJuguete)
-                    .addComponent(btnAgregarServicio)
-                    .addComponent(btnAgregarPaquete))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addComponent(btnAgregarProducto)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnQuitarComponente)
-                    .addComponent(jLabel2)
+                    .addComponent(lblTotal)
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(42, 42, 42)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRegistrarOrden)
-                    .addComponent(jButton6))
+                    .addComponent(btnLimpiar))
                 .addGap(38, 38, 38))
         );
 
@@ -278,37 +398,218 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtHoraEntregaActionPerformed
 
-    private void btnAgregarServicioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarServicioActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAgregarServicioActionPerformed
-
-    private void btnAgregarPaqueteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarPaqueteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnAgregarPaqueteActionPerformed
-
     private void btnQuitarComponenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarComponenteActionPerformed
-        // TODO add your handling code here:
+        int fila = tblDetalleOrden.getSelectedRow();
+
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar un producto de la tabla.");
+            return;
+        }
+
+        for (int i = fila; i < contadorDetalles - 1; i++) {
+            detalles[i] = detalles[i + 1];
+        }
+
+        detalles[contadorDetalles - 1] = null;
+        contadorDetalles--;
+
+        actualizarTabla();
+
+        JOptionPane.showMessageDialog(this, "Producto quitado correctamente.");
     }//GEN-LAST:event_btnQuitarComponenteActionPerformed
 
-    private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton6ActionPerformed
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiarCampos();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
 
-    private void cboServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboServiciosActionPerformed
+    private void cboProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboProductoActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_cboServiciosActionPerformed
-
-    private void cboPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboPaquetesActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboPaquetesActionPerformed
+    }//GEN-LAST:event_cboProductoActionPerformed
 
     private void txtCantidadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCantidadActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtCantidadActionPerformed
 
-    private void cboJuguetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboJuguetesActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cboJuguetesActionPerformed
+    private void cboTipoProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboTipoProductoActionPerformed
+        if (gestionJuguetes != null && gestionServicios != null && gestionPaquetes != null) {
+            cargarProductos();
+        }
+    }//GEN-LAST:event_cboTipoProductoActionPerformed
+
+    private void btnAgregarProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarProductoActionPerformed
+        String tipo = (String) cboTipoProducto.getSelectedItem();
+        int posicion = cboProducto.getSelectedIndex();
+
+        if (tipo == null || tipo.equals("Seleccione...")) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar el tipo de producto.");
+            return;
+        }
+
+        if (posicion <= 0) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar un producto.");
+            return;
+        }
+
+        try {
+            int cantidad = Integer.parseInt(
+                    txtCantidad.getText().trim());
+
+            if (cantidad <= 0) {
+                JOptionPane.showMessageDialog(this, "La cantidad debe ser mayor a cero.");
+                return;
+            }
+
+            String codigo = "";
+            String nombre = "";
+            String categoria = "Sin categoría";
+            double precio = 0;
+
+            if (tipo.equals("Juguete")) {
+                Juguete j = gestionJuguetes.getJuguete(posicion - 1);
+
+                if (!j.getEstado().equals("Disponible")) {
+                    JOptionPane.showMessageDialog(this, "El juguete no está disponible.");
+                    return;
+                }
+
+                if (cantidad > j.getStock()) {
+                    JOptionPane.showMessageDialog(this, "Stock insuficiente del juguete.");
+                    return;
+                }
+
+                codigo = j.getCodigo();
+                nombre = j.getNombre();
+                precio = j.calcularPrecioVenta();
+                categoria = j.getCategoria();
+
+            } else if (tipo.equals("Servicio")) {
+
+                ServicioAdicional s = gestionServicios.getServicio(posicion - 1);
+
+                if (cantidad > s.getStock()) {
+                    JOptionPane.showMessageDialog(this, "Stock insuficiente del servicio.");
+                    return;
+                }
+
+                codigo = s.getCodigo();
+                nombre = s.getNombre();
+                precio = s.getPrecioUnitario();
+
+            } else if (tipo.equals("Paquete")) {
+
+                PaquetePromocional p = gestionPaquetes.getPaquete(posicion - 1);
+
+                codigo = p.getNombre();
+                nombre = p.getNombre();
+                precio = p.getPrecioPromocional();
+            }
+
+
+            for (int i = 0; i < contadorDetalles; i++) {
+                if (detalles[i].getTipo().equals(tipo) && detalles[i].getCodigo().equals(codigo)) {
+                    JOptionPane.showMessageDialog(this, "El producto ya está agregado a la orden.");
+                    return;
+                }
+            }
+
+            if (contadorDetalles >= detalles.length) {
+                JOptionPane.showMessageDialog(this, "No se pueden agregar más productos.");
+                return;
+            }
+
+            DetalleVenta detalle = new DetalleVenta(tipo, codigo, nombre, precio, cantidad, categoria);
+
+            detalles[contadorDetalles] = detalle;
+            contadorDetalles++;
+
+            actualizarTabla();
+
+            cboProducto.setSelectedIndex(0);
+            txtCantidad.setText("");
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Ingrese una cantidad válida.");
+        }
+    }//GEN-LAST:event_btnAgregarProductoActionPerformed
+
+    private void btnRegistrarOrdenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarOrdenActionPerformed
+        String dniCliente = txtDniCliente.getText().trim();
+
+        String tipoOrden = (String) cboTipoOrden.getSelectedItem();
+
+        String tipoEntrega = (String) cboTipoEntrega.getSelectedItem();
+
+        if (dniCliente.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Debe ingresar el DNI del cliente.");
+            return;
+        }
+
+        if (tipoOrden.equals("Seleccione...")) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar el tipo de orden.");
+            return;
+        }
+
+        if (tipoEntrega.equals("Seleccione...")) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar el tipo de entrega.");
+            return;
+        }
+
+        try {
+
+            String[] partesFecha = txtFechaEntrega.getText().trim().split("/");
+
+            String[] partesHora = txtHoraEntrega.getText().trim().split(":");
+
+            if (partesFecha.length != 3 || partesHora.length != 2) {
+                JOptionPane.showMessageDialog(this, "Ingrese fecha DD/MM/AAAA y hora HH:MM.");
+                return;
+            }
+
+            int dia = Integer.parseInt(partesFecha[0]);
+            int mes = Integer.parseInt(partesFecha[1]);
+            int anio = Integer.parseInt(partesFecha[2]);
+
+            int hora = Integer.parseInt(partesHora[0]);
+            int minuto = Integer.parseInt(partesHora[1]);
+
+            Fecha fechaEntrega = new Fecha(anio, mes, dia);
+            Hora horaEntrega = new Hora(hora, minuto);
+
+ 
+            DetalleVenta[] productos = new DetalleVenta[contadorDetalles];
+
+            for (int i = 0; i < contadorDetalles; i++) {
+                productos[i] = detalles[i];
+            }
+
+            double total = Double.parseDouble(txtTotal.getText().trim());
+
+            int cantidadAnterior = gestionOrdenVenta.getContador();
+
+            String mensaje = gestionOrdenVenta.crearOrden(
+                    total,
+                    fechaEntrega,
+                    horaEntrega,
+                    dniVendedor,
+                    dniCliente,
+                    productos,
+                    tipoOrden,
+                    tipoEntrega);
+
+            JOptionPane.showMessageDialog(this, mensaje);
+
+
+            if (gestionOrdenVenta.getContador() > cantidadAnterior) {
+                limpiarCampos();
+            }
+
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "La fecha, hora o total contienen valores inválidos.");
+
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }//GEN-LAST:event_btnRegistrarOrdenActionPerformed
 
     /**
      * @param args the command line arguments
@@ -336,28 +637,26 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAgregarJuguete;
-    private javax.swing.JButton btnAgregarPaquete;
-    private javax.swing.JButton btnAgregarServicio;
+    private javax.swing.JButton btnAgregarProducto;
+    private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnQuitarComponente;
     private javax.swing.JButton btnRegistrarOrden;
-    private javax.swing.JComboBox<String> cboJuguetes;
-    private javax.swing.JComboBox<String> cboPaquetes;
-    private javax.swing.JComboBox<String> cboServicios;
+    private javax.swing.JComboBox<String> cboProducto;
     private javax.swing.JComboBox<String> cboTipoEntrega;
     private javax.swing.JComboBox<String> cboTipoOrden;
-    private javax.swing.JButton jButton6;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
+    private javax.swing.JComboBox<String> cboTipoProducto;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblAgregarProducto;
+    private javax.swing.JLabel lblCantidad;
     private javax.swing.JLabel lblDniCliente;
+    private javax.swing.JLabel lblFechaHora;
     private javax.swing.JLabel lblNumeroOrden;
+    private javax.swing.JLabel lblSelleccionarProducto;
     private javax.swing.JLabel lblTipoEntrega;
     private javax.swing.JLabel lblTipoOrden;
+    private javax.swing.JLabel lblTipoProducto;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblTotal;
     private javax.swing.JTable tblDetalleOrden;
     private javax.swing.JTextField txtCantidad;
     private javax.swing.JTextField txtDniCliente;

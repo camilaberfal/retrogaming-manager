@@ -34,11 +34,28 @@ public class pruebaPaquetes {
         gs.registrar(s1);
         gs.registrar(s2);
 
-        // ABRIR LA VENTANA CON LOS PRODUCTOS
-        VentanaPaquetes ventana = new VentanaPaquetes(gj, gs, gp);
+        GestionClientes gc = new GestionClientes();
+
+        GestionOrdenVenta go = new GestionOrdenVenta(
+                gj, gs, gp, gc);
+
+        PaquetePromocional paquetePrueba = new PaquetePromocional("Kit Retro Gamer", 400);
+
+        paquetePrueba.agregarJuguete(gj.getJuguete(0));
+        paquetePrueba.agregarServicio(gs.getServicio(0));
+
+        gp.registrar(paquetePrueba);
+
+        System.out.println(gp.getMensaje());
+        
+        
+        VentanaNuevaOrden ventana = new VentanaNuevaOrden(gj, gs, gp, gc, go, "87654321");
 
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
+        
+        
+
     }
     
 }

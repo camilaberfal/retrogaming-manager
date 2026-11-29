@@ -1,4 +1,5 @@
-// modelo provisional hasta integrar las órdenes y el catálogo de la parte 2
+
+
 package retrogamingmanager;
 
 public class OrdenVenta {
@@ -6,6 +7,8 @@ public class OrdenVenta {
     private final double total;
     private final Fecha fechaEntrega;
     private final Hora horaEntrega;
+    private String tipoOrden = "Venta";
+    private String tipoEntrega = "Tienda";
     private String estado = "Pendiente";
     private String estadoJuguetes = "Disponible";
     private double adelanto;
@@ -17,23 +20,70 @@ public class OrdenVenta {
     private Fecha fechaFinalizacion;
 
     public OrdenVenta(int numero, double total, Fecha fechaEntrega, Hora horaEntrega) {
-        if (numero < 1 || !Double.isFinite(total) || total <= 0) {
-            throw new IllegalArgumentException("El número y el total deben ser válidos.");
+        if (numero < 1) {
+            throw new IllegalArgumentException(
+                    "El número de orden debe ser mayor a cero.");
         }
+
+        if (!Double.isFinite(total) || total <= 0) {
+            throw new IllegalArgumentException(
+                    "El total debe ser mayor a cero y válido.");
+        }
+
+        if (fechaEntrega == null) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar una fecha de entrega.");
+        }
+
+        if (horaEntrega == null) {
+            throw new IllegalArgumentException(
+                    "Debe ingresar una hora de entrega.");
+        }
+
         this.numero = numero;
         this.total = total;
         this.fechaEntrega = fechaEntrega;
         this.horaEntrega = horaEntrega;
     }
+    
+    public OrdenVenta(int numero, double total, Fecha fechaEntrega, Hora horaEntrega, String tipoOrden, String tipoEntrega) {
+        this(numero, total, fechaEntrega, horaEntrega);
+
+        if (tipoOrden == null || (!tipoOrden.equals("Venta") && !tipoOrden.equals("Apartado"))) {
+            throw new IllegalArgumentException("El tipo de orden no es válido.");
+        }
+
+        if (tipoEntrega == null || (!tipoEntrega.equals("Tienda") && !tipoEntrega.equals("Delivery"))) {
+            throw new IllegalArgumentException("El tipo de entrega no es válido.");
+        }
+
+        this.tipoOrden = tipoOrden;
+        this.tipoEntrega = tipoEntrega;
+    }
+    
 
     public int getNumero() {
         return numero;
     }
+    
+    public String getTipoOrden() {
+        return tipoOrden;
+    }
+
+    public String getTipoEntrega() {
+        return tipoEntrega;
+    }
+
 
     void registrarDatosDeVenta(String dniVendedor, String dniCliente, DetalleVenta[] detalles) {
         this.dniVendedor = dniVendedor;
         this.dniCliente = dniCliente;
-        this.detalles = detalles.clone();
+
+        if (detalles == null) {
+            this.detalles = new DetalleVenta[0];
+        } else {
+            this.detalles = detalles.clone();
+        }
     }
 
     public String getDniVendedor() {
