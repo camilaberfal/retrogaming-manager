@@ -30,14 +30,10 @@ public class ClasePrincipal {
 
         mostrarSiHayError(gc.registrar(new ClienteRegular("70000001", "Carlos", "Mendoza", "987654321", "carlos@mail.com")));
         mostrarSiHayError(gc.registrar(new ClienteRegular("70000002", "Lucia", "Paredes", "987654322", "lucia@mail.com")));
-        mostrarSiHayError(gc.registrar(new ClienteRegular("70000003", "Jorge", "Salas", "987654323", "jorge@mail.com")));
+        ClienteRegular jorge = new ClienteRegular("70000003", "Jorge", "Salas", "987654323", "jorge@mail.com");
+        jorge.setComprasFinalizadas(4);
+        mostrarSiHayError(gc.registrar(jorge));
         mostrarSiHayError(gc.registrar(new ClienteFrecuente("70000004", "Marta", "Rojas", "987654324", "marta@mail.com")));
-
-        // Jorge queda con 4 compras: con una más pasa a Coleccionista Frecuente
-        for (int i = 0; i < 4; i++) {
-            gc.registrarCompraFinalizada("70000003");
-        }
-
     }
 
     private void cargarCatalogoDePrueba(GestionJuguetes juguetes, GestionServicios servicios,

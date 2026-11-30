@@ -47,6 +47,7 @@ public class VentanaListaServicios extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
         pnlContenido = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblServicios = new javax.swing.JTable();
@@ -57,13 +58,28 @@ public class VentanaListaServicios extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 561, 110, 28));
+
         pnlContenido.setOpaque(false);
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
 
         tblServicios.setBackground(new java.awt.Color(25, 24, 22));
         tblServicios.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tblServicios.setForeground(new java.awt.Color(252, 245, 224));
+        tblServicios.setForeground(new java.awt.Color(255, 255, 255));
         tblServicios.setFillsViewportHeight(true);
         tblServicios.setGridColor(new java.awt.Color(57, 49, 38));
         tblServicios.setRowHeight(24);
@@ -85,10 +101,13 @@ public class VentanaListaServicios extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblServicios.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblServicios.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblServicios.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         jScrollPane1.setViewportView(tblServicios);
 
         lblTitulo.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(252, 245, 224));
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("SERVICIOS REGISTRADOS");
 
         javax.swing.GroupLayout pnlContenidoLayout = new javax.swing.GroupLayout(pnlContenido);
@@ -123,7 +142,12 @@ public class VentanaListaServicios extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblTitulo;

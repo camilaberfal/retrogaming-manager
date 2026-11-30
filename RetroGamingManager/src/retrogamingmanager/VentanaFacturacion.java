@@ -49,7 +49,7 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         txtResumen.setEditable(false);
         txtResumen.setBackground(new java.awt.Color(25, 24, 22));
         txtResumen.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        txtResumen.setForeground(new java.awt.Color(252, 245, 224));
+        txtResumen.setForeground(new java.awt.Color(255, 255, 255));
         txtResumen.setSelectionColor(new java.awt.Color(253, 216, 24));
         txtResumen.setSelectedTextColor(new java.awt.Color(23, 20, 13));
         btnBoleta = new javax.swing.JRadioButton();
@@ -77,6 +77,8 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         btnEmitir = new javax.swing.JButton();
         btnCerrar = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
+        txtRuc.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtRazonSocial.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         setTitle("Facturación");
         setResizable(false);
@@ -85,7 +87,7 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         pnlContenido.setOpaque(false);
 
         lblTitulo.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(252, 245, 224));
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Facturación automática");
 
@@ -94,7 +96,7 @@ public class VentanaFacturacion extends javax.swing.JFrame {
 
         grupoComprobante.add(btnBoleta);
         btnBoleta.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnBoleta.setForeground(new java.awt.Color(252, 245, 224));
+        btnBoleta.setForeground(new java.awt.Color(255, 255, 255));
         btnBoleta.setOpaque(false);
         btnBoleta.setSelected(true);
         btnBoleta.setText("Boleta");
@@ -106,7 +108,7 @@ public class VentanaFacturacion extends javax.swing.JFrame {
 
         grupoComprobante.add(btnFactura);
         btnFactura.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnFactura.setForeground(new java.awt.Color(252, 245, 224));
+        btnFactura.setForeground(new java.awt.Color(255, 255, 255));
         btnFactura.setOpaque(false);
         btnFactura.setText("Factura");
         btnFactura.addActionListener(new java.awt.event.ActionListener() {
@@ -116,12 +118,12 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         });
 
         lblRuc.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblRuc.setForeground(new java.awt.Color(252, 245, 224));
+        lblRuc.setForeground(new java.awt.Color(255, 255, 255));
         lblRuc.setLabelFor(txtRuc);
         lblRuc.setText("RUC");
 
         lblRazonSocial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblRazonSocial.setForeground(new java.awt.Color(252, 245, 224));
+        lblRazonSocial.setForeground(new java.awt.Color(255, 255, 255));
         lblRazonSocial.setLabelFor(txtRazonSocial);
         lblRazonSocial.setText("Razón social");
 
@@ -140,11 +142,11 @@ public class VentanaFacturacion extends javax.swing.JFrame {
 
         btnCerrar.setBackground(new java.awt.Color(46, 38, 12));
         btnCerrar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnCerrar.setForeground(new java.awt.Color(253, 216, 24));
+        btnCerrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCerrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCerrar.setContentAreaFilled(false);
         btnCerrar.setOpaque(true);
-        btnCerrar.setText("Cerrar");
+        btnCerrar.setText("Volver");
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnCerrarActionPerformed(evt);

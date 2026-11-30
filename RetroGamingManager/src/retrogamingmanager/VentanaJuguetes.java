@@ -78,8 +78,6 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtPrecio.setText("");
         txtStock.setText("");
 
-        cboCategoria.setModel(new ModeloOpciones(cboCategoria, cboCategoria.getItemAt(0)));
-        cboEstado.setModel(new ModeloOpciones(cboEstado, cboEstado.getItemAt(0)));
 
     }
 
@@ -87,6 +85,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
         pnlContenido = new javax.swing.JPanel();
         lblCodigo = new javax.swing.JLabel();
         txtCodigo = new javax.swing.JTextField();
@@ -110,16 +109,36 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         btnLimpiar = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
+        txtCodigo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtNombre.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtAnio.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtPrecio.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtStock.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gestión de Juguetes");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 539, 95, 28));
+
         pnlContenido.setOpaque(false);
 
         lblCodigo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblCodigo.setForeground(new java.awt.Color(252, 245, 224));
+        lblCodigo.setForeground(new java.awt.Color(255, 255, 255));
         lblCodigo.setText("Código");
 
         txtCodigo.setBackground(new java.awt.Color(251, 237, 197));
@@ -127,7 +146,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtCodigo.setForeground(new java.awt.Color(23, 20, 13));
 
         lblNombre.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblNombre.setForeground(new java.awt.Color(252, 245, 224));
+        lblNombre.setForeground(new java.awt.Color(255, 255, 255));
         lblNombre.setText("Nombre");
 
         txtNombre.setBackground(new java.awt.Color(251, 237, 197));
@@ -135,7 +154,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtNombre.setForeground(new java.awt.Color(23, 20, 13));
 
         lblAnio.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblAnio.setForeground(new java.awt.Color(252, 245, 224));
+        lblAnio.setForeground(new java.awt.Color(255, 255, 255));
         lblAnio.setText("Año de fabricación");
 
         cboCategoria.setBackground(new java.awt.Color(251, 237, 197));
@@ -144,7 +163,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         cboCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione...", "Figura de Acción", "Consola Retro", "Juego de Mesa" }));
 
         lblCategoria.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblCategoria.setForeground(new java.awt.Color(252, 245, 224));
+        lblCategoria.setForeground(new java.awt.Color(255, 255, 255));
         lblCategoria.setText("Categoría");
 
         txtAnio.setBackground(new java.awt.Color(251, 237, 197));
@@ -152,7 +171,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtAnio.setForeground(new java.awt.Color(23, 20, 13));
 
         lblPrecio.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblPrecio.setForeground(new java.awt.Color(252, 245, 224));
+        lblPrecio.setForeground(new java.awt.Color(255, 255, 255));
         lblPrecio.setText("Precio base (S/)");
 
         txtPrecio.setBackground(new java.awt.Color(251, 237, 197));
@@ -160,7 +179,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtPrecio.setForeground(new java.awt.Color(23, 20, 13));
 
         lblStock.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblStock.setForeground(new java.awt.Color(252, 245, 224));
+        lblStock.setForeground(new java.awt.Color(255, 255, 255));
         lblStock.setText("Stock");
 
         txtStock.setBackground(new java.awt.Color(251, 237, 197));
@@ -168,7 +187,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         txtStock.setForeground(new java.awt.Color(23, 20, 13));
 
         lblEstado.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblEstado.setForeground(new java.awt.Color(252, 245, 224));
+        lblEstado.setForeground(new java.awt.Color(255, 255, 255));
         lblEstado.setText("Estado");
 
         cboEstado.setBackground(new java.awt.Color(251, 237, 197));
@@ -178,7 +197,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
 
         btnBuscar.setBackground(new java.awt.Color(25, 24, 22));
         btnBuscar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnBuscar.setForeground(new java.awt.Color(252, 245, 224));
+        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
         btnBuscar.setText("Buscar");
         btnBuscar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnBuscar.setContentAreaFilled(false);
@@ -191,7 +210,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
 
         btnModificar.setBackground(new java.awt.Color(25, 24, 22));
         btnModificar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnModificar.setForeground(new java.awt.Color(252, 245, 224));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setText("Modificar");
         btnModificar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnModificar.setContentAreaFilled(false);
@@ -204,7 +223,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
 
         btnEliminar.setBackground(new java.awt.Color(25, 24, 22));
         btnEliminar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnEliminar.setForeground(new java.awt.Color(252, 245, 224));
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setText("Eliminar");
         btnEliminar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEliminar.setContentAreaFilled(false);
@@ -217,7 +236,7 @@ public class VentanaJuguetes extends javax.swing.JFrame {
 
         btnVerJuguetes.setBackground(new java.awt.Color(25, 24, 22));
         btnVerJuguetes.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnVerJuguetes.setForeground(new java.awt.Color(252, 245, 224));
+        btnVerJuguetes.setForeground(new java.awt.Color(255, 255, 255));
         btnVerJuguetes.setText("Ver juguetes registrados");
         btnVerJuguetes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnVerJuguetes.setContentAreaFilled(false);
@@ -242,12 +261,12 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         });
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(252, 245, 224));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("GESTIÓN DE JUGUETES");
 
         btnLimpiar.setBackground(new java.awt.Color(25, 24, 22));
         btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 12)); // NOI18N
-        btnLimpiar.setForeground(new java.awt.Color(252, 245, 224));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setText("Limpiar");
         btnLimpiar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnLimpiar.setContentAreaFilled(false);
@@ -373,8 +392,6 @@ public class VentanaJuguetes extends javax.swing.JFrame {
             txtPrecio.setText("" + j.getPrecioBase());
             txtStock.setText("" + j.getStock());
 
-            cboCategoria.setModel(new ModeloOpciones(cboCategoria, j.getCategoria()));
-            cboEstado.setModel(new ModeloOpciones(cboEstado, j.getEstado()));
 
             JOptionPane.showMessageDialog(this, "Juguete encontrado correctamente.");
 
@@ -450,7 +467,12 @@ public class VentanaJuguetes extends javax.swing.JFrame {
         limpiarCampos();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnLimpiar;

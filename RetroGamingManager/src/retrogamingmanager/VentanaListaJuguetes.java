@@ -9,6 +9,7 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
 
     
     private GestionJuguetes gestion;
+    private GestionOrdenVenta ordenes;
     
     public VentanaListaJuguetes() {
         initComponents();
@@ -21,13 +22,26 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
         cargarTabla();
     }
 
+    public void setGestionOrdenVenta(GestionOrdenVenta ordenes) {
+        this.ordenes = ordenes;
+        cargarTabla();
+    }
+
     public void cargarTabla() {
         modelo.setNumRows(0);
         for (int i = 0; i < gestion.getContador(); i++) {
             Juguete juguete = gestion.getJuguete(i);
+            int apartadas = 0;
+            if (ordenes != null) {
+                apartadas = ordenes.contarJuguetesApartados(juguete.getCodigo());
+            }
+            int disponibles = 0;
+            if ("Disponible".equals(juguete.getEstado()) && juguete.getStock() > apartadas) {
+                disponibles = juguete.getStock() - apartadas;
+            }
             Object[] fila = {juguete.getCodigo(), juguete.getNombre(), juguete.getCategoria(),
                 juguete.getAnioFabricacion(), String.format("%.2f", juguete.getPrecioBase()), String.format("%.2f", juguete.calcularPrecioVenta()),
-                juguete.getStock(), juguete.getEstado()};
+                juguete.getStock(), disponibles, apartadas, juguete.getEstado()};
             modelo.addRow(fila);
         }
     }
@@ -36,6 +50,7 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
         pnlContenido = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblJuguetes = new javax.swing.JTable();
@@ -47,22 +62,37 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 609, 110, 28));
+
         pnlContenido.setOpaque(false);
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
 
         tblJuguetes.setBackground(new java.awt.Color(25, 24, 22));
         tblJuguetes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tblJuguetes.setForeground(new java.awt.Color(252, 245, 224));
+        tblJuguetes.setForeground(new java.awt.Color(255, 255, 255));
         tblJuguetes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
             },
             new String [] {
-                "Código", "Nombre", "Categoría", "Año", "Precio base", "Precio de venta", "Stock", "Estado"
+                "Código", "Nombre", "Categoría", "Año", "Precio base", "Venta (S/)", "Stock", "Disponibles", "Apartadas", "Estado"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+                false, false, false, false, false, false, false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
@@ -74,10 +104,13 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
         tblJuguetes.setRowHeight(24);
         tblJuguetes.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tblJuguetes.setSelectionForeground(new java.awt.Color(23, 20, 13));
+        tblJuguetes.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblJuguetes.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblJuguetes.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         jScrollPane1.setViewportView(tblJuguetes);
 
         lblTitulo.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
-        lblTitulo.setForeground(new java.awt.Color(252, 245, 224));
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
         lblTitulo.setText("JUGUETES REGISTRADOS");
 
         javax.swing.GroupLayout pnlContenidoLayout = new javax.swing.GroupLayout(pnlContenido);
@@ -112,7 +145,12 @@ public class VentanaListaJuguetes extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblTitulo;

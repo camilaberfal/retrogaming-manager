@@ -1,7 +1,7 @@
 package retrogamingmanager;
 
 
-public class ServicioAdicional {
+public class ServicioAdicional implements ConStock {
     
     private String codigo;
     private String nombre;
@@ -15,6 +15,7 @@ public class ServicioAdicional {
         this.stock = stock;
     }
 
+    @Override
     public String getCodigo() {
         return codigo;
     }
@@ -39,10 +40,12 @@ public class ServicioAdicional {
         this.precioUnitario = precioUnitario;
     }
 
+    @Override
     public int getStock() {
         return stock;
     }
 
+    @Override
     public void setStock(int stock) {
         this.stock = stock;
     }

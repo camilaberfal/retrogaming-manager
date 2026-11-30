@@ -142,13 +142,19 @@ public class VentanaReportes extends javax.swing.JFrame {
         tablaIngresos = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         lblFondo = new javax.swing.JLabel();
+        txtDesdeDia.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtDesdeMes.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtDesdeAnio.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtHastaDia.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtHastaMes.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtHastaAnio.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         setTitle("Reportes gerenciales");
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblDesde.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
-        lblDesde.setForeground(new java.awt.Color(252, 245, 224));
+        lblDesde.setForeground(new java.awt.Color(255, 255, 255));
         lblDesde.setText("Desde (día, mes, año)");
         getContentPane().add(lblDesde, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 100, 130, 26));
         getContentPane().add(txtDesdeDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(147, 100, 29, 26));
@@ -156,7 +162,7 @@ public class VentanaReportes extends javax.swing.JFrame {
         getContentPane().add(txtDesdeAnio, new org.netbeans.lib.awtextra.AbsoluteConstraints(215, 100, 51, 26));
 
         lblHasta.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
-        lblHasta.setForeground(new java.awt.Color(252, 245, 224));
+        lblHasta.setForeground(new java.awt.Color(255, 255, 255));
         lblHasta.setText("Hasta (día, mes, año)");
         getContentPane().add(lblHasta, new org.netbeans.lib.awtextra.AbsoluteConstraints(257, 100, 130, 26));
         getContentPane().add(txtHastaDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(377, 100, 29, 26));
@@ -179,11 +185,11 @@ public class VentanaReportes extends javax.swing.JFrame {
 
         btnCerrar.setBackground(new java.awt.Color(46, 38, 12));
         btnCerrar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnCerrar.setForeground(new java.awt.Color(253, 216, 24));
+        btnCerrar.setForeground(new java.awt.Color(255, 255, 255));
         btnCerrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCerrar.setContentAreaFilled(false);
         btnCerrar.setOpaque(true);
-        btnCerrar.setText("Cerrar");
+        btnCerrar.setText("Volver");
         btnCerrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cerrarActionPerformed(evt);
@@ -196,14 +202,14 @@ public class VentanaReportes extends javax.swing.JFrame {
         panelReportes.setLayout(null);
 
         lblRotacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        lblRotacion.setForeground(new java.awt.Color(253, 216, 24));
+        lblRotacion.setForeground(new java.awt.Color(255, 255, 255));
         lblRotacion.setText("Rotación por categoría");
         panelReportes.add(lblRotacion);
         lblRotacion.setBounds(10, 10, 570, 25);
 
         tablaRotacion.setBackground(new java.awt.Color(25, 24, 22));
         tablaRotacion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tablaRotacion.setForeground(new java.awt.Color(252, 245, 224));
+        tablaRotacion.setForeground(new java.awt.Color(255, 255, 255));
         tablaRotacion.setFillsViewportHeight(true);
         tablaRotacion.setGridColor(new java.awt.Color(57, 49, 38));
         tablaRotacion.setRowHeight(24);
@@ -226,20 +232,23 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollRotacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        tablaRotacion.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tablaRotacion.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tablaRotacion.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         scrollRotacion.setViewportView(tablaRotacion);
 
         panelReportes.add(scrollRotacion);
         scrollRotacion.setBounds(10, 38, 565, 180);
 
         lblProductividad.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        lblProductividad.setForeground(new java.awt.Color(253, 216, 24));
+        lblProductividad.setForeground(new java.awt.Color(255, 255, 255));
         lblProductividad.setText("Productividad del personal");
         panelReportes.add(lblProductividad);
         lblProductividad.setBounds(10, 228, 570, 25);
 
         tablaProductividad.setBackground(new java.awt.Color(25, 24, 22));
         tablaProductividad.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tablaProductividad.setForeground(new java.awt.Color(252, 245, 224));
+        tablaProductividad.setForeground(new java.awt.Color(255, 255, 255));
         tablaProductividad.setFillsViewportHeight(true);
         tablaProductividad.setGridColor(new java.awt.Color(57, 49, 38));
         tablaProductividad.setRowHeight(24);
@@ -262,20 +271,23 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollProductividad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        tablaProductividad.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tablaProductividad.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tablaProductividad.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         scrollProductividad.setViewportView(tablaProductividad);
 
         panelReportes.add(scrollProductividad);
         scrollProductividad.setBounds(10, 256, 565, 180);
 
         lblClientes.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        lblClientes.setForeground(new java.awt.Color(253, 216, 24));
+        lblClientes.setForeground(new java.awt.Color(255, 255, 255));
         lblClientes.setText("Clientes con más compras");
         panelReportes.add(lblClientes);
         lblClientes.setBounds(10, 446, 570, 25);
 
         tablaClientes.setBackground(new java.awt.Color(25, 24, 22));
         tablaClientes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tablaClientes.setForeground(new java.awt.Color(252, 245, 224));
+        tablaClientes.setForeground(new java.awt.Color(255, 255, 255));
         tablaClientes.setFillsViewportHeight(true);
         tablaClientes.setGridColor(new java.awt.Color(57, 49, 38));
         tablaClientes.setRowHeight(24);
@@ -298,20 +310,23 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollClientes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        tablaClientes.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tablaClientes.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tablaClientes.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         scrollClientes.setViewportView(tablaClientes);
 
         panelReportes.add(scrollClientes);
         scrollClientes.setBounds(10, 474, 565, 180);
 
         lblIngresos.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
-        lblIngresos.setForeground(new java.awt.Color(253, 216, 24));
+        lblIngresos.setForeground(new java.awt.Color(255, 255, 255));
         lblIngresos.setText("Ingresos por concepto");
         panelReportes.add(lblIngresos);
         lblIngresos.setBounds(10, 664, 570, 25);
 
         tablaIngresos.setBackground(new java.awt.Color(25, 24, 22));
         tablaIngresos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tablaIngresos.setForeground(new java.awt.Color(252, 245, 224));
+        tablaIngresos.setForeground(new java.awt.Color(255, 255, 255));
         tablaIngresos.setFillsViewportHeight(true);
         tablaIngresos.setGridColor(new java.awt.Color(57, 49, 38));
         tablaIngresos.setRowHeight(24);
@@ -334,6 +349,9 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollIngresos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        tablaIngresos.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tablaIngresos.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tablaIngresos.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         scrollIngresos.setViewportView(tablaIngresos);
 
         panelReportes.add(scrollIngresos);
@@ -345,7 +363,7 @@ public class VentanaReportes extends javax.swing.JFrame {
         getContentPane().add(scrollReportes, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 130, 615, 423));
 
         jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(252, 245, 224));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Reportes Gerenciales");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 700, 50));

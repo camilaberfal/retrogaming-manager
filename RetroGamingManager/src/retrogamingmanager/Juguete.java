@@ -3,7 +3,7 @@ package retrogamingmanager;
 import java.time.LocalDate;
 
 
-public abstract class Juguete {
+public abstract class Juguete implements ConStock {
     
     protected String codigo;
     protected String nombre;
@@ -21,6 +21,7 @@ public abstract class Juguete {
         this.estado = estado;
     }
 
+    @Override
     public String getCodigo() {
         return codigo;
     }
@@ -53,10 +54,12 @@ public abstract class Juguete {
         this.precioBase = precioBase;
     }
 
+    @Override
     public int getStock() {
         return stock;
     }
 
+    @Override
     public void setStock(int stock) {
         this.stock = stock;
     }

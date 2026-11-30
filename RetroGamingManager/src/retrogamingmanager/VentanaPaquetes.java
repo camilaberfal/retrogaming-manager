@@ -114,8 +114,6 @@ public class VentanaPaquetes extends javax.swing.JFrame {
         txtNombre.setText("");
         txtPrecio.setText("");
 
-        cboJuguetes.setModel(new ModeloOpciones(cboJuguetes, cboJuguetes.getItemAt(0)));
-        cboServicios.setModel(new ModeloOpciones(cboServicios, cboServicios.getItemAt(0)));
 
         paqueteActual = new PaquetePromocional("", 0);
         nombreOriginal = "";
@@ -128,6 +126,9 @@ public class VentanaPaquetes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
+        pnlContenido = new javax.swing.JPanel();
+        lblFondo = new javax.swing.JLabel();
         txtTitulo = new javax.swing.JLabel();
         lblNombre = new javax.swing.JLabel();
         txtNombre = new javax.swing.JTextField();
@@ -151,10 +152,120 @@ public class VentanaPaquetes extends javax.swing.JFrame {
         btnEliminar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnVerPaquetes = new javax.swing.JButton();
+        txtTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblNombre.setForeground(new java.awt.Color(255, 255, 255));
+        lblNombre.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtNombre.setBackground(new java.awt.Color(251, 237, 197));
+        txtNombre.setForeground(new java.awt.Color(23, 20, 13));
+        txtNombre.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtNombre.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblPrecio.setForeground(new java.awt.Color(255, 255, 255));
+        lblPrecio.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtPrecio.setBackground(new java.awt.Color(251, 237, 197));
+        txtPrecio.setForeground(new java.awt.Color(23, 20, 13));
+        txtPrecio.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtPrecio.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblSelecJuguete.setForeground(new java.awt.Color(255, 255, 255));
+        lblSelecJuguete.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        cboJuguetes.setBackground(new java.awt.Color(251, 237, 197));
+        cboJuguetes.setForeground(new java.awt.Color(23, 20, 13));
+        cboJuguetes.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        cboServicios.setBackground(new java.awt.Color(251, 237, 197));
+        cboServicios.setForeground(new java.awt.Color(23, 20, 13));
+        cboServicios.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        lblSelecServicio.setForeground(new java.awt.Color(255, 255, 255));
+        lblSelecServicio.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        btnAgregarJuguete.setBackground(new java.awt.Color(25, 24, 22));
+        btnAgregarJuguete.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnAgregarJuguete.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnAgregarJuguete.setContentAreaFilled(false);
+        btnAgregarJuguete.setOpaque(true);
+        btnAgregarJuguete.setForeground(new java.awt.Color(255, 255, 255));
+        btnAgregarServicio.setBackground(new java.awt.Color(25, 24, 22));
+        btnAgregarServicio.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnAgregarServicio.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnAgregarServicio.setContentAreaFilled(false);
+        btnAgregarServicio.setOpaque(true);
+        btnAgregarServicio.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        tblComponentes.setForeground(new java.awt.Color(255, 255, 255));
+        tblComponentes.setBackground(new java.awt.Color(25, 24, 22));
+        tblComponentes.setGridColor(new java.awt.Color(57, 49, 38));
+        tblComponentes.setSelectionBackground(new java.awt.Color(253, 216, 24));
+        tblComponentes.setSelectionForeground(new java.awt.Color(23, 20, 13));
+        tblComponentes.setFont(new java.awt.Font("Century Gothic", 0, 12));
+        tblComponentes.setFillsViewportHeight(true);
+        tblComponentes.setRowHeight(24);
+        lblCodigoQuitar.setForeground(new java.awt.Color(255, 255, 255));
+        lblCodigoQuitar.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCodigoQuitar.setBackground(new java.awt.Color(251, 237, 197));
+        txtCodigoQuitar.setForeground(new java.awt.Color(23, 20, 13));
+        txtCodigoQuitar.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCodigoQuitar.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        btnQuitarComponente.setBackground(new java.awt.Color(25, 24, 22));
+        btnQuitarComponente.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnQuitarComponente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnQuitarComponente.setContentAreaFilled(false);
+        btnQuitarComponente.setOpaque(true);
+        btnQuitarComponente.setForeground(new java.awt.Color(255, 255, 255));
+        btnRegistrar.setBackground(new java.awt.Color(253, 216, 24));
+        btnRegistrar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnRegistrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnRegistrar.setContentAreaFilled(false);
+        btnRegistrar.setOpaque(true);
+        btnRegistrar.setForeground(new java.awt.Color(23, 20, 13));
+        btnBuscar.setBackground(new java.awt.Color(25, 24, 22));
+        btnBuscar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnBuscar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnBuscar.setContentAreaFilled(false);
+        btnBuscar.setOpaque(true);
+        btnBuscar.setForeground(new java.awt.Color(255, 255, 255));
+        btnModificar.setBackground(new java.awt.Color(25, 24, 22));
+        btnModificar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnModificar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnModificar.setContentAreaFilled(false);
+        btnModificar.setOpaque(true);
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setBackground(new java.awt.Color(25, 24, 22));
+        btnEliminar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnEliminar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnEliminar.setContentAreaFilled(false);
+        btnEliminar.setOpaque(true);
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiar.setBackground(new java.awt.Color(25, 24, 22));
+        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnLimpiar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnLimpiar.setContentAreaFilled(false);
+        btnLimpiar.setOpaque(true);
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerPaquetes.setBackground(new java.awt.Color(25, 24, 22));
+        btnVerPaquetes.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnVerPaquetes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVerPaquetes.setContentAreaFilled(false);
+        btnVerPaquetes.setOpaque(true);
+        btnVerPaquetes.setForeground(new java.awt.Color(255, 255, 255));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlContenido.setOpaque(false);
 
-        txtTitulo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        txtTitulo.setFont(new java.awt.Font("Century Gothic", 1, 18));
         txtTitulo.setText("GESTIÓN DE PAQUETES PROMOCIONALES");
 
         lblNombre.setText("Nombre del paquete");
@@ -201,6 +312,9 @@ public class VentanaPaquetes extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblComponentes.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblComponentes.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblComponentes.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         jScrollPane1.setViewportView(tblComponentes);
 
         lblCodigoQuitar.setText("Código a quitar");
@@ -254,8 +368,8 @@ public class VentanaPaquetes extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(pnlContenido);
+        pnlContenido.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -272,9 +386,9 @@ public class VentanaPaquetes extends javax.swing.JFrame {
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(btnQuitarComponente))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(lblNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblNombre, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtNombre, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblPrecio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblPrecio, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtPrecio, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -356,6 +470,12 @@ public class VentanaPaquetes extends javax.swing.JFrame {
                     .addComponent(btnVerPaquetes))
                 .addGap(48, 48, 48))
         );
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 770, 110, 28));
+        getContentPane().add(pnlContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 675, 760));
+
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/bg-vertical.png"))); // NOI18N
+        getContentPane().add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 675, 818));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -553,8 +673,6 @@ public class VentanaPaquetes extends javax.swing.JFrame {
             paqueteActual = copia;
             nombreOriginal = encontrado.getNombre();
 
-            cboJuguetes.setModel(new ModeloOpciones(cboJuguetes, cboJuguetes.getItemAt(0)));
-            cboServicios.setModel(new ModeloOpciones(cboServicios, cboServicios.getItemAt(0)));
 
             cargarTabla();
 
@@ -591,7 +709,14 @@ public class VentanaPaquetes extends javax.swing.JFrame {
         limpiarCampos();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JPanel pnlContenido;
     private javax.swing.JButton btnAgregarJuguete;
     private javax.swing.JButton btnAgregarServicio;
     private javax.swing.JButton btnBuscar;

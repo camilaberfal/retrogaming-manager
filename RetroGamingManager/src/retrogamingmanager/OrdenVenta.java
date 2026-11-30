@@ -12,7 +12,8 @@ public class OrdenVenta {
     private String estado = "Pendiente";
     private String estadoJuguetes = "Disponible";
     private double adelanto;
-    private String resultadoAdelanto = "";
+    private double adelantoDevuelto;
+    private double adelantoRetenido;
     private String dniVendedor = "";
     private String dniCliente = "";
     private String dniAlmacenero = "";
@@ -111,7 +112,16 @@ public class OrdenVenta {
     }
 
     public String getResultadoAdelanto() {
-        return resultadoAdelanto;
+        if (adelantoDevuelto > 0) {
+            return String.format("Adelanto devuelto: S/ %.2f.", adelantoDevuelto);
+        }
+        if (adelantoRetenido > 0) {
+            return String.format("Adelanto retenido: S/ %.2f por gastos administrativos.", adelantoRetenido);
+        }
+        if ("Cancelada".equals(estado)) {
+            return "No hay adelanto registrado.";
+        }
+        return "";
     }
 
     void confirmarAdelanto() {
@@ -134,8 +144,9 @@ public class OrdenVenta {
         estado = "Finalizada";
     }
 
-    void cancelar(String resultadoAdelanto) {
-        this.resultadoAdelanto = resultadoAdelanto;
+    void cancelar(double adelantoDevuelto, double adelantoRetenido) {
+        this.adelantoDevuelto = adelantoDevuelto;
+        this.adelantoRetenido = adelantoRetenido;
         estadoJuguetes = "Disponible";
         estado = "Cancelada";
     }

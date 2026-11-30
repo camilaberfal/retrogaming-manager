@@ -111,8 +111,6 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
 
         txtDniCliente.setText("");
 
-        cboTipoOrden.setModel(new ModeloOpciones(cboTipoOrden, cboTipoOrden.getItemAt(0)));
-        cboTipoEntrega.setModel(new ModeloOpciones(cboTipoEntrega, cboTipoEntrega.getItemAt(0)));
 
         txtDiaEntrega.setText("DD");
         txtMesEntrega.setText("MM");
@@ -120,8 +118,6 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         txtHoraEntrega.setText("HH");
         txtMinutoEntrega.setText("MM");
 
-        cboTipoProducto.setModel(new ModeloOpciones(cboTipoProducto, cboTipoProducto.getItemAt(0)));
-        cboProducto.setModel(new DefaultComboBoxModel<>(new String[] {"Seleccione..."}));
 
         txtCantidad.setText("");
 
@@ -143,6 +139,9 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
+        pnlContenido = new javax.swing.JPanel();
+        lblFondo = new javax.swing.JLabel();
         lblTitulo = new javax.swing.JLabel();
         lblNumeroOrden = new javax.swing.JLabel();
         txtNumeroOrden = new javax.swing.JTextField();
@@ -175,10 +174,133 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         lblTotal = new javax.swing.JLabel();
         txtTotal = new javax.swing.JTextField();
         lblSelleccionarProducto = new javax.swing.JLabel();
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblNumeroOrden.setForeground(new java.awt.Color(255, 255, 255));
+        lblNumeroOrden.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtNumeroOrden.setBackground(new java.awt.Color(251, 237, 197));
+        txtNumeroOrden.setForeground(new java.awt.Color(23, 20, 13));
+        txtNumeroOrden.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtNumeroOrden.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtDniCliente.setBackground(new java.awt.Color(251, 237, 197));
+        txtDniCliente.setForeground(new java.awt.Color(23, 20, 13));
+        txtDniCliente.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtDniCliente.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblDniCliente.setForeground(new java.awt.Color(255, 255, 255));
+        lblDniCliente.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        lblTipoOrden.setForeground(new java.awt.Color(255, 255, 255));
+        lblTipoOrden.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        lblTipoEntrega.setForeground(new java.awt.Color(255, 255, 255));
+        lblTipoEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        lblFechaHora.setForeground(new java.awt.Color(255, 255, 255));
+        lblFechaHora.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtDiaEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        txtDiaEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        txtDiaEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtDiaEntrega.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtMesEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        txtMesEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        txtMesEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtMesEntrega.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtAnioEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        txtAnioEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        txtAnioEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtAnioEntrega.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtHoraEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        txtHoraEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        txtHoraEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtHoraEntrega.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtMinutoEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        txtMinutoEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        txtMinutoEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtMinutoEntrega.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblAgregarProducto.setForeground(new java.awt.Color(255, 255, 255));
+        lblTipoProducto.setForeground(new java.awt.Color(255, 255, 255));
+        lblTipoProducto.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        cboTipoProducto.setBackground(new java.awt.Color(251, 237, 197));
+        cboTipoProducto.setForeground(new java.awt.Color(23, 20, 13));
+        cboTipoProducto.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        btnAgregarProducto.setBackground(new java.awt.Color(25, 24, 22));
+        btnAgregarProducto.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnAgregarProducto.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnAgregarProducto.setContentAreaFilled(false);
+        btnAgregarProducto.setOpaque(true);
+        btnAgregarProducto.setForeground(new java.awt.Color(255, 255, 255));
+        tblDetalleOrden.setForeground(new java.awt.Color(255, 255, 255));
+        tblDetalleOrden.setBackground(new java.awt.Color(25, 24, 22));
+        tblDetalleOrden.setGridColor(new java.awt.Color(57, 49, 38));
+        tblDetalleOrden.setSelectionBackground(new java.awt.Color(253, 216, 24));
+        tblDetalleOrden.setSelectionForeground(new java.awt.Color(23, 20, 13));
+        tblDetalleOrden.setFont(new java.awt.Font("Century Gothic", 0, 12));
+        tblDetalleOrden.setFillsViewportHeight(true);
+        tblDetalleOrden.setRowHeight(24);
+        lblCodigoQuitar.setForeground(new java.awt.Color(255, 255, 255));
+        lblCodigoQuitar.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCodigoQuitar.setBackground(new java.awt.Color(251, 237, 197));
+        txtCodigoQuitar.setForeground(new java.awt.Color(23, 20, 13));
+        txtCodigoQuitar.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCodigoQuitar.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        btnQuitarComponente.setBackground(new java.awt.Color(25, 24, 22));
+        btnQuitarComponente.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnQuitarComponente.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnQuitarComponente.setContentAreaFilled(false);
+        btnQuitarComponente.setOpaque(true);
+        btnQuitarComponente.setForeground(new java.awt.Color(255, 255, 255));
+        btnRegistrarOrden.setBackground(new java.awt.Color(253, 216, 24));
+        btnRegistrarOrden.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnRegistrarOrden.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnRegistrarOrden.setContentAreaFilled(false);
+        btnRegistrarOrden.setOpaque(true);
+        btnRegistrarOrden.setForeground(new java.awt.Color(23, 20, 13));
+        btnLimpiar.setBackground(new java.awt.Color(25, 24, 22));
+        btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 13));
+        btnLimpiar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnLimpiar.setContentAreaFilled(false);
+        btnLimpiar.setOpaque(true);
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        cboProducto.setBackground(new java.awt.Color(251, 237, 197));
+        cboProducto.setForeground(new java.awt.Color(23, 20, 13));
+        cboProducto.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        cboTipoOrden.setBackground(new java.awt.Color(251, 237, 197));
+        cboTipoOrden.setForeground(new java.awt.Color(23, 20, 13));
+        cboTipoOrden.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        cboTipoEntrega.setBackground(new java.awt.Color(251, 237, 197));
+        cboTipoEntrega.setForeground(new java.awt.Color(23, 20, 13));
+        cboTipoEntrega.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCantidad.setBackground(new java.awt.Color(251, 237, 197));
+        txtCantidad.setForeground(new java.awt.Color(23, 20, 13));
+        txtCantidad.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtCantidad.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblCantidad.setForeground(new java.awt.Color(255, 255, 255));
+        lblCantidad.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        lblTotal.setForeground(new java.awt.Color(255, 255, 255));
+        lblTotal.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtTotal.setBackground(new java.awt.Color(251, 237, 197));
+        txtTotal.setForeground(new java.awt.Color(23, 20, 13));
+        txtTotal.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        txtTotal.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        lblSelleccionarProducto.setForeground(new java.awt.Color(255, 255, 255));
+        lblSelleccionarProducto.setFont(new java.awt.Font("Century Gothic", 0, 13));
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setResizable(false);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlContenido.setOpaque(false);
 
-        lblTitulo.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        lblTitulo.setFont(new java.awt.Font("Century Gothic", 1, 18));
         lblTitulo.setText("NUEVA ORDEN DE VENTA / APARTADO");
 
         lblNumeroOrden.setText("N.° de orden");
@@ -200,7 +322,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         txtHoraEntrega.setText("HH");
         txtMinutoEntrega.setText("MM");
 
-        lblAgregarProducto.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblAgregarProducto.setFont(new java.awt.Font("Century Gothic", 0, 13));
         lblAgregarProducto.setText("Agregar productos a la orden");
 
         lblTipoProducto.setText("Tipo de producto");
@@ -235,6 +357,9 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tblDetalleOrden.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblDetalleOrden.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblDetalleOrden.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         jScrollPane1.setViewportView(tblDetalleOrden);
 
         lblCodigoQuitar.setText("Código a quitar");
@@ -275,13 +400,13 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
 
         lblSelleccionarProducto.setText("Seleccionar producto");
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(pnlContenido);
+        pnlContenido.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(130, 130, 130)
-                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(171, 171, 171)
@@ -338,7 +463,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                                     .addGroup(layout.createSequentialGroup()
                                         .addComponent(lblTipoProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 129, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(lblSelleccionarProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblSelleccionarProducto, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(107, 107, 107))))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
@@ -351,7 +476,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                                             .addComponent(lblFechaHora, javax.swing.GroupLayout.PREFERRED_SIZE, 255, javax.swing.GroupLayout.PREFERRED_SIZE))
                                         .addGap(30, 30, 30)
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(lblTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(lblTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addComponent(cboTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))))
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addGap(42, 42, 42))))
@@ -359,9 +484,9 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(49, 49, 49)
+                .addGap(24, 24, 24)
                 .addComponent(lblTitulo)
-                .addGap(32, 32, 32)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblNumeroOrden)
                     .addComponent(lblDniCliente))
@@ -377,7 +502,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cboTipoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cboTipoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
+                .addGap(18, 18, 18)
                 .addComponent(lblFechaHora)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -386,7 +511,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                         .addComponent(txtAnioEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtHoraEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(txtMinutoEntrega, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(27, 27, 27)
+                .addGap(18, 18, 18)
                 .addComponent(lblAgregarProducto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -403,7 +528,7 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnAgregarProducto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 37, Short.MAX_VALUE)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblCodigoQuitar)
@@ -411,12 +536,18 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
                     .addComponent(btnQuitarComponente)
                     .addComponent(lblTotal)
                     .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(42, 42, 42)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRegistrarOrden)
                     .addComponent(btnLimpiar))
-                .addGap(38, 38, 38))
+                .addGap(15, 15, 15))
         );
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(38, 760, 110, 28));
+        getContentPane().add(pnlContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 705, 752));
+
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/bg-vertical.png"))); // NOI18N
+        getContentPane().add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 705, 808));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -511,7 +642,6 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         detalles[contadorDetalles] = detalle;
         contadorDetalles++;
         actualizarTabla();
-        cboProducto.setModel(new ModeloOpciones(cboProducto, cboProducto.getItemAt(0)));
         txtCantidad.setText("");
     }//GEN-LAST:event_btnAgregarProductoActionPerformed
 
@@ -569,7 +699,14 @@ public class VentanaNuevaOrden extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, mensaje);
     }//GEN-LAST:event_btnRegistrarOrdenActionPerformed
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JPanel pnlContenido;
     private javax.swing.JButton btnAgregarProducto;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnQuitarComponente;

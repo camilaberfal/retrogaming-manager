@@ -13,7 +13,6 @@ public class CuentaVenta {
     double igv;
     double adelanto;
     private double total;
-    private double saldo;
 
     CuentaVenta(int numeroOrden, DetalleVenta[] detalles, double descuento, double envio, double subtotal, double igv, double adelanto) {
         this.numeroOrden = numeroOrden;
@@ -32,7 +31,6 @@ public class CuentaVenta {
 
     void registrarAdelanto(double adelanto) {
         this.adelanto = adelanto;
-        saldo = total - adelanto;
     }
 
     public double getTotal() {
@@ -40,7 +38,7 @@ public class CuentaVenta {
     }
 
     public double getSaldo() {
-        return saldo;
+        return total - adelanto;
     }
 
     public String[] obtenerResumenParaPantalla() {
@@ -61,7 +59,7 @@ public class CuentaVenta {
         filas[fila++] = String.format("IGV: S/ %.2f", igv);
         filas[fila++] = String.format("Total: S/ %.2f", total);
         filas[fila++] = String.format("Adelanto: S/ %.2f", adelanto);
-        filas[fila] = String.format("Saldo a pagar: S/ %.2f", saldo);
+        filas[fila] = String.format("Saldo a pagar: S/ %.2f", getSaldo());
         return filas;
     }
     private DetalleVenta[] copiarDetalles(DetalleVenta[] originales) {

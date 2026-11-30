@@ -334,7 +334,21 @@ public class MenuPrincipal extends javax.swing.JFrame {
         abrirVentana(ventana);
     }
 
+    public void actualizarInventario() {
+        for (int i = 0; i < ventanasSesion.length; i++) {
+            JFrame ventana = ventanasSesion[i];
+            if (ventana instanceof VentanaListaJuguetes && ventana.isVisible()) {
+                VentanaListaJuguetes inventario = (VentanaListaJuguetes) ventana;
+                inventario.cargarTabla();
+            }
+        }
+    }
+
     public void abrirVentana(JFrame ventana) {
+        if (ventana instanceof VentanaListaJuguetes) {
+            VentanaListaJuguetes inventario = (VentanaListaJuguetes) ventana;
+            inventario.setGestionOrdenVenta(gestionEstadoOrden.getGestionOrdenVenta());
+        }
         for (int i = 0; i < ventanasSesion.length; i++) {
             if (ventanasSesion[i] == null || !ventanasSesion[i].isVisible()) {
                 ventanasSesion[i] = ventana;

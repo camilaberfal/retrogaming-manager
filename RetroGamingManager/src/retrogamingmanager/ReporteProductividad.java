@@ -35,8 +35,14 @@ public class ReporteProductividad extends ReporteGerencial {
     public int contarPaquetesVerificados(String dni) {
         int cantidad = 0;
         for (int i = 0; i < ordenes.getContador(); i++) {
-            if (dni.equals(ordenes.obtener(i).getDniAlmacenero())) {
-                cantidad++;
+            OrdenVenta orden = ordenes.obtener(i);
+            if (dni.equals(orden.getDniAlmacenero())) {
+                DetalleVenta[] detalles = orden.getDetalles();
+                for (int j = 0; j < detalles.length; j++) {
+                    if ("Paquete".equals(detalles[j].getTipo())) {
+                        cantidad += detalles[j].getCantidad();
+                    }
+                }
             }
         }
         return cantidad;

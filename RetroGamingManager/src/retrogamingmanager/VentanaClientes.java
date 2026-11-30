@@ -44,6 +44,7 @@ public class VentanaClientes extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        btnVolver = new javax.swing.JButton();
         lblDni = new javax.swing.JLabel();
         txtDni = new javax.swing.JTextField();
         txtDni.setBackground(new java.awt.Color(251, 237, 197));
@@ -74,41 +75,60 @@ public class VentanaClientes extends javax.swing.JFrame {
         btnEliminar = new javax.swing.JButton();
         btnLimpiar = new javax.swing.JButton();
         btnCargar = new javax.swing.JButton();
-        btnCompra = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblClientes = new javax.swing.JTable();
         lblFondo = new javax.swing.JLabel();
+        txtDni.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtNombres.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtApellidos.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtTelefono.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtCorreo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        btnVolver.setBackground(new java.awt.Color(46, 38, 12));
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnVolver.setForeground(new java.awt.Color(255, 255, 255));
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setOpaque(true);
+        btnVolver.setText("Volver");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(756, 135, 110, 28));
+
         lblDni.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblDni.setForeground(new java.awt.Color(252, 245, 224));
+        lblDni.setForeground(new java.awt.Color(255, 255, 255));
         lblDni.setText("DNI:");
         getContentPane().add(lblDni, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 100, 25));
         getContentPane().add(txtDni, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 20, 175, 25));
 
         lblNombres.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblNombres.setForeground(new java.awt.Color(252, 245, 224));
+        lblNombres.setForeground(new java.awt.Color(255, 255, 255));
         lblNombres.setText("Nombres:");
         getContentPane().add(lblNombres, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 55, 100, 25));
         getContentPane().add(txtNombres, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 55, 200, 25));
 
         lblApellidos.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblApellidos.setForeground(new java.awt.Color(252, 245, 224));
+        lblApellidos.setForeground(new java.awt.Color(255, 255, 255));
         lblApellidos.setText("Apellidos:");
         getContentPane().add(lblApellidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 100, 25));
         getContentPane().add(txtApellidos, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 90, 200, 25));
 
         lblTelefono.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblTelefono.setForeground(new java.awt.Color(252, 245, 224));
+        lblTelefono.setForeground(new java.awt.Color(255, 255, 255));
         lblTelefono.setText("Teléfono:");
         getContentPane().add(lblTelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 20, 100, 25));
         getContentPane().add(txtTelefono, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 20, 200, 25));
 
         lblCorreo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        lblCorreo.setForeground(new java.awt.Color(252, 245, 224));
+        lblCorreo.setForeground(new java.awt.Color(255, 255, 255));
         lblCorreo.setText("Correo:");
         getContentPane().add(lblCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 55, 100, 25));
         getContentPane().add(txtCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 55, 200, 25));
@@ -129,7 +149,7 @@ public class VentanaClientes extends javax.swing.JFrame {
 
         btnModificar.setBackground(new java.awt.Color(25, 24, 22));
         btnModificar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnModificar.setForeground(new java.awt.Color(252, 245, 224));
+        btnModificar.setForeground(new java.awt.Color(255, 255, 255));
         btnModificar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnModificar.setContentAreaFilled(false);
         btnModificar.setOpaque(true);
@@ -143,7 +163,7 @@ public class VentanaClientes extends javax.swing.JFrame {
 
         btnEliminar.setBackground(new java.awt.Color(25, 24, 22));
         btnEliminar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnEliminar.setForeground(new java.awt.Color(252, 245, 224));
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEliminar.setContentAreaFilled(false);
         btnEliminar.setOpaque(true);
@@ -157,7 +177,7 @@ public class VentanaClientes extends javax.swing.JFrame {
 
         btnLimpiar.setBackground(new java.awt.Color(25, 24, 22));
         btnLimpiar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnLimpiar.setForeground(new java.awt.Color(252, 245, 224));
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
         btnLimpiar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnLimpiar.setContentAreaFilled(false);
         btnLimpiar.setOpaque(true);
@@ -171,7 +191,7 @@ public class VentanaClientes extends javax.swing.JFrame {
 
         btnCargar.setBackground(new java.awt.Color(25, 24, 22));
         btnCargar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnCargar.setForeground(new java.awt.Color(252, 245, 224));
+        btnCargar.setForeground(new java.awt.Color(255, 255, 255));
         btnCargar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCargar.setContentAreaFilled(false);
         btnCargar.setOpaque(true);
@@ -183,23 +203,9 @@ public class VentanaClientes extends javax.swing.JFrame {
         });
         getContentPane().add(btnCargar, new org.netbeans.lib.awtextra.AbsoluteConstraints(315, 20, 75, 25));
 
-        btnCompra.setBackground(new java.awt.Color(25, 24, 22));
-        btnCompra.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
-        btnCompra.setForeground(new java.awt.Color(252, 245, 224));
-        btnCompra.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnCompra.setContentAreaFilled(false);
-        btnCompra.setOpaque(true);
-        btnCompra.setText("Registrar compra finalizada");
-        btnCompra.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCompraActionPerformed(evt);
-            }
-        });
-        getContentPane().add(btnCompra, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 135, 220, 30));
-
         tblClientes.setBackground(new java.awt.Color(25, 24, 22));
         tblClientes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tblClientes.setForeground(new java.awt.Color(252, 245, 224));
+        tblClientes.setForeground(new java.awt.Color(255, 255, 255));
         tblClientes.setFillsViewportHeight(true);
         tblClientes.setGridColor(new java.awt.Color(57, 49, 38));
         tblClientes.setRowHeight(24);
@@ -222,6 +228,9 @@ public class VentanaClientes extends javax.swing.JFrame {
             }
         });
         jScrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        tblClientes.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblClientes.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblClientes.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         jScrollPane1.setViewportView(tblClientes);
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 185, 840, 300));
@@ -272,22 +281,6 @@ public class VentanaClientes extends javax.swing.JFrame {
         limpiar();
     }//GEN-LAST:event_btnLimpiarActionPerformed
 
-    private void btnCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCompraActionPerformed
-        String dni = txtDni.getText();
-        if (dni.equals("")) {
-            JOptionPane.showMessageDialog(this, "Seleccione un cliente de la tabla");
-            return;
-        }
-        String tipoAntes = gestion.buscarPorDni(dni).getTipo();
-        gestion.registrarCompraFinalizada(dni);
-        String tipoDespues = gestion.buscarPorDni(dni).getTipo();
-        actualizarTabla();
-        if (!tipoAntes.equals(tipoDespues)) {
-            JOptionPane.showMessageDialog(this, "El cliente ahora es " + tipoDespues);
-        }
-        limpiar();
-    }//GEN-LAST:event_btnCompraActionPerformed
-
     private void btnCargarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarActionPerformed
         Clientes c = gestion.buscarPorDni(txtDni.getText());
         if (c != null) {
@@ -302,8 +295,12 @@ public class VentanaClientes extends javax.swing.JFrame {
 
 
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        setVisible(false);
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnCompra;
+    private javax.swing.JButton btnVolver;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnCargar;

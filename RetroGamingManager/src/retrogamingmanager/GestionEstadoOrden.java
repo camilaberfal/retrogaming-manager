@@ -105,18 +105,19 @@ public class GestionEstadoOrden {
             return "La fecha o la hora de cancelación no es válida.";
         }
 
-        String resultado = "No hay adelanto registrado.";
+        double adelantoDevuelto = 0;
+        double adelantoRetenido = 0;
         if (orden.getAdelanto() > 0) {
             if (orden.minutosHastaEntrega(fecha, hora) >= 1440) {
-                resultado = "Corresponde devolver el adelanto.";
+                adelantoDevuelto = orden.getAdelanto();
             } else {
-                resultado = "El adelanto queda retenido por gastos administrativos.";
+                adelantoRetenido = orden.getAdelanto();
             }
         }
 
-        orden.cancelar(resultado);
+        orden.cancelar(adelantoDevuelto, adelantoRetenido);
         guardarCambio(indice, empleado, "Registrar cancelación");
-        return "La orden pasó a Cancelada. " + resultado;
+        return "La orden pasó a Cancelada. " + orden.getResultadoAdelanto();
     }
 
     private void guardarCambio(int indice, Empleados empleado, String accion) {

@@ -48,6 +48,18 @@ public class GestionOrdenVenta {
         }
 
         DetalleVenta[] inventario = obtenerProductosDeInventario(detalles);
+        for (int i = 0; i < inventario.length; i++) {
+            DetalleVenta juguete = inventario[i];
+            if ("Juguete".equals(juguete.getTipo())) {
+                for (int j = 0; j < i; j++) {
+                    if ("Juguete".equals(inventario[j].getTipo())
+                            && juguete.getCodigo().equals(inventario[j].getCodigo())) {
+                        return "El juguete " + juguete.getCodigo() + " está repetido en la orden.";
+                    }
+                }
+            }
+        }
+
         error = validarExistencias(inventario, null);
         if (error != null) {
             return error;
@@ -125,6 +137,17 @@ public class GestionOrdenVenta {
         return -1;
     }
     
+    public int contarJuguetesApartados(String codigo) {
+        int cantidad = 0;
+        for (int i = 0; i < cont; i++) {
+            OrdenVenta orden = ordenes[i];
+            if ("En Preparación".equals(orden.getEstado())) {
+                cantidad += (int) contarUnidades(orden.getInventario(), "Juguete", codigo);
+            }
+        }
+        return cantidad;
+    }
+
     private boolean esEstadoActivo(String estado) {
         return estado.equals("Pendiente") || estado.equals("Confirmada") || estado.equals("En Preparación");
     }
@@ -294,22 +317,25 @@ public class GestionOrdenVenta {
 
         for (int i = 0; i < gestionJuguetes.getContador(); i++) {
             Juguete juguete = gestionJuguetes.getJuguete(i);
-            int cantidad = (int) contarUnidades(productos, "Juguete", juguete.getCodigo());
-            if (cantidad > 0) {
-                juguete.setStock(juguete.getStock() - cantidad);
-                if (juguete.getStock() == 0) {
-                    juguete.setEstado("Vendido");
-                }
+            boolean descontado = descontarStock(juguete, "Juguete", productos);
+            if (descontado && juguete.getStock() == 0) {
+                juguete.setEstado("Vendido");
             }
         }
         for (int i = 0; i < gestionServicios.getContador(); i++) {
             ServicioAdicional servicio = gestionServicios.getServicio(i);
-            int cantidad = (int) contarUnidades(productos, "Servicio", servicio.getCodigo());
-            if (cantidad > 0) {
-                servicio.setStock(servicio.getStock() - cantidad);
-            }
+            descontarStock(servicio, "Servicio", productos);
         }
         return null;
+    }
+
+    private boolean descontarStock(ConStock producto, String tipo, DetalleVenta[] detalles) {
+        int cantidad = (int) contarUnidades(detalles, tipo, producto.getCodigo());
+        if (cantidad <= 0) {
+            return false;
+        }
+        producto.setStock(producto.getStock() - cantidad);
+        return true;
     }
 
     private String validarDatosGenerales(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, DetalleVenta[] detalles, String tipoOrden, String tipoEntrega) {
