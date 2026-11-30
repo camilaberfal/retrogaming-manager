@@ -174,7 +174,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             mostrarComprobante(orden);
             return;
         }
-        CuentaVenta cuenta = orden.getCuenta();
+        CuentaDeOrden cuenta = orden.getCuenta();
         mostrarComprobante(new VentanaFacturacion(facturacion, cuenta));
     }
 
@@ -205,13 +205,13 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         jCheckBoxMenuItem1 = new javax.swing.JCheckBoxMenuItem();
         buttonGroup1 = new javax.swing.ButtonGroup();
-        tblHistorial = new javax.swing.JTable();
         pnlOrdenes = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         pnlTabla = new javax.swing.JPanel();
         scrEstadoOrden = new javax.swing.JScrollPane();
-        scrHistorial = new javax.swing.JScrollPane();
         tblOrdenes = new javax.swing.JTable();
+        scrHistorial = new javax.swing.JScrollPane();
+        tblHistorial = new javax.swing.JTable();
         pnlFormulario = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         btnVerificar = new javax.swing.JRadioButton();
@@ -221,44 +221,14 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         jSeparator1 = new javax.swing.JSeparator();
         btnEjecutar = new javax.swing.JButton();
         txtNumeroCorrelativo = new javax.swing.JTextField();
-        txtNumeroCorrelativo.setBackground(new java.awt.Color(251, 237, 197));
-        txtNumeroCorrelativo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        txtNumeroCorrelativo.setForeground(new java.awt.Color(23, 20, 13));
         btnAdelanto = new javax.swing.JRadioButton();
         btnCancelacion = new javax.swing.JRadioButton();
         jLabel2 = new javax.swing.JLabel();
         btnVolver = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
-        txtNumeroCorrelativo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         jCheckBoxMenuItem1.setSelected(true);
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
-
-        tblHistorial.setBackground(new java.awt.Color(25, 24, 22));
-        tblHistorial.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
-        tblHistorial.setForeground(new java.awt.Color(255, 255, 255));
-        tblHistorial.setFillsViewportHeight(true);
-        tblHistorial.setGridColor(new java.awt.Color(57, 49, 38));
-        tblHistorial.setRowHeight(24);
-        tblHistorial.setSelectionBackground(new java.awt.Color(253, 216, 24));
-        tblHistorial.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        tblHistorial.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "N.º", "Estado", "Empleado", "Acción"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tblHistorial.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gestión del estado de la orden");
@@ -271,6 +241,10 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Gestión del estado de la orden");
+
+        pnlTabla.setOpaque(false);
+
+        scrEstadoOrden.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
 
         tblOrdenes.setBackground(new java.awt.Color(25, 24, 22));
         tblOrdenes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
@@ -297,16 +271,10 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             }
         });
         tblOrdenes.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
-        scrEstadoOrden.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
         tblOrdenes.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
         tblOrdenes.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
         tblOrdenes.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
         scrEstadoOrden.setViewportView(tblOrdenes);
-        scrHistorial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        tblHistorial.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
-        tblHistorial.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
-        tblHistorial.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
-        scrHistorial.setViewportView(tblHistorial);
         if (tblOrdenes.getColumnModel().getColumnCount() > 0) {
             tblOrdenes.getColumnModel().getColumn(0).setPreferredWidth(50);
             tblOrdenes.getColumnModel().getColumn(1).setPreferredWidth(105);
@@ -318,8 +286,39 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             tblOrdenes.getColumnModel().getColumn(7).setPreferredWidth(360);
         }
 
+        scrHistorial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+
+        tblHistorial.setBackground(new java.awt.Color(25, 24, 22));
+        tblHistorial.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
+        tblHistorial.setForeground(new java.awt.Color(255, 255, 255));
+        tblHistorial.setFillsViewportHeight(true);
+        tblHistorial.setGridColor(new java.awt.Color(57, 49, 38));
+        tblHistorial.setRowHeight(24);
+        tblHistorial.setSelectionBackground(new java.awt.Color(253, 216, 24));
+        tblHistorial.setSelectionForeground(new java.awt.Color(23, 20, 13));
+        tblHistorial.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "N.º", "Estado", "Empleado", "Acción"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblHistorial.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
+        tblHistorial.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));
+        tblHistorial.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));
+        tblHistorial.getTableHeader().setFont(new java.awt.Font("Century Gothic", 1, 12));
+        scrHistorial.setViewportView(tblHistorial);
+
         javax.swing.GroupLayout pnlTablaLayout = new javax.swing.GroupLayout(pnlTabla);
-        pnlTabla.setOpaque(false);
         pnlTabla.setLayout(pnlTablaLayout);
         pnlTablaLayout.setHorizontalGroup(
             pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -335,10 +334,12 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             .addGroup(pnlTablaLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(scrEstadoOrden, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE)
-                    .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE))
+                    .addComponent(scrEstadoOrden, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE)
+                    .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 480, Short.MAX_VALUE))
                 .addContainerGap())
         );
+
+        pnlFormulario.setBackground(new java.awt.Color(33, 29, 24));
 
         jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
@@ -347,7 +348,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         buttonGroup1.add(btnVerificar);
         btnVerificar.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnVerificar.setForeground(new java.awt.Color(255, 255, 255));
-        btnVerificar.setOpaque(false);
         btnVerificar.setText("Verificar el producto");
         btnVerificar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -358,7 +358,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         buttonGroup1.add(btnFinalizacion);
         btnFinalizacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnFinalizacion.setForeground(new java.awt.Color(255, 255, 255));
-        btnFinalizacion.setOpaque(false);
         btnFinalizacion.setText("Registrar finalización");
         btnFinalizacion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -369,7 +368,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         buttonGroup1.add(btnHistorial);
         btnHistorial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnHistorial.setForeground(new java.awt.Color(255, 255, 255));
-        btnHistorial.setOpaque(false);
         btnHistorial.setText("Ver historial de cambios");
         btnHistorial.setToolTipText("");
         btnHistorial.addActionListener(new java.awt.event.ActionListener() {
@@ -381,7 +379,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         buttonGroup1.add(btnComprobante);
         btnComprobante.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnComprobante.setForeground(new java.awt.Color(255, 255, 255));
-        btnComprobante.setOpaque(false);
         btnComprobante.setText("Ver comprobante");
         btnComprobante.setToolTipText("");
         btnComprobante.addActionListener(new java.awt.event.ActionListener() {
@@ -394,7 +391,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         btnEjecutar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnEjecutar.setForeground(new java.awt.Color(23, 20, 13));
         btnEjecutar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnEjecutar.setContentAreaFilled(false);
         btnEjecutar.setOpaque(true);
         btnEjecutar.setText("Ejecutar");
         btnEjecutar.addActionListener(new java.awt.event.ActionListener() {
@@ -403,10 +399,14 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             }
         });
 
+        txtNumeroCorrelativo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
+        txtNumeroCorrelativo.setBackground(new java.awt.Color(251, 237, 197));
+        txtNumeroCorrelativo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtNumeroCorrelativo.setForeground(new java.awt.Color(23, 20, 13));
+
         buttonGroup1.add(btnAdelanto);
         btnAdelanto.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnAdelanto.setForeground(new java.awt.Color(255, 255, 255));
-        btnAdelanto.setOpaque(false);
         btnAdelanto.setText("Confirmar adelanto");
         btnAdelanto.setToolTipText("");
         btnAdelanto.addActionListener(new java.awt.event.ActionListener() {
@@ -418,7 +418,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         buttonGroup1.add(btnCancelacion);
         btnCancelacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnCancelacion.setForeground(new java.awt.Color(255, 255, 255));
-        btnCancelacion.setOpaque(false);
         btnCancelacion.setText("Registrar cancelación");
         btnCancelacion.setToolTipText("");
         btnCancelacion.addActionListener(new java.awt.event.ActionListener() {
@@ -432,7 +431,6 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         jLabel2.setText("Número correlativo");
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
-        pnlFormulario.setBackground(new java.awt.Color(33, 29, 24));
         pnlFormulario.setLayout(pnlFormularioLayout);
         pnlFormularioLayout.setHorizontalGroup(
             pnlFormularioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -449,7 +447,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                                 .addGap(0, 0, Short.MAX_VALUE)))
                         .addGap(2, 2, 2))
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
-                        .addComponent(btnHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 188, Short.MAX_VALUE)
                         .addContainerGap())
                     .addComponent(btnComprobante, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnAdelanto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -496,10 +494,9 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         btnVolver.setBackground(new java.awt.Color(46, 38, 12));
         btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnVolver.setForeground(new java.awt.Color(255, 255, 255));
-        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnVolver.setContentAreaFilled(false);
-        btnVolver.setOpaque(true);
         btnVolver.setText("Volver");
+        btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnVolver.setOpaque(true);
         btnVolver.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnVolverActionPerformed(evt);
@@ -514,39 +511,35 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 .addGroup(pnlOrdenesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlOrdenesLayout.createSequentialGroup()
-                        .addGroup(pnlOrdenesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlOrdenesLayout.createSequentialGroup()
-                                .addGap(0, 41, Short.MAX_VALUE)
-                                .addComponent(pnlTabla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(12, 12, 12))
-                            .addGroup(pnlOrdenesLayout.createSequentialGroup()
-                                .addGap(17, 17, 17)
-                                .addComponent(btnVolver)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(0, 41, Short.MAX_VALUE)
+                        .addComponent(pnlTabla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
                         .addComponent(pnlFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(12, 12, 12))
+            .addGroup(pnlOrdenesLayout.createSequentialGroup()
+                .addGap(64, 64, 64)
+                .addComponent(btnVolver)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         pnlOrdenesLayout.setVerticalGroup(
             pnlOrdenesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlOrdenesLayout.createSequentialGroup()
-                .addContainerGap(14, Short.MAX_VALUE)
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 86, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlOrdenesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlOrdenesLayout.createSequentialGroup()
-                        .addComponent(pnlFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(pnlFormulario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(pnlOrdenesLayout.createSequentialGroup()
                         .addComponent(pnlTabla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
-                        .addComponent(btnVolver)
-                        .addGap(14, 14, 14))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVolver)))
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
-        getContentPane().add(pnlOrdenes, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 862, 717));
+        getContentPane().add(pnlOrdenes, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 862, 660));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imagenes/fondos/ordenes.png"))); // NOI18N
-        getContentPane().add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        getContentPane().add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 862, 660));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

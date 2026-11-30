@@ -37,7 +37,7 @@ public class ReporteProductividad extends ReporteGerencial {
         for (int i = 0; i < ordenes.getContador(); i++) {
             OrdenVenta orden = ordenes.obtener(i);
             if (dni.equals(orden.getDniAlmacenero())) {
-                DetalleVenta[] detalles = orden.getDetalles();
+                LineaDeOrden[] detalles = orden.getDetalles();
                 for (int j = 0; j < detalles.length; j++) {
                     if ("Paquete".equals(detalles[j].getTipo())) {
                         cantidad += detalles[j].getCantidad();

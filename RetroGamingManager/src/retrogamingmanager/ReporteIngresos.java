@@ -17,7 +17,7 @@ public class ReporteIngresos extends ReporteGerencial {
                 continue;
             }
 
-            DetalleVenta[] detalles = comprobante.getDetalles();
+            LineaDeOrden[] detalles = comprobante.getDetalles();
             for (int j = 0; j < detalles.length; j++) {
                 String tipo = detalles[j].getTipo();
                 double importe = detalles[j].getImporte();

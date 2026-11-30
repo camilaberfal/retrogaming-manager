@@ -37,21 +37,20 @@
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
           <Color blue="ff" green="ff" red="ff" type="rgb"/>
         </Property>
+        <Property name="text" type="java.lang.String" value="Volver"/>
         <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
           <Border info="org.netbeans.modules.form.compat2.border.SoftBevelBorderInfo">
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
-        <Property name="text" type="java.lang.String" value="Volver"/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnVolverActionPerformed"/>
       </Events>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="756" y="135" width="110" height="28"/>
+          <AbsoluteConstraints x="30" y="470" width="110" height="28"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -300,7 +299,6 @@
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
         <Property name="text" type="java.lang.String" value="Registrar"/>
       </Properties>
@@ -309,7 +307,7 @@
       </Events>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="20" y="135" width="110" height="30"/>
+          <AbsoluteConstraints x="148" y="135" width="110" height="30"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -329,7 +327,6 @@
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
         <Property name="text" type="java.lang.String" value="Modificar"/>
       </Properties>
@@ -338,7 +335,7 @@
       </Events>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="140" y="135" width="110" height="30"/>
+          <AbsoluteConstraints x="268" y="135" width="110" height="30"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -358,7 +355,6 @@
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
         <Property name="text" type="java.lang.String" value="Eliminar"/>
       </Properties>
@@ -367,7 +363,7 @@
       </Events>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="260" y="135" width="110" height="30"/>
+          <AbsoluteConstraints x="388" y="135" width="110" height="30"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -387,7 +383,6 @@
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
         <Property name="text" type="java.lang.String" value="Limpiar"/>
       </Properties>
@@ -396,7 +391,7 @@
       </Events>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="380" y="135" width="110" height="30"/>
+          <AbsoluteConstraints x="508" y="135" width="110" height="30"/>
         </Constraint>
       </Constraints>
     </Component>
@@ -416,7 +411,6 @@
             <BevelBorder/>
           </Border>
         </Property>
-        <Property name="contentAreaFilled" type="boolean" value="false"/>
         <Property name="opaque" type="boolean" value="true"/>
         <Property name="text" type="java.lang.String" value="Cargar"/>
       </Properties>
@@ -444,7 +438,7 @@
       </AuxValues>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="20" y="185" width="840" height="300"/>
+          <AbsoluteConstraints x="20" y="185" width="840" height="270"/>
         </Constraint>
       </Constraints>
 
@@ -461,6 +455,15 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="ff" green="ff" red="ff" type="rgb"/>
             </Property>
+            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+              <Table columnCount="5" rowCount="0">
+                <Column editable="false" title="DNI" type="java.lang.Object"/>
+                <Column editable="false" title="Nombres" type="java.lang.Object"/>
+                <Column editable="false" title="Apellidos" type="java.lang.Object"/>
+                <Column editable="false" title="Usuario" type="java.lang.Object"/>
+                <Column editable="false" title="Rol" type="java.lang.Object"/>
+              </Table>
+            </Property>
             <Property name="fillsViewportHeight" type="boolean" value="true"/>
             <Property name="gridColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="26" green="31" red="39" type="rgb"/>
@@ -472,18 +475,9 @@
             <Property name="selectionForeground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="d" green="14" red="17" type="rgb"/>
             </Property>
-            <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-              <Table columnCount="5" rowCount="0">
-                <Column editable="false" title="DNI" type="java.lang.Object"/>
-                <Column editable="false" title="Nombres" type="java.lang.Object"/>
-                <Column editable="false" title="Apellidos" type="java.lang.Object"/>
-                <Column editable="false" title="Usuario" type="java.lang.Object"/>
-                <Column editable="false" title="Rol" type="java.lang.Object"/>
-              </Table>
-            </Property>
           </Properties>
           <AuxValues>
-            <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="tblEmpleados.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));&#10;tblEmpleados.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));&#10;tblEmpleados.getTableHeader().setFont(new java.awt.Font(&quot;Century Gothic&quot;, 1, 12));"/>
+            <AuxValue name="JavaCodeGenerator_InitCodePost" type="java.lang.String" value="tblEmpleados.getTableHeader().setBackground(new java.awt.Color(25, 24, 22));&#xa;tblEmpleados.getTableHeader().setForeground(new java.awt.Color(255, 255, 255));&#xa;tblEmpleados.getTableHeader().setFont(new java.awt.Font(&quot;Century Gothic&quot;, 1, 12));"/>
           </AuxValues>
         </Component>
       </SubComponents>

@@ -17,10 +17,10 @@ public class OrdenVenta {
     private String dniVendedor = "";
     private String dniCliente = "";
     private String dniAlmacenero = "";
-    private DetalleVenta[] detalles = new DetalleVenta[0];
+    private LineaDeOrden[] detalles = new LineaDeOrden[0];
     private Fecha fechaFinalizacion;
-    private CuentaVenta cuenta;
-    private DetalleVenta[] inventario = new DetalleVenta[0];
+    private CuentaDeOrden cuenta;
+    private LineaDeOrden[] inventario = new LineaDeOrden[0];
 
     public OrdenVenta(int numero, double total, Fecha fechaEntrega, Hora horaEntrega) {
         this.numero = numero;
@@ -50,8 +50,8 @@ public class OrdenVenta {
     }
 
 
-    void registrarDatosDeVenta(String dniVendedor, String dniCliente, CuentaVenta cuenta,
-            DetalleVenta[] inventario) {
+    void registrarDatosDeVenta(String dniVendedor, String dniCliente, CuentaDeOrden cuenta,
+            LineaDeOrden[] inventario) {
         this.dniVendedor = dniVendedor;
         this.dniCliente = dniCliente;
         this.cuenta = cuenta;
@@ -59,11 +59,11 @@ public class OrdenVenta {
         this.inventario = copiarDetalles(inventario);
     }
 
-    CuentaVenta getCuenta() {
+    CuentaDeOrden getCuenta() {
         return cuenta;
     }
 
-    DetalleVenta[] getInventario() {
+    LineaDeOrden[] getInventario() {
         return copiarDetalles(inventario);
     }
 
@@ -79,7 +79,7 @@ public class OrdenVenta {
         return dniAlmacenero;
     }
 
-    public DetalleVenta[] getDetalles() {
+    public LineaDeOrden[] getDetalles() {
         return copiarDetalles(detalles);
     }
 
@@ -155,8 +155,8 @@ public class OrdenVenta {
         long dias = fechaEntrega.enDias() - fecha.enDias();
         return dias * 1440 + horaEntrega.enMinutos() - hora.enMinutos();
     }
-    private DetalleVenta[] copiarDetalles(DetalleVenta[] originales) {
-        DetalleVenta[] copia = new DetalleVenta[originales.length];
+    private LineaDeOrden[] copiarDetalles(LineaDeOrden[] originales) {
+        LineaDeOrden[] copia = new LineaDeOrden[originales.length];
         for (int i = 0; i < originales.length; i++) {
             copia[i] = originales[i];
         }

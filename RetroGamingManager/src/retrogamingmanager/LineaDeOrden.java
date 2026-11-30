@@ -1,7 +1,7 @@
 
 package retrogamingmanager;
 
-public class DetalleVenta {
+public class LineaDeOrden {
     
     private String tipo;
     private String codigo;
@@ -10,15 +10,15 @@ public class DetalleVenta {
     private int cantidad;
     private String categoria;
 
-    public DetalleVenta(String tipo, String nombre, double precioUnitario, int cantidad) {
+    public LineaDeOrden(String tipo, String nombre, double precioUnitario, int cantidad) {
         this(tipo, "", nombre, precioUnitario, cantidad, "Sin categoría");
     }
 
-    public DetalleVenta(String tipo, String nombre, double precioUnitario, int cantidad, String categoria) {
+    public LineaDeOrden(String tipo, String nombre, double precioUnitario, int cantidad, String categoria) {
         this(tipo, "", nombre, precioUnitario, cantidad, categoria);
     }
 
-    public DetalleVenta(String tipo, String codigo, String nombre, double precioUnitario, int cantidad, String categoria) {
+    public LineaDeOrden(String tipo, String codigo, String nombre, double precioUnitario, int cantidad, String categoria) {
         
         this.tipo = tipo;
         this.codigo = "";

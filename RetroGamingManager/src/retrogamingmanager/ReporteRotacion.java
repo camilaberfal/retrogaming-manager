@@ -17,9 +17,9 @@ public class ReporteRotacion extends ReporteGerencial {
                 continue;
             }
 
-            DetalleVenta[] detalles = orden.getInventario();
+            LineaDeOrden[] detalles = orden.getInventario();
             for (int j = 0; j < detalles.length; j++) {
-                DetalleVenta detalle = detalles[j];
+                LineaDeOrden detalle = detalles[j];
                 if (!"Juguete".equals(detalle.getTipo())) {
                     continue;
                 }

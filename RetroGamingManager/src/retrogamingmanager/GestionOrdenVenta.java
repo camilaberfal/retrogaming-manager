@@ -29,14 +29,14 @@ public class GestionOrdenVenta {
     }
 
     public String crearOrden(double total, Fecha fechaEntrega, Hora horaEntrega) {
-        return crearOrden(total, fechaEntrega, horaEntrega, "", "", new DetalleVenta[0]);
+        return crearOrden(total, fechaEntrega, horaEntrega, "", "", new LineaDeOrden[0]);
     }
 
-    public String crearOrden(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, DetalleVenta[] detalles) {
+    public String crearOrden(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, LineaDeOrden[] detalles) {
         return crearOrden(total, fechaEntrega, horaEntrega, dniVendedor, dniCliente, detalles, "Venta", "Tienda");
     }
     
-    public String crearOrden(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, DetalleVenta[] detalles, String tipoOrden, String tipoEntrega) {
+    public String crearOrden(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, LineaDeOrden[] detalles, String tipoOrden, String tipoEntrega) {
         String error = validarDatosGenerales(total, fechaEntrega, horaEntrega, dniVendedor, dniCliente, detalles, tipoOrden, tipoEntrega);  
         if (error != null) {
             return error;
@@ -47,9 +47,9 @@ public class GestionOrdenVenta {
             return error;
         }
 
-        DetalleVenta[] inventario = obtenerProductosDeInventario(detalles);
+        LineaDeOrden[] inventario = obtenerProductosDeInventario(detalles);
         for (int i = 0; i < inventario.length; i++) {
-            DetalleVenta juguete = inventario[i];
+            LineaDeOrden juguete = inventario[i];
             if ("Juguete".equals(juguete.getTipo())) {
                 for (int j = 0; j < i; j++) {
                     if ("Juguete".equals(inventario[j].getTipo())
@@ -82,7 +82,7 @@ public class GestionOrdenVenta {
         if ("Delivery".equals(tipoEntrega)) {
             envio = COSTO_DELIVERY;
         }
-        CuentaVenta cuenta = facturacion.calcularMontosDeLaOrden(numero, cliente, detalles, envio);
+        CuentaDeOrden cuenta = facturacion.calcularMontosDeLaOrden(numero, cliente, detalles, envio);
         if (!(cuenta.getTotal() > 0)) {
             return "El total de la orden debe ser mayor a cero.";
         }
@@ -152,10 +152,10 @@ public class GestionOrdenVenta {
         return estado.equals("Pendiente") || estado.equals("Confirmada") || estado.equals("En Preparación");
     }
 
-    private long contarUnidades(DetalleVenta[] detalles, String tipo, String codigo) {
+    private long contarUnidades(LineaDeOrden[] detalles, String tipo, String codigo) {
         long cantidad = 0;
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             if (detalle.getTipo().equals(tipo) && (codigo != null && detalle.getCodigo().equals(codigo))) {
                 cantidad += detalle.getCantidad();
             }
@@ -163,10 +163,10 @@ public class GestionOrdenVenta {
         return cantidad;
     }
 
-    private DetalleVenta[] obtenerProductosDeInventario(DetalleVenta[] detalles) {
+    private LineaDeOrden[] obtenerProductosDeInventario(LineaDeOrden[] detalles) {
         int cantidad = 0;
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             if ("Paquete".equals(detalle.getTipo())) {
                 PaquetePromocional paquete = gestionPaquetes.buscar(detalle.getNombre());
                 cantidad += paquete.getContadorJuguetes() + paquete.getContadorServicios();
@@ -175,20 +175,20 @@ public class GestionOrdenVenta {
             }
         }
 
-        DetalleVenta[] productos = new DetalleVenta[cantidad];
+        LineaDeOrden[] productos = new LineaDeOrden[cantidad];
         int posicion = 0;
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             if ("Paquete".equals(detalle.getTipo())) {
                 PaquetePromocional paquete = gestionPaquetes.buscar(detalle.getNombre());
                 for (int i = 0; i < paquete.getContadorJuguetes(); i++) {
                     Juguete juguete = gestionJuguetes.buscar(paquete.getJuguete(i).getCodigo());
-                    productos[posicion++] = new DetalleVenta("Juguete", juguete.getCodigo(), juguete.getNombre(),
+                    productos[posicion++] = new LineaDeOrden("Juguete", juguete.getCodigo(), juguete.getNombre(),
                             0, detalle.getCantidad(), juguete.getCategoria());
                 }
                 for (int i = 0; i < paquete.getContadorServicios(); i++) {
                     ServicioAdicional servicio = gestionServicios.buscar(paquete.getServicio(i).getCodigo());
-                    productos[posicion++] = new DetalleVenta("Servicio", servicio.getCodigo(), servicio.getNombre(),
+                    productos[posicion++] = new LineaDeOrden("Servicio", servicio.getCodigo(), servicio.getNombre(),
                             0, detalle.getCantidad(), "");
                 }
             } else {
@@ -198,13 +198,13 @@ public class GestionOrdenVenta {
         return productos;
     }
 
-    private String validarProductos(DetalleVenta[] detalles) {
+    private String validarProductos(LineaDeOrden[] detalles) {
         if (gestionJuguetes == null || gestionServicios == null || gestionPaquetes == null) {
             return "No se han conectado los catálogos.";
         }
 
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             String tipo = detalle.getTipo();
             String codigo = detalle.getCodigo();
             if ("Juguete".equals(tipo) && gestionJuguetes.buscar(codigo) == null) {
@@ -223,7 +223,7 @@ public class GestionOrdenVenta {
         return null;
     }
 
-    private String validarPaquete(DetalleVenta detalle) {
+    private String validarPaquete(LineaDeOrden detalle) {
         PaquetePromocional paquete = gestionPaquetes.buscar(detalle.getNombre());
         if (paquete == null) {
             return "El paquete no está registrado.";
@@ -250,7 +250,7 @@ public class GestionOrdenVenta {
         return null;
     }
 
-    private String validarExistencias(DetalleVenta[] detalles, OrdenVenta ordenActual) {
+    private String validarExistencias(LineaDeOrden[] detalles, OrdenVenta ordenActual) {
         String error = validarExistenciasJuguetes(detalles, ordenActual);
         if (error != null) {
             return error;
@@ -258,7 +258,7 @@ public class GestionOrdenVenta {
         return validarExistenciasServicios(detalles, ordenActual);
     }
 
-    private String validarExistenciasJuguetes(DetalleVenta[] detalles, OrdenVenta ordenActual) {
+    private String validarExistenciasJuguetes(LineaDeOrden[] detalles, OrdenVenta ordenActual) {
         for (int i = 0; i < gestionJuguetes.getContador(); i++) {
             Juguete juguete = gestionJuguetes.getJuguete(i);
             String codigo = juguete.getCodigo();
@@ -281,7 +281,7 @@ public class GestionOrdenVenta {
         return null;
     }
 
-    private String validarExistenciasServicios(DetalleVenta[] detalles, OrdenVenta ordenActual) {
+    private String validarExistenciasServicios(LineaDeOrden[] detalles, OrdenVenta ordenActual) {
         for (int i = 0; i < gestionServicios.getContador(); i++) {
             ServicioAdicional servicio = gestionServicios.getServicio(i);
             String codigo = servicio.getCodigo();
@@ -305,7 +305,7 @@ public class GestionOrdenVenta {
     }
 
     String descontarInventario(OrdenVenta orden) {
-        DetalleVenta[] productos = orden.getInventario();
+        LineaDeOrden[] productos = orden.getInventario();
         String error = validarProductos(productos);
         if (error != null) {
             return error;
@@ -329,7 +329,7 @@ public class GestionOrdenVenta {
         return null;
     }
 
-    private boolean descontarStock(ConStock producto, String tipo, DetalleVenta[] detalles) {
+    private boolean descontarStock(ConStock producto, String tipo, LineaDeOrden[] detalles) {
         int cantidad = (int) contarUnidades(detalles, tipo, producto.getCodigo());
         if (cantidad <= 0) {
             return false;
@@ -338,7 +338,7 @@ public class GestionOrdenVenta {
         return true;
     }
 
-    private String validarDatosGenerales(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, DetalleVenta[] detalles, String tipoOrden, String tipoEntrega) {
+    private String validarDatosGenerales(double total, Fecha fechaEntrega, Hora horaEntrega, String dniVendedor, String dniCliente, LineaDeOrden[] detalles, String tipoOrden, String tipoEntrega) {
 
         if (cont >= ordenes.length) {
             return "El registro de órdenes está lleno.";

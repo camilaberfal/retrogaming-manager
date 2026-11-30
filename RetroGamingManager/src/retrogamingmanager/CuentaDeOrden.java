@@ -4,9 +4,9 @@ package retrogamingmanager;
  *
  * @author camila
  */
-public class CuentaVenta {
+public class CuentaDeOrden {
     int numeroOrden;
-    private DetalleVenta[] detalles;
+    private LineaDeOrden[] detalles;
     double descuento;
     double envio;
     double subtotal;
@@ -14,7 +14,7 @@ public class CuentaVenta {
     double adelanto;
     private double total;
 
-    CuentaVenta(int numeroOrden, DetalleVenta[] detalles, double descuento, double envio, double subtotal, double igv, double adelanto) {
+    CuentaDeOrden(int numeroOrden, LineaDeOrden[] detalles, double descuento, double envio, double subtotal, double igv, double adelanto) {
         this.numeroOrden = numeroOrden;
         this.detalles = copiarDetalles(detalles);
         this.descuento = descuento;
@@ -25,7 +25,7 @@ public class CuentaVenta {
         registrarAdelanto(adelanto);
     }
 
-    DetalleVenta[] getDetalles() {
+    LineaDeOrden[] getDetalles() {
         return copiarDetalles(detalles);
     }
 
@@ -47,7 +47,7 @@ public class CuentaVenta {
         filas[1] = "";
         int fila = 2;
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             filas[fila++] = String.format("%s - %s: %d × S/ %.2f = S/ %.2f",
                     detalle.getTipo(), detalle.getNombre(), detalle.getCantidad(),
                     detalle.getPrecioUnitario(), detalle.getImporte());
@@ -62,8 +62,8 @@ public class CuentaVenta {
         filas[fila] = String.format("Saldo a pagar: S/ %.2f", getSaldo());
         return filas;
     }
-    private DetalleVenta[] copiarDetalles(DetalleVenta[] originales) {
-        DetalleVenta[] copia = new DetalleVenta[originales.length];
+    private LineaDeOrden[] copiarDetalles(LineaDeOrden[] originales) {
+        LineaDeOrden[] copia = new LineaDeOrden[originales.length];
         for (int i = 0; i < originales.length; i++) {
             copia[i] = originales[i];
         }

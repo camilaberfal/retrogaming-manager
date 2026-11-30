@@ -14,11 +14,11 @@ public class FacturacionAutomatica {
         cantidadComprobantes = 0;
     }
 
-    public String generarBoletaDePago(CuentaVenta cuenta) {
+    public String generarBoletaDePago(CuentaDeOrden cuenta) {
         return registrarComprobante(cuenta, "Boleta", "", "");
     }
 
-    public String generarFacturaDePago(CuentaVenta cuenta, String ruc, String razonSocial) {
+    public String generarFacturaDePago(CuentaDeOrden cuenta, String ruc, String razonSocial) {
         if (ruc.equals("") || razonSocial.equals("")) {
             return "Ingresa el RUC y la razón social.";
         }
@@ -26,7 +26,7 @@ public class FacturacionAutomatica {
         return registrarComprobante(cuenta, "Factura", ruc, razonSocial);
     }
 
-    private String registrarComprobante(CuentaVenta cuenta, String tipo, String ruc, String razonSocial) {
+    private String registrarComprobante(CuentaDeOrden cuenta, String tipo, String ruc, String razonSocial) {
         if (tieneComprobante(cuenta.numeroOrden)) {
             return "La orden ya tiene un comprobante.";
         }
@@ -49,11 +49,11 @@ public class FacturacionAutomatica {
         return null;
     }
 
-    CuentaVenta calcularMontosDeLaOrden(int numero, Clientes cliente, DetalleVenta[] detalles, double envio) {
+    CuentaDeOrden calcularMontosDeLaOrden(int numero, Clientes cliente, LineaDeOrden[] detalles, double envio) {
         double sumaDetalles = 0;
         double sumaJuguetes = 0;
         for (int indice = 0; indice < detalles.length; indice++) {
-            DetalleVenta detalle = detalles[indice];
+            LineaDeOrden detalle = detalles[indice];
             double importe = detalle.getImporte();
             sumaDetalles += importe;
             if ("Juguete".equals(detalle.getTipo())) {
@@ -64,7 +64,7 @@ public class FacturacionAutomatica {
         double descuento = sumaJuguetes * cliente.calcularDescuento();
         double subtotal = sumaDetalles - descuento + envio;
         double igv = subtotal * TASA_IGV;
-        return new CuentaVenta(numero, detalles, descuento, envio, subtotal, igv, 0);
+        return new CuentaDeOrden(numero, detalles, descuento, envio, subtotal, igv, 0);
     }
 
     public Comprobante obtener(int indice) {

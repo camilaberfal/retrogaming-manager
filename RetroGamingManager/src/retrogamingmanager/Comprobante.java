@@ -9,10 +9,10 @@ public class Comprobante {
     private String tipo;
     private String ruc;
     private String razonSocial;
-    private CuentaVenta cuenta;
+    private CuentaDeOrden cuenta;
     private Fecha fechaEmision;
 
-    Comprobante(int numero, String tipo, String ruc, String razonSocial, CuentaVenta cuenta) {
+    Comprobante(int numero, String tipo, String ruc, String razonSocial, CuentaDeOrden cuenta) {
         this.numero = numero;
         this.tipo = tipo;
         this.ruc = ruc;
@@ -67,7 +67,7 @@ public class Comprobante {
         return razonSocial;
     }
 
-    public DetalleVenta[] getDetalles() {
+    public LineaDeOrden[] getDetalles() {
         return cuenta.getDetalles();
     }
 
