@@ -1,11 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package retrogamingmanager;
 
 import javax.swing.JFrame;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -13,48 +8,49 @@ import javax.swing.JOptionPane;
  */
 public class MenuPrincipal extends javax.swing.JFrame {
 
-    private final Empleados empleado;
-    private final GestionPersonal gestionPersonal;
-    private final GestionClientes gestionClientes;
-    private final GestionEstadoOrden gestionEstadoOrden;
-    private final GestionJuguetes gestionJuguetes;
-    private final GestionServicios gestionServicios;
+    private JFrame[] ventanasSesion = new JFrame[8];
+    private Empleados empleado;
+    private GestionPersonal gestionPersonal;
+    private GestionClientes gestionClientes;
+    private GestionEstadoOrden gestionEstadoOrden;
+    private GestionJuguetes gestionJuguetes;
+    private GestionServicios gestionServicios;
+    private GestionPaquetes gestionPaquetes;
 
     public MenuPrincipal(Empleados empleado, GestionPersonal gestionPersonal, GestionClientes gestionClientes,
             GestionEstadoOrden gestionEstadoOrden, GestionJuguetes gestionJuguetes,
-            GestionServicios gestionServicios) {
+            GestionServicios gestionServicios, GestionPaquetes gestionPaquetes) {
         this.empleado = empleado;
         this.gestionPersonal = gestionPersonal;
         this.gestionClientes = gestionClientes;
         this.gestionEstadoOrden = gestionEstadoOrden;
         this.gestionJuguetes = gestionJuguetes;
         this.gestionServicios = gestionServicios;
+        this.gestionPaquetes = gestionPaquetes;
         initComponents();
 
         lblBienvenida.setText("Bienvenido, " + empleado.getNombres() + " " + empleado.getApellidos());
         lblRol.setText("Rol: " + empleado.getRol());
 
-        // Cada rol ve solo sus botones
         String rol = empleado.getRol();
         btnSeguimiento.setVisible(rol.equals("Vendedor"));
         btnPreparacion.setVisible(rol.equals("Almacenero"));
+        btnNuevaOrden.setVisible(rol.equals("Vendedor"));
         if (!rol.equals("Administrador")) {
             btnEmpleados.setVisible(false);
             btnReportes.setVisible(false);
             btnJuguetes.setVisible(false);
             btnServicios.setVisible(false);
+            btnPaquetes.setVisible(false);
         }
         if (rol.equals("Almacenero")) {
             btnClientes.setVisible(false);
-            btnNuevaOrden.setVisible(false);
         }
 
-        btnSeguimiento.addActionListener(evt -> abrirGestionEstadoOrden());
-        btnPreparacion.addActionListener(evt -> abrirGestionEstadoOrden());
         setLocationRelativeTo(null);
     }
 
-
+    @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -65,6 +61,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         btnClientes = new javax.swing.JButton();
         btnJuguetes = new javax.swing.JButton();
         btnServicios = new javax.swing.JButton();
+        btnPaquetes = new javax.swing.JButton();
         btnNuevaOrden = new javax.swing.JButton();
         btnInventario = new javax.swing.JButton();
         btnSeguimiento = new javax.swing.JButton();
@@ -78,12 +75,12 @@ public class MenuPrincipal extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblBienvenida.setFont(new java.awt.Font("Poppins SemiBold", 0, 21)); // NOI18N
+        lblBienvenida.setFont(new java.awt.Font("Century Gothic", 1, 21)); // NOI18N
         lblBienvenida.setForeground(new java.awt.Color(252, 245, 224));
         lblBienvenida.setText("Bienvenido");
         getContentPane().add(lblBienvenida, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 20, 405, 32));
 
-        lblRol.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        lblRol.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         lblRol.setForeground(new java.awt.Color(253, 216, 24));
         lblRol.setText("Rol");
         getContentPane().add(lblRol, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 54, 405, 22));
@@ -92,7 +89,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 8));
 
         btnEmpleados.setBackground(new java.awt.Color(25, 24, 22));
-        btnEmpleados.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnEmpleados.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnEmpleados.setForeground(new java.awt.Color(252, 245, 224));
         btnEmpleados.setText("Gestión de empleados");
         btnEmpleados.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -107,7 +104,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.add(btnEmpleados);
 
         btnClientes.setBackground(new java.awt.Color(25, 24, 22));
-        btnClientes.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnClientes.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnClientes.setForeground(new java.awt.Color(252, 245, 224));
         btnClientes.setText("Gestión de clientes");
         btnClientes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -122,7 +119,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.add(btnClientes);
 
         btnJuguetes.setBackground(new java.awt.Color(25, 24, 22));
-        btnJuguetes.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnJuguetes.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnJuguetes.setForeground(new java.awt.Color(252, 245, 224));
         btnJuguetes.setText("Juguetes");
         btnJuguetes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -137,7 +134,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.add(btnJuguetes);
 
         btnServicios.setBackground(new java.awt.Color(25, 24, 22));
-        btnServicios.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnServicios.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnServicios.setForeground(new java.awt.Color(252, 245, 224));
         btnServicios.setText("Servicios adicionales");
         btnServicios.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -151,8 +148,23 @@ public class MenuPrincipal extends javax.swing.JFrame {
         });
         jPanel1.add(btnServicios);
 
+        btnPaquetes.setBackground(new java.awt.Color(25, 24, 22));
+        btnPaquetes.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
+        btnPaquetes.setForeground(new java.awt.Color(252, 245, 224));
+        btnPaquetes.setText("Paquetes promocionales");
+        btnPaquetes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnPaquetes.setContentAreaFilled(false);
+        btnPaquetes.setOpaque(true);
+        btnPaquetes.setPreferredSize(new java.awt.Dimension(196, 38));
+        btnPaquetes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPaquetesActionPerformed(evt);
+            }
+        });
+        jPanel1.add(btnPaquetes);
+
         btnNuevaOrden.setBackground(new java.awt.Color(25, 24, 22));
-        btnNuevaOrden.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnNuevaOrden.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnNuevaOrden.setForeground(new java.awt.Color(252, 245, 224));
         btnNuevaOrden.setText("Nueva orden");
         btnNuevaOrden.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -161,13 +173,13 @@ public class MenuPrincipal extends javax.swing.JFrame {
         btnNuevaOrden.setPreferredSize(new java.awt.Dimension(196, 38));
         btnNuevaOrden.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPendienteActionPerformed(evt);
+                btnNuevaOrdenActionPerformed(evt);
             }
         });
         jPanel1.add(btnNuevaOrden);
 
         btnInventario.setBackground(new java.awt.Color(25, 24, 22));
-        btnInventario.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnInventario.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnInventario.setForeground(new java.awt.Color(252, 245, 224));
         btnInventario.setText("Consulta de inventario");
         btnInventario.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -182,27 +194,37 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.add(btnInventario);
 
         btnSeguimiento.setBackground(new java.awt.Color(25, 24, 22));
-        btnSeguimiento.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnSeguimiento.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnSeguimiento.setForeground(new java.awt.Color(252, 245, 224));
         btnSeguimiento.setText("Seguimiento de órdenes");
         btnSeguimiento.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnSeguimiento.setContentAreaFilled(false);
         btnSeguimiento.setOpaque(true);
         btnSeguimiento.setPreferredSize(new java.awt.Dimension(196, 38));
+        btnSeguimiento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSeguimientoActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnSeguimiento);
 
         btnPreparacion.setBackground(new java.awt.Color(25, 24, 22));
-        btnPreparacion.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnPreparacion.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnPreparacion.setForeground(new java.awt.Color(252, 245, 224));
         btnPreparacion.setText("Preparación y entrega");
         btnPreparacion.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnPreparacion.setContentAreaFilled(false);
         btnPreparacion.setOpaque(true);
         btnPreparacion.setPreferredSize(new java.awt.Dimension(196, 38));
+        btnPreparacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPreparacionActionPerformed(evt);
+            }
+        });
         jPanel1.add(btnPreparacion);
 
         btnReportes.setBackground(new java.awt.Color(25, 24, 22));
-        btnReportes.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnReportes.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnReportes.setForeground(new java.awt.Color(252, 245, 224));
         btnReportes.setText("Reportes");
         btnReportes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -217,7 +239,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
         jPanel1.add(btnReportes);
 
         btnCerrarSesion.setBackground(new java.awt.Color(46, 38, 12));
-        btnCerrarSesion.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnCerrarSesion.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnCerrarSesion.setForeground(new java.awt.Color(253, 216, 24));
         btnCerrarSesion.setText("Cerrar sesión");
         btnCerrarSesion.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -241,60 +263,94 @@ public class MenuPrincipal extends javax.swing.JFrame {
 
     private void btnEmpleadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadosActionPerformed
         VentanaEmpleados ventana = new VentanaEmpleados(gestionPersonal, empleado);
-        ventana.setVisible(true);
+        abrirVentana(ventana);
     }//GEN-LAST:event_btnEmpleadosActionPerformed
 
     private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
         VentanaClientes ventana = new VentanaClientes(gestionClientes);
-        ventana.setVisible(true);
+        abrirVentana(ventana);
     }//GEN-LAST:event_btnClientesActionPerformed
 
     private void btnJuguetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJuguetesActionPerformed
-        abrirVentana(new VentanaJuguetes(gestionJuguetes));
+        VentanaJuguetes ventana = new VentanaJuguetes(gestionJuguetes);
+        ventana.setMenuPrincipal(this);
+        abrirVentana(ventana);
     }//GEN-LAST:event_btnJuguetesActionPerformed
 
     private void btnServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnServiciosActionPerformed
-        abrirVentana(new VentanaServicios(gestionServicios));
+        VentanaServicios ventana = new VentanaServicios(gestionServicios);
+        ventana.setMenuPrincipal(this);
+        abrirVentana(ventana);
     }//GEN-LAST:event_btnServiciosActionPerformed
+
+    private void btnPaquetesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaquetesActionPerformed
+        VentanaPaquetes ventana = new VentanaPaquetes(gestionJuguetes, gestionServicios, gestionPaquetes);
+        ventana.setMenuPrincipal(this);
+        abrirVentana(ventana);
+    }//GEN-LAST:event_btnPaquetesActionPerformed
 
     private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
         abrirVentana(new VentanaListaJuguetes(gestionJuguetes));
     }//GEN-LAST:event_btnInventarioActionPerformed
 
-    private void btnPendienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPendienteActionPerformed
-        JOptionPane.showMessageDialog(this, "Disponible en la integración");
-    }//GEN-LAST:event_btnPendienteActionPerformed
+    private void btnNuevaOrdenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaOrdenActionPerformed
+        if ("Vendedor".equals(empleado.getRol())) {
+            abrirVentana(new VentanaNuevaOrden(gestionJuguetes, gestionServicios, gestionPaquetes, gestionClientes,
+                    gestionEstadoOrden.getGestionOrdenVenta(), empleado.getDNI()));
+        }
+    }//GEN-LAST:event_btnNuevaOrdenActionPerformed
 
     private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
         if ("Administrador".equals(empleado.getRol())) {
             GestionReportesGerenciales gestion = new GestionReportesGerenciales(gestionEstadoOrden, gestionPersonal, gestionClientes);
-            new VentanaReportes(gestion).setVisible(true);
+            abrirVentana(new VentanaReportes(gestion));
         }
     }//GEN-LAST:event_btnReportesActionPerformed
 
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
-        dispose();
+        for (int i = 0; i < ventanasSesion.length; i++) {
+            if (ventanasSesion[i] != null) {
+                ventanasSesion[i].setVisible(false);
+                ventanasSesion[i] = null;
+            }
+        }
+        setVisible(false);
         Login login = new Login(gestionPersonal, gestionClientes, gestionEstadoOrden,
-                gestionJuguetes, gestionServicios);
+                gestionJuguetes, gestionServicios, gestionPaquetes);
         login.setVisible(true);
     }//GEN-LAST:event_btnCerrarSesionActionPerformed
 
+    private void btnSeguimientoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeguimientoActionPerformed
+        abrirGestionEstadoOrden();
+    }//GEN-LAST:event_btnSeguimientoActionPerformed
+
+    private void btnPreparacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPreparacionActionPerformed
+        abrirGestionEstadoOrden();
+    }//GEN-LAST:event_btnPreparacionActionPerformed
+
     private void abrirGestionEstadoOrden() {
-        abrirVentana(new VentanaGestionEstadoOrden(gestionEstadoOrden, empleado));
+        VentanaGestionEstadoOrden ventana = new VentanaGestionEstadoOrden(gestionEstadoOrden, empleado);
+        ventana.setMenuPrincipal(this);
+        abrirVentana(ventana);
     }
 
-    private void abrirVentana(JFrame ventana) {
-        ventana.addWindowListener(new java.awt.event.WindowAdapter() {
-            @Override
-            public void windowClosed(java.awt.event.WindowEvent evento) {
-                setVisible(true);
+    public void abrirVentana(JFrame ventana) {
+        for (int i = 0; i < ventanasSesion.length; i++) {
+            if (ventanasSesion[i] == null || !ventanasSesion[i].isVisible()) {
+                ventanasSesion[i] = ventana;
+                ventana.setVisible(true);
+                return;
             }
-        });
-        setVisible(false);
+        }
+
+        JFrame[] ampliadas = new JFrame[ventanasSesion.length * 2];
+        for (int i = 0; i < ventanasSesion.length; i++) {
+            ampliadas[i] = ventanasSesion[i];
+        }
+        ampliadas[ventanasSesion.length] = ventana;
+        ventanasSesion = ampliadas;
         ventana.setVisible(true);
     }
-
-
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCerrarSesion;
@@ -307,6 +363,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnReportes;
     private javax.swing.JButton btnSeguimiento;
     private javax.swing.JButton btnServicios;
+    private javax.swing.JButton btnPaquetes;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBienvenida;

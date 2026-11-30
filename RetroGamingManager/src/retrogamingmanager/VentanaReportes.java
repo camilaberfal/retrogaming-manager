@@ -1,7 +1,7 @@
 package retrogamingmanager;
 
+
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -9,72 +9,121 @@ import javax.swing.table.DefaultTableModel;
  * @author camila
  */
 public class VentanaReportes extends javax.swing.JFrame {
+
     private GestionReportesGerenciales gestion;
+    private DefaultTableModel modeloRotacion;
+    private DefaultTableModel modeloProductividad;
+    private DefaultTableModel modeloClientes;
+    private DefaultTableModel modeloIngresos;
 
     public VentanaReportes(GestionReportesGerenciales gestion) {
         this.gestion = gestion;
         initComponents();
+        modeloRotacion = (DefaultTableModel) tablaRotacion.getModel();
+        modeloProductividad = (DefaultTableModel) tablaProductividad.getModel();
+        modeloClientes = (DefaultTableModel) tablaClientes.getModel();
+        modeloIngresos = (DefaultTableModel) tablaIngresos.getModel();
 
-        String hoy = Fecha.hoy().toString();
-        txtDesde.setText(hoy);
-        txtHasta.setText(hoy);
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        txtDesdeDia.setText("" + hoy.getDayOfMonth());
+        txtDesdeMes.setText("" + hoy.getMonthValue());
+        txtDesdeAnio.setText("" + hoy.getYear());
+        txtHastaDia.setText("" + hoy.getDayOfMonth());
+        txtHastaMes.setText("" + hoy.getMonthValue());
+        txtHastaAnio.setText("" + hoy.getYear());
         mostrarReportes();
         setLocationRelativeTo(null);
     }
 
     private void mostrarReportes() {
-        Fecha desde;
-        Fecha hasta;
-            desde = leerFecha(txtDesde.getText());
-            hasta = leerFecha(txtHasta.getText());
-
-        if (desde.enDias() > hasta.enDias()) {
-            JOptionPane.showMessageDialog(this, "La fecha Desde debe ser anterior o igual a Hasta.");
+        Fecha desde = leerFecha(txtDesdeDia.getText(), txtDesdeMes.getText(), txtDesdeAnio.getText());
+        Fecha hasta = leerFecha(txtHastaDia.getText(), txtHastaMes.getText(), txtHastaAnio.getText());
+        String error = gestion.validarPeriodo(desde, hasta);
+        if (error != null) {
+            JOptionPane.showMessageDialog(this, error);
             return;
         }
 
-        mostrarTabla(tablaRotacion, gestion.generarRotacion(desde, hasta));
-        mostrarTabla(tablaProductividad, gestion.generarProductividad());
-        mostrarTabla(tablaClientes, gestion.generarClientesConMasCompras());
-        mostrarTabla(tablaIngresos, gestion.generarIngresos(desde, hasta));
+        mostrarRotacion(gestion.generarRotacion(desde, hasta));
+        mostrarProductividad(gestion.generarProductividad());
+        mostrarClientes(gestion.generarClientesConMasCompras());
+        mostrarIngresos(gestion.generarIngresos(desde, hasta));
     }
 
-    private Fecha leerFecha(String texto) {
-        String[] partes = texto.split("/", -1);
-        if (partes.length != 3 || partes[2].length() != 4) {
-            throw new IllegalArgumentException();
-        }
-        int dia = Integer.parseInt(partes[0]);
-        int mes = Integer.parseInt(partes[1]);
-        int anio = Integer.parseInt(partes[2]);
-        return new Fecha(anio, mes, dia);
-    }
-
-    private void mostrarTabla(JTable tabla, ReporteGerencial reporte) {
-        DefaultTableModel modelo = (DefaultTableModel) tabla.getModel();
-        modelo.setNumRows(0);
-
-        Object[][] filas = reporte.generarFilas();
-        for (int i = 0; i < filas.length; i++) {
-            Object[] fila = filas[i];
-            modelo.addRow(fila);
+    private void mostrarRotacion(ReporteRotacion reporte) {
+        modeloRotacion.setNumRows(0);
+        for (int i = 0; i < reporte.getCantidadCategorias(); i++) {
+            Object[] fila = {reporte.getCategoria(i), reporte.getUnidades(i), String.format("%.2f", reporte.getPorcentaje(i))};
+            modeloRotacion.addRow(fila);
         }
     }
-    
+
+    private void mostrarProductividad(ReporteProductividad reporte) {
+        modeloProductividad.setNumRows(0);
+        for (int i = 0; i < reporte.getCantidadEmpleados(); i++) {
+            Empleados empleado = reporte.obtenerEmpleado(i);
+            String rol = empleado.getRol();
+            if ("Vendedor".equals(rol) || "Almacenero".equals(rol)) {
+                String dni = empleado.getDNI();
+                String nombre = empleado.getNombres() + " " + empleado.getApellidos();
+                Object[] fila = {nombre, rol, reporte.contarOrdenesRegistradas(dni),
+                    reporte.contarPaquetesVerificados(dni)};
+                modeloProductividad.addRow(fila);
+            }
+        }
+    }
+
+    private void mostrarClientes(ReporteClientes reporte) {
+        modeloClientes.setNumRows(0);
+        Clientes[] clientes = reporte.obtenerClientesOrdenados();
+        for (int i = 0; i < clientes.length; i++) {
+            Clientes cliente = clientes[i];
+            String nombre = cliente.getNombres() + " " + cliente.getApellidos();
+            Object[] fila = {cliente.getDNI(), nombre, cliente.getComprasFinalizadas()};
+            modeloClientes.addRow(fila);
+        }
+    }
+
+    private void mostrarIngresos(ReporteIngresos reporte) {
+        modeloIngresos.setNumRows(0);
+        String[] conceptos = {"Juguetes", "Servicios adicionales", "Paquetes promocionales", "Total"};
+        double[] importes = {reporte.getJuguetes(), reporte.getServicios(), reporte.getPaquetes(), reporte.getTotal()};
+        for (int i = 0; i < conceptos.length; i++) {
+            Object[] fila = {conceptos[i], String.format("%.2f", importes[i])};
+            modeloIngresos.addRow(fila);
+        }
+    }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         lblDesde = new javax.swing.JLabel();
-        txtDesde = new javax.swing.JTextField();
-        txtDesde.setBackground(new java.awt.Color(251, 237, 197));
-        txtDesde.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        txtDesde.setForeground(new java.awt.Color(23, 20, 13));
+        txtDesdeDia = new javax.swing.JTextField();
+        txtDesdeDia.setBackground(new java.awt.Color(251, 237, 197));
+        txtDesdeDia.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtDesdeDia.setForeground(new java.awt.Color(23, 20, 13));
+        txtDesdeMes = new javax.swing.JTextField();
+        txtDesdeMes.setBackground(new java.awt.Color(251, 237, 197));
+        txtDesdeMes.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtDesdeMes.setForeground(new java.awt.Color(23, 20, 13));
+        txtDesdeAnio = new javax.swing.JTextField();
+        txtDesdeAnio.setBackground(new java.awt.Color(251, 237, 197));
+        txtDesdeAnio.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtDesdeAnio.setForeground(new java.awt.Color(23, 20, 13));
         lblHasta = new javax.swing.JLabel();
-        txtHasta = new javax.swing.JTextField();
-        txtHasta.setBackground(new java.awt.Color(251, 237, 197));
-        txtHasta.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        txtHasta.setForeground(new java.awt.Color(23, 20, 13));
+        txtHastaDia = new javax.swing.JTextField();
+        txtHastaDia.setBackground(new java.awt.Color(251, 237, 197));
+        txtHastaDia.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHastaDia.setForeground(new java.awt.Color(23, 20, 13));
+        txtHastaMes = new javax.swing.JTextField();
+        txtHastaMes.setBackground(new java.awt.Color(251, 237, 197));
+        txtHastaMes.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHastaMes.setForeground(new java.awt.Color(23, 20, 13));
+        txtHastaAnio = new javax.swing.JTextField();
+        txtHastaAnio.setBackground(new java.awt.Color(251, 237, 197));
+        txtHastaAnio.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtHastaAnio.setForeground(new java.awt.Color(23, 20, 13));
         btnGenerar = new javax.swing.JButton();
         btnCerrar = new javax.swing.JButton();
         scrollReportes = new javax.swing.JScrollPane();
@@ -98,57 +147,68 @@ public class VentanaReportes extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblDesde.setFont(new java.awt.Font("Poppins Medium", 0, 11)); // NOI18N
+        lblDesde.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         lblDesde.setForeground(new java.awt.Color(252, 245, 224));
-        lblDesde.setText("Desde (dd/mm/aaaa)");
+        lblDesde.setText("Desde (día, mes, año)");
         getContentPane().add(lblDesde, new org.netbeans.lib.awtextra.AbsoluteConstraints(27, 100, 130, 26));
-        getContentPane().add(txtDesde, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 100, 100, 26));
+        getContentPane().add(txtDesdeDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(147, 100, 29, 26));
+        getContentPane().add(txtDesdeMes, new org.netbeans.lib.awtextra.AbsoluteConstraints(181, 100, 29, 26));
+        getContentPane().add(txtDesdeAnio, new org.netbeans.lib.awtextra.AbsoluteConstraints(215, 100, 51, 26));
 
-        lblHasta.setFont(new java.awt.Font("Poppins Medium", 0, 11)); // NOI18N
+        lblHasta.setFont(new java.awt.Font("Century Gothic", 0, 11)); // NOI18N
         lblHasta.setForeground(new java.awt.Color(252, 245, 224));
-        lblHasta.setText("Hasta (dd/mm/aaaa)");
+        lblHasta.setText("Hasta (día, mes, año)");
         getContentPane().add(lblHasta, new org.netbeans.lib.awtextra.AbsoluteConstraints(257, 100, 130, 26));
-        getContentPane().add(txtHasta, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 100, 100, 26));
+        getContentPane().add(txtHastaDia, new org.netbeans.lib.awtextra.AbsoluteConstraints(377, 100, 29, 26));
+        getContentPane().add(txtHastaMes, new org.netbeans.lib.awtextra.AbsoluteConstraints(411, 100, 29, 26));
+        getContentPane().add(txtHastaAnio, new org.netbeans.lib.awtextra.AbsoluteConstraints(445, 100, 51, 26));
 
         btnGenerar.setBackground(new java.awt.Color(253, 216, 24));
-        btnGenerar.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnGenerar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnGenerar.setForeground(new java.awt.Color(23, 20, 13));
         btnGenerar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnGenerar.setContentAreaFilled(false);
         btnGenerar.setOpaque(true);
         btnGenerar.setText("Generar reportes");
-        btnGenerar.addActionListener(this::generarActionPerformed);
+        btnGenerar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                generarActionPerformed(evt);
+            }
+        });
         getContentPane().add(btnGenerar, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 100, 145, 26));
 
         btnCerrar.setBackground(new java.awt.Color(46, 38, 12));
-        btnCerrar.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnCerrar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnCerrar.setForeground(new java.awt.Color(253, 216, 24));
         btnCerrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCerrar.setContentAreaFilled(false);
         btnCerrar.setOpaque(true);
         btnCerrar.setText("Cerrar");
-        btnCerrar.addActionListener(this::cerrarActionPerformed);
+        btnCerrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cerrarActionPerformed(evt);
+            }
+        });
         getContentPane().add(btnCerrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 570, 80, 28));
 
         panelReportes.setBackground(new java.awt.Color(33, 29, 24));
         panelReportes.setPreferredSize(new java.awt.Dimension(590, 880));
         panelReportes.setLayout(null);
 
-        lblRotacion.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        lblRotacion.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         lblRotacion.setForeground(new java.awt.Color(253, 216, 24));
         lblRotacion.setText("Rotación por categoría");
         panelReportes.add(lblRotacion);
         lblRotacion.setBounds(10, 10, 570, 25);
 
         tablaRotacion.setBackground(new java.awt.Color(25, 24, 22));
-        tablaRotacion.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tablaRotacion.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tablaRotacion.setForeground(new java.awt.Color(252, 245, 224));
         tablaRotacion.setFillsViewportHeight(true);
         tablaRotacion.setGridColor(new java.awt.Color(57, 49, 38));
         tablaRotacion.setRowHeight(24);
         tablaRotacion.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tablaRotacion.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tablaRotacion);
         tablaRotacion.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -166,27 +226,25 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollRotacion.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrollRotacion);
         scrollRotacion.setViewportView(tablaRotacion);
 
         panelReportes.add(scrollRotacion);
         scrollRotacion.setBounds(10, 38, 565, 180);
 
-        lblProductividad.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        lblProductividad.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         lblProductividad.setForeground(new java.awt.Color(253, 216, 24));
         lblProductividad.setText("Productividad del personal");
         panelReportes.add(lblProductividad);
         lblProductividad.setBounds(10, 228, 570, 25);
 
         tablaProductividad.setBackground(new java.awt.Color(25, 24, 22));
-        tablaProductividad.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tablaProductividad.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tablaProductividad.setForeground(new java.awt.Color(252, 245, 224));
         tablaProductividad.setFillsViewportHeight(true);
         tablaProductividad.setGridColor(new java.awt.Color(57, 49, 38));
         tablaProductividad.setRowHeight(24);
         tablaProductividad.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tablaProductividad.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tablaProductividad);
         tablaProductividad.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -204,27 +262,25 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollProductividad.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrollProductividad);
         scrollProductividad.setViewportView(tablaProductividad);
 
         panelReportes.add(scrollProductividad);
         scrollProductividad.setBounds(10, 256, 565, 180);
 
-        lblClientes.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        lblClientes.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         lblClientes.setForeground(new java.awt.Color(253, 216, 24));
         lblClientes.setText("Clientes con más compras");
         panelReportes.add(lblClientes);
         lblClientes.setBounds(10, 446, 570, 25);
 
         tablaClientes.setBackground(new java.awt.Color(25, 24, 22));
-        tablaClientes.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tablaClientes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tablaClientes.setForeground(new java.awt.Color(252, 245, 224));
         tablaClientes.setFillsViewportHeight(true);
         tablaClientes.setGridColor(new java.awt.Color(57, 49, 38));
         tablaClientes.setRowHeight(24);
         tablaClientes.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tablaClientes.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tablaClientes);
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -242,27 +298,25 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollClientes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrollClientes);
         scrollClientes.setViewportView(tablaClientes);
 
         panelReportes.add(scrollClientes);
         scrollClientes.setBounds(10, 474, 565, 180);
 
-        lblIngresos.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        lblIngresos.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         lblIngresos.setForeground(new java.awt.Color(253, 216, 24));
         lblIngresos.setText("Ingresos por concepto");
         panelReportes.add(lblIngresos);
         lblIngresos.setBounds(10, 664, 570, 25);
 
         tablaIngresos.setBackground(new java.awt.Color(25, 24, 22));
-        tablaIngresos.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tablaIngresos.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tablaIngresos.setForeground(new java.awt.Color(252, 245, 224));
         tablaIngresos.setFillsViewportHeight(true);
         tablaIngresos.setGridColor(new java.awt.Color(57, 49, 38));
         tablaIngresos.setRowHeight(24);
         tablaIngresos.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tablaIngresos.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tablaIngresos);
         tablaIngresos.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -280,19 +334,17 @@ public class VentanaReportes extends javax.swing.JFrame {
             }
         });
         scrollIngresos.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrollIngresos);
         scrollIngresos.setViewportView(tablaIngresos);
 
         panelReportes.add(scrollIngresos);
         scrollIngresos.setBounds(10, 692, 565, 180);
 
         scrollReportes.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrollReportes);
         scrollReportes.setViewportView(panelReportes);
 
         getContentPane().add(scrollReportes, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 130, 615, 423));
 
-        jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 23)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(252, 245, 224));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Reportes Gerenciales");
@@ -333,7 +385,16 @@ public class VentanaReportes extends javax.swing.JFrame {
     private javax.swing.JTable tablaIngresos;
     private javax.swing.JTable tablaProductividad;
     private javax.swing.JTable tablaRotacion;
-    private javax.swing.JTextField txtDesde;
-    private javax.swing.JTextField txtHasta;
+    private javax.swing.JTextField txtDesdeDia;
+    private javax.swing.JTextField txtDesdeMes;
+    private javax.swing.JTextField txtDesdeAnio;
+    private javax.swing.JTextField txtHastaDia;
+    private javax.swing.JTextField txtHastaMes;
+    private javax.swing.JTextField txtHastaAnio;
     // End of variables declaration//GEN-END:variables
+
+
+    public Fecha leerFecha(String dia, String mes, String anio) {
+        return new Fecha(Integer.parseInt(anio), Integer.parseInt(mes), Integer.parseInt(dia));
+    }
 }

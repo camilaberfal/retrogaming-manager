@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
 
 /**
@@ -9,6 +5,7 @@ package retrogamingmanager;
  * @author emmanuel
  */
 public class GestionPersonal {
+    private Validaciones validaciones = new Validaciones();
     private Empleados[] empleados = new Empleados[100];
     private int contador = 0; 
     
@@ -30,7 +27,7 @@ public class GestionPersonal {
     }
     public String registrar(Empleados c) 
     {
-        String val = Validaciones.validarDatosEmpleado(c.getDNI(), c.getNombres(), c.getApellidos(), c.getUsuario(), c.getPassword(), c.getRol());
+        String val = validaciones.validarDatosEmpleado(c.getDNI(), c.getNombres(), c.getApellidos(), c.getUsuario(), c.getPassword(), c.getRol());
         if (val != null)
             return val; 
         if ( buscarPorDni(c.getDNI()) != null || buscarPorUsuario(c.getUsuario()) != null)
@@ -64,7 +61,7 @@ public class GestionPersonal {
         {
             return "No se encontró empleado con ese DNI";
         }
-        String res = Validaciones.validarDatosEmpleado(DNI, nombres, apellidos, usuario, password, rol);
+        String res = validaciones.validarDatosEmpleado(DNI, nombres, apellidos, usuario, password, rol);
         if (res != null)
         {
             return res;

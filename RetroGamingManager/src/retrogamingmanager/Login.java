@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package retrogamingmanager;
 
 import javax.swing.JOptionPane;
@@ -12,22 +8,23 @@ import javax.swing.JOptionPane;
  */
 public class Login extends javax.swing.JFrame {
 
-    private final GestionPersonal gestionPersonal;
-    private final GestionClientes gestionClientes;
-    private final GestionEstadoOrden gestionEstadoOrden;
-    private final GestionJuguetes gestionJuguetes;
-    private final GestionServicios gestionServicios;
+    private GestionPersonal gestionPersonal;
+    private GestionClientes gestionClientes;
+    private GestionEstadoOrden gestionEstadoOrden;
+    private GestionJuguetes gestionJuguetes;
+    private GestionServicios gestionServicios;
+    private GestionPaquetes gestionPaquetes;
 
     public Login(GestionPersonal gestionPersonal, GestionClientes gestionClientes,
             GestionEstadoOrden gestionEstadoOrden, GestionJuguetes gestionJuguetes,
-            GestionServicios gestionServicios) {
+            GestionServicios gestionServicios, GestionPaquetes gestionPaquetes) {
         this.gestionPersonal = gestionPersonal;
         this.gestionClientes = gestionClientes;
         this.gestionEstadoOrden = gestionEstadoOrden;
         this.gestionJuguetes = gestionJuguetes;
         this.gestionServicios = gestionServicios;
+        this.gestionPaquetes = gestionPaquetes;
         initComponents();
-        getRootPane().setDefaultButton(btnIngresar);
         setLocationRelativeTo(null);
     }
     
@@ -47,26 +44,36 @@ public class Login extends javax.swing.JFrame {
         setMinimumSize(new java.awt.Dimension(349, 434));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblUsuario.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblUsuario.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lblUsuario.setForeground(new java.awt.Color(252, 245, 224));
         lblUsuario.setText("Usuario:");
         getContentPane().add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 200, 100, 25));
 
         txtUsuario.setBackground(new java.awt.Color(251, 237, 197));
-        txtUsuario.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtUsuario.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtUsuario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
         getContentPane().add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 200, 150, 25));
 
-        lblClave.setFont(new java.awt.Font("Poppins Medium", 0, 14)); // NOI18N
+        lblClave.setFont(new java.awt.Font("Century Gothic", 0, 14)); // NOI18N
         lblClave.setForeground(new java.awt.Color(252, 245, 224));
         lblClave.setText("Contraseña:");
         getContentPane().add(lblClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 240, 110, 25));
 
         pwdClave.setBackground(new java.awt.Color(251, 237, 197));
-        pwdClave.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        pwdClave.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        pwdClave.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
         getContentPane().add(pwdClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 240, 150, 25));
 
         btnIngresar.setBackground(new java.awt.Color(253, 216, 24));
-        btnIngresar.setFont(new java.awt.Font("Poppins SemiBold", 0, 14)); // NOI18N
+        btnIngresar.setFont(new java.awt.Font("Century Gothic", 1, 14)); // NOI18N
         btnIngresar.setForeground(new java.awt.Color(7, 2, 3));
         btnIngresar.setText("Ingresar");
         btnIngresar.addActionListener(new java.awt.event.ActionListener() {
@@ -81,7 +88,7 @@ public class Login extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
-        String usuario = txtUsuario.getText().trim();
+        String usuario = txtUsuario.getText();
         String clave = new String(pwdClave.getPassword());
 
         if (usuario.equals("") || clave.equals("")) {
@@ -97,9 +104,9 @@ public class Login extends javax.swing.JFrame {
         }
 
         MenuPrincipal menu = new MenuPrincipal(empleado, gestionPersonal, gestionClientes,
-                gestionEstadoOrden, gestionJuguetes, gestionServicios);
+                gestionEstadoOrden, gestionJuguetes, gestionServicios, gestionPaquetes);
         menu.setVisible(true);
-        this.setVisible(false);
+        setVisible(false);
     }//GEN-LAST:event_btnIngresarActionPerformed
 
 

@@ -5,9 +5,10 @@ package retrogamingmanager;
  * @author emmanuel
  */
 public class GestionClientes {
+    private Validaciones validaciones = new Validaciones();
     private Clientes[] clientes = new Clientes[100];
     private int contador = 0; 
-    public static final int COMPRAS_PARA_FRECUENTE = 5;
+    private int comprasParaFrecuente = 5;
     
     public Clientes buscarPorDni(String DNI)
     {
@@ -20,7 +21,7 @@ public class GestionClientes {
     
     public String registrar(Clientes c) 
     { 
-        String val = Validaciones.validarDatosCliente(c.getDNI(), c.getNombres(), c.getApellidos(), c.getTelefono(), c.getCorreo());
+        String val = validaciones.validarDatosCliente(c.getDNI(), c.getNombres(), c.getApellidos(), c.getTelefono(), c.getCorreo());
         if (val != null)
             return val;
         if ( buscarPorDni(c.getDNI()) != null)
@@ -46,7 +47,7 @@ public class GestionClientes {
         {
             return "No se encontró cliente con ese DNI";
         }
-        String resultado = Validaciones.validarDatosCliente(DNI, nombres, apellidos, telefono, correo);
+        String resultado = validaciones.validarDatosCliente(DNI, nombres, apellidos, telefono, correo);
         if (resultado != null)
         {
             return resultado;
@@ -92,7 +93,7 @@ public class GestionClientes {
         if (clienteidx == -1)
             return "No se encontró cliente con ese DNI";
         clientes[clienteidx].sumarCompraFinalizada();
-        if (clientes[clienteidx].getTipo().equals("Regular") && COMPRAS_PARA_FRECUENTE <= clientes[clienteidx].getComprasFinalizadas() )
+        if (clientes[clienteidx].getTipo().equals("Regular") && comprasParaFrecuente <= clientes[clienteidx].getComprasFinalizadas() )
         {
             Clientes micliente = clientes[clienteidx];
             ClienteFrecuente clientef = new ClienteFrecuente(micliente.getDNI(), micliente.getNombres(), micliente.getApellidos(), micliente.getTelefono(), micliente.getCorreo());

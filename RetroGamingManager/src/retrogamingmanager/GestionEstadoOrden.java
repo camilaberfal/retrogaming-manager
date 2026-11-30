@@ -5,16 +5,22 @@ package retrogamingmanager;
  * @author camila
  */
 public class GestionEstadoOrden {
-    private final GestionOrdenVenta gestionOrdenVenta;
-    private FacturacionAutomatica facturacion = new FacturacionAutomatica();
+    private GestionOrdenVenta gestionOrdenVenta;
+    private GestionClientes gestionClientes;
 
     public FacturacionAutomatica getFacturacion() {
-        return facturacion;
+        return gestionOrdenVenta.getFacturacion();
     }
-    private final Cambio[][] historial = new Cambio[GestionOrdenVenta.CAPACIDAD][4];
+    private Cambio[][] historial;
 
-    public GestionEstadoOrden(GestionOrdenVenta gestionOrdenVenta) {
+    public GestionEstadoOrden(GestionOrdenVenta gestionOrdenVenta, GestionClientes gestionClientes) {
         this.gestionOrdenVenta = gestionOrdenVenta;
+        this.gestionClientes = gestionClientes;
+        historial = new Cambio[gestionOrdenVenta.getCapacidad()][4];
+    }
+
+    public GestionOrdenVenta getGestionOrdenVenta() {
+        return gestionOrdenVenta;
     }
 
     public int buscar(int numero) {
@@ -72,7 +78,13 @@ public class GestionEstadoOrden {
             return "Solo se puede finalizar una orden en preparación.";
         }
 
+        String error = gestionOrdenVenta.descontarInventario(orden);
+        if (error != null) {
+            return error;
+        }
+
         orden.finalizar();
+        gestionClientes.registrarCompraFinalizada(orden.getDniCliente());
         guardarCambio(indice, empleado, "Registrar finalización");
         return "La orden pasó a Finalizada.";
     }
@@ -87,6 +99,10 @@ public class GestionEstadoOrden {
         String estado = orden.getEstado();
         if (estado.equals("Cancelada") || estado.equals("Finalizada")) {
             return "La orden ya está cerrada.";
+        }
+
+        if (fecha == null || hora == null || !fecha.esValida() || !hora.esValida()) {
+            return "La fecha o la hora de cancelación no es válida.";
         }
 
         String resultado = "No hay adelanto registrado.";

@@ -18,15 +18,33 @@ public class Comprobante {
         this.ruc = ruc;
         this.razonSocial = razonSocial;
         this.cuenta = cuenta;
-        fechaEmision = Fecha.hoy();
+        fechaEmision = new Fecha();
+    }
+
+    public String[] obtenerResumenParaPantalla() {
+        String[] detalle = cuenta.obtenerResumenParaPantalla();
+        boolean factura = "Factura".equals(tipo);
+        int cabecera = 3;
+        if (factura) {
+            cabecera += 2;
+        }
+
+        String[] filas = new String[cabecera + detalle.length];
+        filas[0] = tipo + " N.° " + numero;
+        filas[1] = "Fecha de emisión: " + fechaEmision.mostrarFecha();
+        if (factura) {
+            filas[2] = "RUC: " + ruc;
+            filas[3] = "Razón social: " + razonSocial;
+        }
+        filas[cabecera - 1] = "";
+        for (int i = 0; i < detalle.length; i++) {
+            filas[cabecera + i] = detalle[i];
+        }
+        return filas;
     }
 
     public Fecha getFechaEmision() {
         return fechaEmision;
-    }
-
-    public boolean esDePrueba() {
-        return cuenta.esDePrueba();
     }
 
     public int getNumero() {

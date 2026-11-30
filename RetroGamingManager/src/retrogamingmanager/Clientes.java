@@ -5,19 +5,19 @@ package retrogamingmanager;
  * @author emmanuel
  */
 public abstract class Clientes extends Persona {
-    private String telefono;
-    private String correo;
-    private String tipo; // Regular o Coleccionista Frecuente
-    private int comprasFinalizadas;
-    
+    protected String telefono;
+    protected String correo;
+    protected String tipo;
+    protected int comprasFinalizadas;
+
     public boolean ValidarTipo(String tipo)
-    { 
-        if (tipo.equals("Regular") || tipo.equals("Coleccionista Frecuente")) 
-            return true;  
+    {
+        if (tipo.equals("Regular") || tipo.equals("Coleccionista Frecuente"))
+            return true;
         System.out.println("Error de contrato, el cliente debe ser: Regular o Coleccionista Frecuente");
         return false;
     }
-    
+
     public Clientes(String DNI, String nombre, String apellidos, String telefono, String correo, String tipo) {
         super(DNI, nombre, apellidos);
         this.telefono = telefono;
@@ -33,9 +33,9 @@ public abstract class Clientes extends Persona {
 
     public int getComprasFinalizadas() {
         return comprasFinalizadas;
-    } 
-    
-    
+    }
+
+
     public String getTelefono() {
         return telefono;
     }
@@ -56,13 +56,13 @@ public abstract class Clientes extends Persona {
         this.correo = correo;
     }
     public abstract double calcularDescuento();
-    public boolean setTipo(String tipo) { 
+    public boolean setTipo(String tipo) {
         if (ValidarTipo(tipo))
         {
             this.tipo = tipo;
             return true;
         }
-        return false; 
+        return false;
     }
 
     public void setComprasFinalizadas(int comprasFinalizadas) {
@@ -70,7 +70,7 @@ public abstract class Clientes extends Persona {
             return;
         this.comprasFinalizadas = comprasFinalizadas;
     }
-    
-    
-    
+
+
+
 }

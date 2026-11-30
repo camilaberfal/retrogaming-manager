@@ -5,12 +5,12 @@ package retrogamingmanager;
  * @author camila
  */
 public class FacturacionAutomatica {
-    private static double TASA_IGV = 0.18;
+    private double TASA_IGV = 0.18;
     private Comprobante[] comprobantes;
     private int cantidadComprobantes;
 
-    public FacturacionAutomatica() {
-        comprobantes = new Comprobante[GestionOrdenVenta.CAPACIDAD];
+    public FacturacionAutomatica(int capacidad) {
+        comprobantes = new Comprobante[capacidad];
         cantidadComprobantes = 0;
     }
 
@@ -37,27 +37,23 @@ public class FacturacionAutomatica {
     }
 
     public boolean tieneComprobante(int numeroOrden) {
+        return buscarComprobante(numeroOrden) != null;
+    }
+
+    public Comprobante buscarComprobante(int numeroOrden) {
         for (int i = 0; i < cantidadComprobantes; i++) {
             if (comprobantes[i].getNumeroOrden() == numeroOrden) {
-                return true;
+                return comprobantes[i];
             }
         }
-        return false;
+        return null;
     }
 
-    public CuentaVenta calcularCuentaDePrueba(OrdenVenta orden) {
-        double subtotal = redondear(orden.getTotal() / (1 + TASA_IGV));
-        double igv = redondear(orden.getTotal() - subtotal);
-        DetalleVenta[] detalles = {new DetalleVenta("Juguete", "Importe de la orden de prueba", subtotal, 1)};
-        CuentaVenta cuenta = new CuentaVenta(orden.getNumero(), detalles, 0, 0, subtotal, igv, orden.getAdelanto());
-        cuenta.marcarComoCuentaDePrueba();
-        return cuenta;
-    }
-
-    public CuentaVenta calcularMontosDeLaOrden(OrdenVenta orden, Clientes cliente, DetalleVenta[] detalles, double envio) {
+    CuentaVenta calcularMontosDeLaOrden(int numero, Clientes cliente, DetalleVenta[] detalles, double envio) {
         double sumaDetalles = 0;
         double sumaJuguetes = 0;
-        for (DetalleVenta detalle : detalles) {
+        for (int indice = 0; indice < detalles.length; indice++) {
+            DetalleVenta detalle = detalles[indice];
             double importe = detalle.getImporte();
             sumaDetalles += importe;
             if ("Juguete".equals(detalle.getTipo())) {
@@ -65,11 +61,10 @@ public class FacturacionAutomatica {
             }
         }
 
-        double descuento = redondear(sumaJuguetes * cliente.calcularDescuento());
-        double cargoEnvio = redondear(envio);
-        double subtotal = redondear(sumaDetalles - descuento + cargoEnvio);
-        double igv = redondear(subtotal * TASA_IGV);
-        return new CuentaVenta(orden.getNumero(), detalles, descuento, cargoEnvio, subtotal, igv, orden.getAdelanto());
+        double descuento = sumaJuguetes * cliente.calcularDescuento();
+        double subtotal = sumaDetalles - descuento + envio;
+        double igv = subtotal * TASA_IGV;
+        return new CuentaVenta(numero, detalles, descuento, envio, subtotal, igv, 0);
     }
 
     public Comprobante obtener(int indice) {
@@ -80,7 +75,4 @@ public class FacturacionAutomatica {
         return cantidadComprobantes;
     }
 
-    static double redondear(double monto) {
-        return Math.round(monto * 100) / 100.0;
-    }
 }

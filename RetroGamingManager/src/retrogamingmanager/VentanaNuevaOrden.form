@@ -15,7 +15,7 @@
     <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
-    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
     <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
   </AuxValues>
@@ -48,16 +48,26 @@
                           <Component id="btnAgregarProducto" alignment="1" max="32767" attributes="0"/>
                           <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
+                              <Component id="lblCodigoQuitar" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtCodigoQuitar" min="-2" pref="140" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="btnQuitarComponente" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
-                              <Component id="lblTotal" min="-2" pref="56" max="-2" attributes="0"/>
+                              <Component id="lblTotal" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="txtTotal" min="-2" pref="86" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
-                              <Component id="txtFechaEntrega" min="-2" pref="315" max="-2" attributes="0"/>
+                              <Component id="txtDiaEntrega" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtMesEntrega" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtAnioEntrega" min="-2" pref="105" max="-2" attributes="0"/>
                               <EmptySpace type="separate" max="-2" attributes="0"/>
-                              <Component id="txtHoraEntrega" max="32767" attributes="0"/>
+                              <Component id="txtHoraEntrega" min="-2" pref="65" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Component id="txtMinutoEntrega" min="-2" pref="65" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
@@ -95,7 +105,7 @@
                                               <Component id="lblTipoOrden" alignment="0" min="-2" pref="90" max="-2" attributes="0"/>
                                               <Component id="cboTipoOrden" alignment="0" pref="240" max="32767" attributes="0"/>
                                           </Group>
-                                          <Component id="lblFechaHora" alignment="0" min="-2" pref="141" max="-2" attributes="0"/>
+                                          <Component id="lblFechaHora" alignment="0" min="-2" pref="255" max="-2" attributes="0"/>
                                       </Group>
                                       <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="0" attributes="0">
@@ -142,8 +152,11 @@
               <Component id="lblFechaHora" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="txtFechaEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtDiaEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtMesEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtAnioEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="txtHoraEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtMinutoEntrega" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
               <Component id="lblAgregarProducto" min="-2" max="-2" attributes="0"/>
@@ -167,6 +180,8 @@
               <Component id="jScrollPane1" min="-2" pref="239" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="lblCodigoQuitar" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtCodigoQuitar" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnQuitarComponente" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="lblTotal" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="txtTotal" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -219,21 +234,33 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblFechaHora">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Fecha y hora de entrega"/>
+        <Property name="text" type="java.lang.String" value="Entrega: día, mes, año / hora, minuto"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtFechaEntrega">
+    <Component class="javax.swing.JTextField" name="txtDiaEntrega">
       <Properties>
-        <Property name="text" type="java.lang.String" value="DD/MM/AAAA"/>
+        <Property name="text" type="java.lang.String" value="DD"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtMesEntrega">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="MM"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtAnioEntrega">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="AAAA"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtHoraEntrega">
       <Properties>
-        <Property name="text" type="java.lang.String" value="HH:MM"/>
+        <Property name="text" type="java.lang.String" value="HH"/>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtHoraEntregaActionPerformed"/>
-      </Events>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtMinutoEntrega">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="MM"/>
+      </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblAgregarProducto">
       <Properties>
@@ -293,6 +320,13 @@
         </Component>
       </SubComponents>
     </Container>
+    <Component class="javax.swing.JLabel" name="lblCodigoQuitar">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Código a quitar"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtCodigoQuitar">
+    </Component>
     <Component class="javax.swing.JButton" name="btnQuitarComponente">
       <Properties>
         <Property name="text" type="java.lang.String" value="Quitar componente"/>
@@ -325,9 +359,6 @@
           </StringArray>
         </Property>
       </Properties>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cboProductoActionPerformed"/>
-      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
@@ -361,9 +392,6 @@
       </AuxValues>
     </Component>
     <Component class="javax.swing.JTextField" name="txtCantidad">
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtCantidadActionPerformed"/>
-      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblCantidad">
       <Properties>
@@ -372,7 +400,7 @@
     </Component>
     <Component class="javax.swing.JLabel" name="lblTotal">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Total (S/):"/>
+        <Property name="text" type="java.lang.String" value="Productos (S/):"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JTextField" name="txtTotal">

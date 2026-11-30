@@ -5,25 +5,15 @@ package retrogamingmanager;
  * @author camila
  */
 public class ReporteIngresos extends ReporteGerencial {
-    private FacturacionAutomatica facturacion;
-    private Fecha desde;
-    private Fecha hasta;
+    private double juguetes;
+    private double servicios;
+    private double paquetes;
 
     public ReporteIngresos(FacturacionAutomatica facturacion, Fecha desde, Fecha hasta) {
         super("Ingresos por concepto");
-        this.facturacion = facturacion;
-        this.desde = desde;
-        this.hasta = hasta;
-    }
-
-    @Override
-    public Object[][] generarFilas() {
-        double juguetes = 0;
-        double servicios = 0;
-        double paquetes = 0;
         for (int i = 0; i < facturacion.getCantidadComprobantes(); i++) {
             Comprobante comprobante = facturacion.obtener(i);
-            if (comprobante.esDePrueba() || !estaEnPeriodo(comprobante.getFechaEmision(), desde, hasta)) {
+            if (!estaEnPeriodo(comprobante.getFechaEmision(), desde, hasta)) {
                 continue;
             }
 
@@ -42,11 +32,21 @@ public class ReporteIngresos extends ReporteGerencial {
             juguetes -= comprobante.getDescuento();
         }
 
-        return new Object[][] {
-            {"Juguetes", FacturacionAutomatica.redondear(juguetes)},
-            {"Servicios adicionales", FacturacionAutomatica.redondear(servicios)},
-            {"Paquetes promocionales", FacturacionAutomatica.redondear(paquetes)},
-            {"Total", FacturacionAutomatica.redondear(juguetes + servicios + paquetes)}
-        };
+    }
+
+    public double getJuguetes() {
+        return juguetes;
+    }
+
+    public double getServicios() {
+        return servicios;
+    }
+
+    public double getPaquetes() {
+        return paquetes;
+    }
+
+    public double getTotal() {
+        return juguetes + servicios + paquetes;
     }
 }

@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
+
 
 
 public class GestionPaquetes {
@@ -44,7 +41,7 @@ public class GestionPaquetes {
         }
 
         for (int i = 0; i < contador; i++) {
-            if (paquetes[i].getNombre().equalsIgnoreCase(nombre)) {
+            if ((nombre != null && paquetes[i].getNombre().equals(nombre))) {
                 return paquetes[i];
             }
         }
@@ -80,7 +77,7 @@ public class GestionPaquetes {
 
         for (int i = 0; i < contador; i++) {
 
-            if (paquetes[i].getNombre().equalsIgnoreCase(nombreOriginal)) {
+            if ((nombreOriginal != null && paquetes[i].getNombre().equals(nombreOriginal))) {
 
                 if (validarDatos(nuevo) == false) {
                     return;
@@ -108,7 +105,7 @@ public class GestionPaquetes {
 
         for (int i = 0; i < contador; i++) {
 
-            if (paquetes[i].getNombre().equalsIgnoreCase(nombre)) {
+            if ((nombre != null && paquetes[i].getNombre().equals(nombre))) {
 
                 for (int j = i; j < contador - 1; j++) {
                     paquetes[j] = paquetes[j + 1];
@@ -133,7 +130,7 @@ public class GestionPaquetes {
             return false;
         }
 
-        if (p.getNombre() == null || p.getNombre().trim().isEmpty()) {
+        if (p.getNombre() == null || p.getNombre().length() == 0) {
             mensaje = "El nombre es obligatorio.";
             return false;
         }

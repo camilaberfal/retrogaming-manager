@@ -1,49 +1,27 @@
 package retrogamingmanager;
-import java.awt.Font;
-import java.awt.FontFormatException;
-import java.awt.GraphicsEnvironment;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.Calendar;
-import javax.swing.SwingUtilities;
 
 /**
  *
  * @author grupo14
  */
 public class ClasePrincipal {
-    public static void main(String[] args) {
-        registrarFuentes();
+    public void main() {
         GestionClientes gestionClientes = new GestionClientes();
         GestionPersonal gestionPersonal = new GestionPersonal();
         GestionJuguetes gestionJuguetes = new GestionJuguetes();
         GestionServicios gestionServicios = new GestionServicios();
-        GestionOrdenVenta gestionOrdenVenta = new GestionOrdenVenta();
-        GestionEstadoOrden gestionEstadoOrden = new GestionEstadoOrden(gestionOrdenVenta);
+        GestionPaquetes gestionPaquetes = new GestionPaquetes(gestionJuguetes, gestionServicios);
+        GestionOrdenVenta gestionOrdenVenta = new GestionOrdenVenta(
+                gestionJuguetes, gestionServicios, gestionPaquetes, gestionClientes);
+        GestionEstadoOrden gestionEstadoOrden = new GestionEstadoOrden(gestionOrdenVenta, gestionClientes);
         
-        cargarDatosDePrueba(gestionPersonal, gestionClientes, gestionOrdenVenta, gestionEstadoOrden);
-        SwingUtilities.invokeLater(() -> {
-            new Login(gestionPersonal, gestionClientes, gestionEstadoOrden,
-                    gestionJuguetes, gestionServicios).setVisible(true);
-        });
+        cargarDatosDePrueba(gestionPersonal, gestionClientes);
+        cargarCatalogoDePrueba(gestionJuguetes, gestionServicios, gestionPaquetes);
+        new Login(gestionPersonal, gestionClientes, gestionEstadoOrden,
+                gestionJuguetes, gestionServicios, gestionPaquetes).setVisible(true);
     }
 
-    private static void registrarFuentes() {
-        GraphicsEnvironment entorno = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        for (String peso : new String[]{"Regular", "Medium", "SemiBold"}) {
-            String recurso = "/fuentes/Poppins-" + peso + ".ttf";
-            try (InputStream archivo = ClasePrincipal.class.getResourceAsStream(recurso)) {
-                if (archivo != null) {
-                    entorno.registerFont(Font.createFont(Font.TRUETYPE_FONT, archivo));
-                }
-            } catch (FontFormatException | IOException e) {
-                System.err.println("No se pudo cargar " + recurso + ": " + e.getMessage());
-            }
-        }
-    }
-
-    private static void cargarDatosDePrueba(GestionPersonal gp, GestionClientes gc,
-        GestionOrdenVenta ventas, GestionEstadoOrden estados) {
+    private void cargarDatosDePrueba(GestionPersonal gp, GestionClientes gc) {
         Empleados vendedor = new Empleados("22222222", "Luis", "Ramos", "vendedor", "vende123", "Vendedor");
         Empleados almacenero = new Empleados("33333333", "Rosa", "Diaz", "almacen", "alma123", "Almacenero");
         mostrarSiHayError(gp.registrar(new Empleados("11111111", "Ana", "Torres", "admin", "admin123", "Administrador")));
@@ -60,28 +38,26 @@ public class ClasePrincipal {
             gc.registrarCompraFinalizada("70000003");
         }
 
-        cargarOrdenesDePrueba(ventas, estados, vendedor, almacenero);
     }
 
-    private static void cargarOrdenesDePrueba(GestionOrdenVenta ventas, GestionEstadoOrden estados, Empleados vendedor, Empleados almacenero) {
-        Calendar entrega = Calendar.getInstance();
-        entrega.add(Calendar.HOUR_OF_DAY, 12);
-        Fecha fechaCercana = new Fecha(entrega.get(Calendar.YEAR), entrega.get(Calendar.MONTH) + 1,
-                entrega.get(Calendar.DAY_OF_MONTH));
-        Hora hora = new Hora(entrega.get(Calendar.HOUR_OF_DAY), entrega.get(Calendar.MINUTE));
+    private void cargarCatalogoDePrueba(GestionJuguetes juguetes, GestionServicios servicios,
+            GestionPaquetes paquetes) {
+        Juguete consola = new ConsolaRetro("CON-01", "Nintendo", 1985, 500, 3, "Disponible");
+        Juguete figura = new FiguraAccion("FIG-01", "Batman", 1990, 200, 5, "Disponible");
+        ServicioAdicional caja = new ServicioAdicional("SER-01", "Caja acrílica", 35, 20);
+        ServicioAdicional envio = new ServicioAdicional("SER-02", "Envío express", 25, 15);
+        juguetes.registrar(consola);
+        juguetes.registrar(figura);
+        servicios.registrar(caja);
+        servicios.registrar(envio);
 
-        entrega.add(Calendar.DAY_OF_MONTH, 2);
-        Fecha fechaLejana = new Fecha(entrega.get(Calendar.YEAR), entrega.get(Calendar.MONTH) + 1,
-                entrega.get(Calendar.DAY_OF_MONTH));
-
-        ventas.crearOrden(120, fechaLejana, hora);
-        ventas.crearOrden(180, fechaLejana, hora);
-        ventas.crearOrden(240, fechaLejana, hora);
-        ventas.crearOrden(320, fechaLejana, hora);
-        ventas.crearOrden(150, fechaCercana, hora);
+        PaquetePromocional paquete = new PaquetePromocional("Kit Retro Gamer", 400);
+        paquete.agregarJuguete(consola);
+        paquete.agregarServicio(caja);
+        paquetes.registrar(paquete);
     }
 
-    private static void mostrarSiHayError(String error) {
+    private void mostrarSiHayError(String error) {
         if (error != null) {
             System.out.println("Error en datos de prueba: " + error);
         }

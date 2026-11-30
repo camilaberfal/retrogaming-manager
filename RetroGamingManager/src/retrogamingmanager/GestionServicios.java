@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
+
 
 
 public class GestionServicios {
@@ -39,7 +36,7 @@ public class GestionServicios {
         }
 
         for (int i = 0; i < contador; i++) {
-            if (servicios[i].getCodigo().equalsIgnoreCase(codigo)) {
+            if ((codigo != null && servicios[i].getCodigo().equals(codigo))) {
                 return servicios[i];
             }
         }
@@ -74,7 +71,7 @@ public class GestionServicios {
 
         for (int i = 0; i < contador; i++) {
 
-            if (servicios[i].getCodigo().equalsIgnoreCase(codigoOriginal)) {
+            if ((codigoOriginal != null && servicios[i].getCodigo().equals(codigoOriginal))) {
 
                 if (validarDatos(nuevo) == false) {
                     return;
@@ -102,7 +99,7 @@ public class GestionServicios {
 
         for (int i = 0; i < contador; i++) {
 
-            if (servicios[i].getCodigo().equalsIgnoreCase(codigo)) {
+            if ((codigo != null && servicios[i].getCodigo().equals(codigo))) {
 
                 for (int j = i; j < contador - 1; j++) {
                     servicios[j] = servicios[j + 1];
@@ -127,12 +124,12 @@ public class GestionServicios {
             return false;
         }
 
-        if (s.getCodigo() == null || s.getCodigo().trim().isEmpty()) {
+        if (s.getCodigo() == null || s.getCodigo().length() == 0) {
             mensaje = "El código es obligatorio.";
             return false;
         }
 
-        if (s.getNombre() == null || s.getNombre().trim().isEmpty()) {
+        if (s.getNombre() == null || s.getNombre().length() == 0) {
             mensaje = "El nombre es obligatorio.";
             return false;
         }

@@ -10,25 +10,34 @@ public class VentanaFacturacion extends javax.swing.JFrame {
     private FacturacionAutomatica facturacion;
     private CuentaVenta cuenta;
 
-    public VentanaFacturacion(FacturacionAutomatica facturacion, CuentaVenta cuenta) {
-        this.facturacion = facturacion;
-        this.cuenta = cuenta;
+    private VentanaFacturacion() {
         initComponents();
-
-        listaCuenta.setListData(cuenta.obtenerResumenParaPantalla().split("\\R", -1));
-        actualizarCamposFactura();
-        getRootPane().setDefaultButton(btnEmitir);
         setLocationRelativeTo(null);
     }
 
+    public VentanaFacturacion(String titulo, String[] resumen) {
+        this();
+        mostrarDocumento(titulo, resumen);
+    }
+
+    public VentanaFacturacion(FacturacionAutomatica facturacion, CuentaVenta cuenta) {
+        this();
+        this.facturacion = facturacion;
+        this.cuenta = cuenta;
+        mostrarResumen(cuenta.obtenerResumenParaPantalla());
+        actualizarCamposFactura();
+    }
+
+    private boolean factura;
+
     private void actualizarCamposFactura() {
-        boolean factura = btnFactura.isSelected();
         lblRuc.setVisible(factura);
         txtRuc.setVisible(factura);
         lblRazonSocial.setVisible(factura);
         txtRazonSocial.setVisible(factura);
     }
 
+    @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -36,24 +45,35 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         pnlContenido = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         scrCuenta = new javax.swing.JScrollPane();
-        listaCuenta = new javax.swing.JList<>();
-        listaCuenta.setBackground(new java.awt.Color(25, 24, 22));
-        listaCuenta.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
-        listaCuenta.setForeground(new java.awt.Color(252, 245, 224));
-        listaCuenta.setSelectionBackground(new java.awt.Color(253, 216, 24));
-        listaCuenta.setSelectionForeground(new java.awt.Color(23, 20, 13));
+        txtResumen = new javax.swing.JTextArea();
+        txtResumen.setEditable(false);
+        txtResumen.setBackground(new java.awt.Color(25, 24, 22));
+        txtResumen.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        txtResumen.setForeground(new java.awt.Color(252, 245, 224));
+        txtResumen.setSelectionColor(new java.awt.Color(253, 216, 24));
+        txtResumen.setSelectedTextColor(new java.awt.Color(23, 20, 13));
         btnBoleta = new javax.swing.JRadioButton();
         btnFactura = new javax.swing.JRadioButton();
         lblRuc = new javax.swing.JLabel();
         txtRuc = new javax.swing.JTextField();
         txtRuc.setBackground(new java.awt.Color(251, 237, 197));
-        txtRuc.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtRuc.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         txtRuc.setForeground(new java.awt.Color(23, 20, 13));
+        txtRuc.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtRucActionPerformed(evt);
+            }
+        });
         lblRazonSocial = new javax.swing.JLabel();
         txtRazonSocial = new javax.swing.JTextField();
         txtRazonSocial.setBackground(new java.awt.Color(251, 237, 197));
-        txtRazonSocial.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtRazonSocial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         txtRazonSocial.setForeground(new java.awt.Color(23, 20, 13));
+        txtRazonSocial.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtRazonSocialActionPerformed(evt);
+            }
+        });
         btnEmitir = new javax.swing.JButton();
         btnCerrar = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
@@ -64,57 +84,72 @@ public class VentanaFacturacion extends javax.swing.JFrame {
 
         pnlContenido.setOpaque(false);
 
-        lblTitulo.setFont(new java.awt.Font("Poppins SemiBold", 0, 23)); // NOI18N
+        lblTitulo.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(252, 245, 224));
         lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTitulo.setText("Facturación automática");
 
         scrCuenta.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrCuenta);
-        scrCuenta.setViewportView(listaCuenta);
+        scrCuenta.setViewportView(txtResumen);
 
         grupoComprobante.add(btnBoleta);
-        btnBoleta.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnBoleta.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnBoleta.setForeground(new java.awt.Color(252, 245, 224));
         btnBoleta.setOpaque(false);
         btnBoleta.setSelected(true);
         btnBoleta.setText("Boleta");
-        btnBoleta.addActionListener(this::actualizarTipoActionPerformed);
+        btnBoleta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBoletaActionPerformed(evt);
+            }
+        });
 
         grupoComprobante.add(btnFactura);
-        btnFactura.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnFactura.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnFactura.setForeground(new java.awt.Color(252, 245, 224));
         btnFactura.setOpaque(false);
         btnFactura.setText("Factura");
-        btnFactura.addActionListener(this::actualizarTipoActionPerformed);
+        btnFactura.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFacturaActionPerformed(evt);
+            }
+        });
 
-        lblRuc.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        lblRuc.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         lblRuc.setForeground(new java.awt.Color(252, 245, 224));
         lblRuc.setLabelFor(txtRuc);
         lblRuc.setText("RUC");
 
-        lblRazonSocial.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        lblRazonSocial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         lblRazonSocial.setForeground(new java.awt.Color(252, 245, 224));
         lblRazonSocial.setLabelFor(txtRazonSocial);
         lblRazonSocial.setText("Razón social");
 
         btnEmitir.setBackground(new java.awt.Color(253, 216, 24));
-        btnEmitir.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnEmitir.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnEmitir.setForeground(new java.awt.Color(23, 20, 13));
         btnEmitir.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEmitir.setContentAreaFilled(false);
         btnEmitir.setOpaque(true);
         btnEmitir.setText("Confirmar pago y emitir");
-        btnEmitir.addActionListener(this::emitirActionPerformed);
+        btnEmitir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEmitirActionPerformed(evt);
+            }
+        });
 
         btnCerrar.setBackground(new java.awt.Color(46, 38, 12));
-        btnCerrar.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnCerrar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnCerrar.setForeground(new java.awt.Color(253, 216, 24));
         btnCerrar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCerrar.setContentAreaFilled(false);
         btnCerrar.setOpaque(true);
         btnCerrar.setText("Cerrar");
-        btnCerrar.addActionListener(this::cerrarActionPerformed);
+        btnCerrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCerrarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout pnlContenidoLayout = new javax.swing.GroupLayout(pnlContenido);
         pnlContenido.setLayout(pnlContenidoLayout);
@@ -179,36 +214,63 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void actualizarTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_actualizarTipoActionPerformed
+    private void btnBoletaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBoletaActionPerformed
+        factura = false;
         actualizarCamposFactura();
-    }//GEN-LAST:event_actualizarTipoActionPerformed
+    }//GEN-LAST:event_btnBoletaActionPerformed
 
-    private void emitirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_emitirActionPerformed
+    private void btnFacturaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFacturaActionPerformed
+        factura = true;
+        actualizarCamposFactura();
+    }//GEN-LAST:event_btnFacturaActionPerformed
+
+    private void txtRucActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRucActionPerformed
+        emitirComprobante();
+    }//GEN-LAST:event_txtRucActionPerformed
+
+    private void txtRazonSocialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRazonSocialActionPerformed
+        emitirComprobante();
+    }//GEN-LAST:event_txtRazonSocialActionPerformed
+
+    private void btnEmitirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmitirActionPerformed
+        emitirComprobante();
+    }//GEN-LAST:event_btnEmitirActionPerformed
+
+    private void emitirComprobante() {
         if (facturacion.tieneComprobante(cuenta.numeroOrden)) {
             JOptionPane.showMessageDialog(this, "La orden ya tiene un comprobante.");
             return;
         }
         String mensaje;
-        String tipo;
-        String datosFactura = "";
-
-        if (btnFactura.isSelected()) {
-            String ruc = txtRuc.getText();
-            String razonSocial = txtRazonSocial.getText();
-            mensaje = facturacion.generarFacturaDePago(cuenta, ruc, razonSocial);
-            if (ruc.equals("") || razonSocial.equals("")) {
-                JOptionPane.showMessageDialog(this, mensaje);
-                return;
-            }
-            tipo = "Factura";
-            datosFactura = "\nRUC: " + ruc + "\nRazón social: " + razonSocial;
+        if (factura) {
+            mensaje = facturacion.generarFacturaDePago(cuenta, txtRuc.getText(),
+                    txtRazonSocial.getText());
         } else {
             mensaje = facturacion.generarBoletaDePago(cuenta);
-            tipo = "Boleta";
         }
 
-        String comprobante = tipo + datosFactura + "\n" + mensaje + "\n\n" + cuenta.obtenerResumenParaPantalla();
-        listaCuenta.setListData(comprobante.split("\\R", -1));
+        Comprobante comprobante = facturacion.buscarComprobante(cuenta.numeroOrden);
+        if (comprobante != null) {
+            mostrarDocumento(comprobante.getTipo(), comprobante.obtenerResumenParaPantalla());
+        }
+        JOptionPane.showMessageDialog(this, mensaje);
+    }
+
+    private void mostrarResumen(String[] resumen) {
+        String texto = "";
+        for (int i = 0; i < resumen.length; i++) {
+            if (i > 0) {
+                texto += "\n";
+            }
+            texto += resumen[i];
+        }
+        txtResumen.setText(texto);
+    }
+
+    private void mostrarDocumento(String titulo, String[] resumen) {
+        setTitle(titulo);
+        lblTitulo.setText(titulo);
+        mostrarResumen(resumen);
         btnEmitir.setVisible(false);
         btnBoleta.setVisible(false);
         btnFactura.setVisible(false);
@@ -216,12 +278,11 @@ public class VentanaFacturacion extends javax.swing.JFrame {
         txtRuc.setVisible(false);
         lblRazonSocial.setVisible(false);
         txtRazonSocial.setVisible(false);
-        JOptionPane.showMessageDialog(this, mensaje);
-    }//GEN-LAST:event_emitirActionPerformed
+    }
 
-    private void cerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cerrarActionPerformed
+    private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
         setVisible(false);
-    }//GEN-LAST:event_cerrarActionPerformed
+    }//GEN-LAST:event_btnCerrarActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton btnBoleta;
@@ -233,7 +294,7 @@ public class VentanaFacturacion extends javax.swing.JFrame {
     private javax.swing.JLabel lblRazonSocial;
     private javax.swing.JLabel lblRuc;
     private javax.swing.JLabel lblTitulo;
-    private javax.swing.JList<String> listaCuenta;
+    private javax.swing.JTextArea txtResumen;
     private javax.swing.JPanel pnlContenido;
     private javax.swing.JScrollPane scrCuenta;
     private javax.swing.JTextField txtRazonSocial;

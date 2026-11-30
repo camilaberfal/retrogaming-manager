@@ -5,29 +5,19 @@ package retrogamingmanager;
  * @author camila
  */
 public class ReporteRotacion extends ReporteGerencial {
-    private GestionEstadoOrden ordenes;
-    private Fecha desde;
-    private Fecha hasta;
+    private String[] categorias = {"Figura de Acción", "Consola Retro", "Juego de Mesa", "Sin categoría"};
+    private int[] unidades = new int[categorias.length];
+    private int totalVendido;
 
     public ReporteRotacion(GestionEstadoOrden ordenes, Fecha desde, Fecha hasta) {
         super("Rotación por categoría");
-        this.ordenes = ordenes;
-        this.desde = desde;
-        this.hasta = hasta;
-    }
-
-    @Override
-    public Object[][] generarFilas() {
-        String[] categorias = {"Figura de Acción", "Consola Retro", "Juego de Mesa", "Sin categoría"};
-        int[] unidades = new int[categorias.length];
-        int totalVendido = 0;
         for (int i = 0; i < ordenes.getContador(); i++) {
             OrdenVenta orden = ordenes.obtener(i);
             if (!"Finalizada".equals(orden.getEstado()) || !estaEnPeriodo(orden.getFechaFinalizacion(), desde, hasta)) {
                 continue;
             }
 
-            DetalleVenta[] detalles = orden.getDetalles();
+            DetalleVenta[] detalles = orden.getInventario();
             for (int j = 0; j < detalles.length; j++) {
                 DetalleVenta detalle = detalles[j];
                 if (!"Juguete".equals(detalle.getTipo())) {
@@ -42,18 +32,27 @@ public class ReporteRotacion extends ReporteGerencial {
             }
         }
 
-        int cantidadFilas = categorias.length;
+    }
+
+    public int getCantidadCategorias() {
         if (unidades[categorias.length - 1] == 0) {
-            cantidadFilas--;
+            return categorias.length - 1;
         }
-        Object[][] filas = new Object[cantidadFilas][];
-        for (int i = 0; i < filas.length; i++) {
-            double porcentaje = 0;
-            if (totalVendido > 0) {
-                porcentaje = FacturacionAutomatica.redondear(100.0 * unidades[i] / totalVendido);
-            }
-            filas[i] = new Object[]{categorias[i], unidades[i], porcentaje};
+        return categorias.length;
+    }
+
+    public String getCategoria(int indice) {
+        return categorias[indice];
+    }
+
+    public int getUnidades(int indice) {
+        return unidades[indice];
+    }
+
+    public double getPorcentaje(int indice) {
+        if (totalVendido == 0) {
+            return 0;
         }
-        return filas;
+        return 100.0 * unidades[indice] / totalVendido;
     }
 }

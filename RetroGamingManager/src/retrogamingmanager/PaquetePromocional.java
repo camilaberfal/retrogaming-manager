@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
+
 
 
 public class PaquetePromocional {
@@ -81,7 +78,7 @@ public class PaquetePromocional {
         }
 
         for (int i = 0; i < contadorJuguetes; i++) {
-            if (juguetes[i].getCodigo().equalsIgnoreCase(j.getCodigo())) {
+            if ((j.getCodigo() != null && juguetes[i].getCodigo().equals(j.getCodigo()))) {
                 mensaje = "El juguete ya está incluido en el paquete.";
                 return;
             }
@@ -107,7 +104,7 @@ public class PaquetePromocional {
         }
 
         for (int i = 0; i < contadorServicios; i++) {
-            if (servicios[i].getCodigo().equalsIgnoreCase(s.getCodigo())) {
+            if ((s.getCodigo() != null && servicios[i].getCodigo().equals(s.getCodigo()))) {
                 mensaje = "El servicio ya está incluido en el paquete.";
                 return;
             }

@@ -1,6 +1,9 @@
 package retrogamingmanager;
 
-import java.util.Calendar;
+
+import javax.swing.JFrame;
+
+import java.time.LocalDateTime;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -9,18 +12,39 @@ import javax.swing.table.DefaultTableModel;
  * @author camila
  */
 public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
-    private final GestionEstadoOrden gestion;
-    private final Empleados empleado;
+
+    private MenuPrincipal menuPrincipal;
+
+    private GestionEstadoOrden gestion;
+    private Empleados empleado;
+    private DefaultTableModel modeloOrdenes;
+    private DefaultTableModel modeloHistorial;
+
+    private void mostrarComprobante(JFrame ventana) {
+        if (menuPrincipal == null) {
+            ventana.setVisible(true);
+        } else {
+            menuPrincipal.abrirVentana(ventana);
+        }
+    }
+
+    public void setMenuPrincipal(MenuPrincipal menuPrincipal) {
+        this.menuPrincipal = menuPrincipal;
+    }
 
     public VentanaGestionEstadoOrden(GestionEstadoOrden gestion, Empleados empleado) {
         this.gestion = gestion;
         this.empleado = empleado;
         initComponents();
+        modeloOrdenes = (DefaultTableModel) tblOrdenes.getModel();
+        modeloHistorial = (DefaultTableModel) tblHistorial.getModel();
 
         actualizarAcciones();
         mostrarOrdenes();
         setLocationRelativeTo(null);
     }
+
+    private Object accionElegida;
 
     private void actualizarAcciones() {
         boolean vendedor = "Vendedor".equals(empleado.getRol());
@@ -35,9 +59,9 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
     }
 
     private void mostrarOrdenes() {
-        scrEstadoOrden.setViewportView(tblOrdenes);
-        DefaultTableModel modelo = (DefaultTableModel) tblOrdenes.getModel();
-        modelo.setNumRows(0);
+        scrEstadoOrden.setVisible(true);
+        scrHistorial.setVisible(false);
+        modeloOrdenes.setNumRows(0);
 
         for (int i = 0; i < gestion.getContador(); i++) {
             OrdenVenta orden = gestion.obtener(i);
@@ -45,22 +69,23 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 orden.getNumero(),
                 orden.getEstado(),
                 orden.getEstadoJuguetes(),
-                orden.getFechaEntrega(),
-                orden.getHoraEntrega(),
+                orden.getFechaEntrega().mostrarFecha(),
+                orden.getHoraEntrega().mostrarHora(),
                 String.format("%.2f", orden.getTotal()),
                 String.format("%.2f", orden.getAdelanto()),
                 orden.getResultadoAdelanto()
             };
-            modelo.addRow(fila);
+            modeloOrdenes.addRow(fila);
         }
     }
 
     private void mostrarHistorial(int numero) {
-        scrEstadoOrden.setViewportView(tblHistorial);
-        DefaultTableModel modelo = (DefaultTableModel) tblHistorial.getModel();
-        modelo.setNumRows(0);
+        scrEstadoOrden.setVisible(false);
+        scrHistorial.setVisible(true);
+        modeloHistorial.setNumRows(0);
 
-        modelo.addRow(new Object[] {numero, "Pendiente", "", ""});
+        Object[] inicio = {numero, "Pendiente", "", ""};
+        modeloHistorial.addRow(inicio);
         Cambio[] cambios = gestion.verHistorial(numero);
         for (int i = 0; i < cambios.length; i++) {
             Object[] fila = {
@@ -69,12 +94,16 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 cambios[i].getEmpleado(),
                 cambios[i].getAccion()
             };
-            modelo.addRow(fila);
+            modeloHistorial.addRow(fila);
         }
     }
 
     private void ejecutar() {
         int numero = Integer.parseInt(txtNumeroCorrelativo.getText());
+        if (numero <= 0) {
+            JOptionPane.showMessageDialog(this, "Ingresa un número de orden válido.");
+            return;
+        }
 
         int indice = gestion.buscar(numero);
         if (indice == -1) {
@@ -82,21 +111,25 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             return;
         }
 
-        if (btnHistorial.isSelected()) {
+        if (accionElegida == btnHistorial) {
             mostrarHistorial(numero);
             return;
         }
-        if (btnCancelacion.isSelected()) {
+        if (accionElegida == btnComprobante) {
+            mostrarComprobante(gestion.obtener(indice));
+            return;
+        }
+        if (accionElegida == btnCancelacion) {
             cancelar(gestion.obtener(indice));
             return;
         }
 
         String mensaje;
-        if (btnAdelanto.isSelected()) {
+        if (accionElegida == btnAdelanto) {
             mensaje = gestion.confirmarAdelanto(numero, empleado);
-        } else if (btnVerificar.isSelected()) {
+        } else if (accionElegida == btnVerificar) {
             mensaje = gestion.verificarProducto(numero, empleado);
-        } else if (btnFinalizacion.isSelected()) {
+        } else if (accionElegida == btnFinalizacion) {
             finalizarYFacturar(gestion.obtener(indice));
             return;
         } else {
@@ -106,6 +139,19 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         mostrarOrdenes();
         JOptionPane.showMessageDialog(this, mensaje);
+    }
+
+    private void mostrarComprobante(OrdenVenta orden) {
+        Comprobante comprobante = gestion.getFacturacion().buscarComprobante(orden.getNumero());
+        if (comprobante != null) {
+            mostrarComprobante(new VentanaFacturacion(comprobante.getTipo(), comprobante.obtenerResumenParaPantalla()));
+        } else if ("Cancelada".equals(orden.getEstado())) {
+            String[] resumen = {"Orden N.° " + orden.getNumero(), "Estado: Cancelada",
+                String.format("Adelanto registrado: S/ %.2f", orden.getAdelanto()), orden.getResultadoAdelanto()};
+            mostrarComprobante(new VentanaFacturacion("Constancia de cancelación", resumen));
+        } else {
+            JOptionPane.showMessageDialog(this, "La orden todavía no tiene un comprobante emitido.");
+        }
     }
 
     private void finalizarYFacturar(OrdenVenta orden) {
@@ -123,11 +169,11 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         mostrarOrdenes();
         FacturacionAutomatica facturacion = gestion.getFacturacion();
         if (facturacion.tieneComprobante(orden.getNumero())) {
-            JOptionPane.showMessageDialog(this, "La orden ya tiene un comprobante.");
+            mostrarComprobante(orden);
             return;
         }
-        CuentaVenta cuenta = facturacion.calcularCuentaDePrueba(orden);
-        new VentanaFacturacion(facturacion, cuenta).setVisible(true);
+        CuentaVenta cuenta = orden.getCuenta();
+        mostrarComprobante(new VentanaFacturacion(facturacion, cuenta));
     }
 
     private void cancelar(OrdenVenta orden) {
@@ -136,10 +182,9 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             return;
         }
 
-        Calendar ahora = Calendar.getInstance();
-        Fecha fecha = new Fecha(ahora.get(Calendar.YEAR), ahora.get(Calendar.MONTH) + 1,
-                ahora.get(Calendar.DAY_OF_MONTH));
-        Hora hora = new Hora(ahora.get(Calendar.HOUR_OF_DAY), ahora.get(Calendar.MINUTE));
+        LocalDateTime ahora = LocalDateTime.now();
+        Fecha fecha = new Fecha(ahora.toLocalDate());
+        Hora hora = new Hora(ahora.getHour(), ahora.getMinute());
         String mensaje = gestion.registrarCancelacion(orden.getNumero(), empleado, fecha, hora);
         mostrarOrdenes();
         JOptionPane.showMessageDialog(this, mensaje, "Cancelación", JOptionPane.INFORMATION_MESSAGE);
@@ -156,17 +201,19 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         pnlTabla = new javax.swing.JPanel();
         scrEstadoOrden = new javax.swing.JScrollPane();
+        scrHistorial = new javax.swing.JScrollPane();
         tblOrdenes = new javax.swing.JTable();
         pnlFormulario = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         btnVerificar = new javax.swing.JRadioButton();
         btnFinalizacion = new javax.swing.JRadioButton();
         btnHistorial = new javax.swing.JRadioButton();
+        btnComprobante = new javax.swing.JRadioButton();
         jSeparator1 = new javax.swing.JSeparator();
         btnEjecutar = new javax.swing.JButton();
         txtNumeroCorrelativo = new javax.swing.JTextField();
         txtNumeroCorrelativo.setBackground(new java.awt.Color(251, 237, 197));
-        txtNumeroCorrelativo.setFont(new java.awt.Font("Poppins Regular", 0, 13)); // NOI18N
+        txtNumeroCorrelativo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         txtNumeroCorrelativo.setForeground(new java.awt.Color(23, 20, 13));
         btnAdelanto = new javax.swing.JRadioButton();
         btnCancelacion = new javax.swing.JRadioButton();
@@ -178,14 +225,13 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         jCheckBoxMenuItem1.setText("jCheckBoxMenuItem1");
 
         tblHistorial.setBackground(new java.awt.Color(25, 24, 22));
-        tblHistorial.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tblHistorial.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tblHistorial.setForeground(new java.awt.Color(252, 245, 224));
         tblHistorial.setFillsViewportHeight(true);
         tblHistorial.setGridColor(new java.awt.Color(57, 49, 38));
         tblHistorial.setRowHeight(24);
         tblHistorial.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tblHistorial.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tblHistorial);
         tblHistorial.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -211,20 +257,19 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         pnlOrdenes.setOpaque(false);
 
-        jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 0, 23)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Century Gothic", 1, 23)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(252, 245, 224));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Gestión del estado de la orden");
 
         tblOrdenes.setBackground(new java.awt.Color(25, 24, 22));
-        tblOrdenes.setFont(new java.awt.Font("Poppins Regular", 0, 12)); // NOI18N
+        tblOrdenes.setFont(new java.awt.Font("Century Gothic", 0, 12)); // NOI18N
         tblOrdenes.setForeground(new java.awt.Color(252, 245, 224));
         tblOrdenes.setFillsViewportHeight(true);
         tblOrdenes.setGridColor(new java.awt.Color(57, 49, 38));
         tblOrdenes.setRowHeight(24);
         tblOrdenes.setSelectionBackground(new java.awt.Color(253, 216, 24));
         tblOrdenes.setSelectionForeground(new java.awt.Color(23, 20, 13));
-        EstiloTablasRetro.aplicarEncabezado(tblOrdenes);
         tblOrdenes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -243,8 +288,9 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         });
         tblOrdenes.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
         scrEstadoOrden.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
-        EstiloTablasRetro.aplicarBarras(scrEstadoOrden);
         scrEstadoOrden.setViewportView(tblOrdenes);
+        scrHistorial.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(87, 74, 55)));
+        scrHistorial.setViewportView(tblHistorial);
         if (tblOrdenes.getColumnModel().getColumnCount() > 0) {
             tblOrdenes.getColumnModel().getColumn(0).setPreferredWidth(50);
             tblOrdenes.getColumnModel().getColumn(1).setPreferredWidth(105);
@@ -263,68 +309,109 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
             pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTablaLayout.createSequentialGroup()
                 .addContainerGap(15, Short.MAX_VALUE)
-                .addComponent(scrEstadoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrEstadoOrden, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(scrHistorial, javax.swing.GroupLayout.PREFERRED_SIZE, 576, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
         pnlTablaLayout.setVerticalGroup(
             pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlTablaLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(scrEstadoOrden, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE)
+                .addGroup(pnlTablaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrEstadoOrden, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE)
+                    .addComponent(scrHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, 543, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
-        jLabel8.setFont(new java.awt.Font("Poppins SemiBold", 0, 16)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(252, 245, 224));
         jLabel8.setText("¿Qué realizarás?");
 
         buttonGroup1.add(btnVerificar);
-        btnVerificar.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnVerificar.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnVerificar.setForeground(new java.awt.Color(252, 245, 224));
         btnVerificar.setOpaque(false);
         btnVerificar.setText("Verificar el producto");
-        btnVerificar.addActionListener(this::btnVerificarActionPerformed);
+        btnVerificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerificarActionPerformed(evt);
+            }
+        });
 
         buttonGroup1.add(btnFinalizacion);
-        btnFinalizacion.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnFinalizacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnFinalizacion.setForeground(new java.awt.Color(252, 245, 224));
         btnFinalizacion.setOpaque(false);
         btnFinalizacion.setText("Registrar finalización");
-        btnFinalizacion.addActionListener(this::btnFinalizacionActionPerformed);
+        btnFinalizacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFinalizacionActionPerformed(evt);
+            }
+        });
 
         buttonGroup1.add(btnHistorial);
-        btnHistorial.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnHistorial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnHistorial.setForeground(new java.awt.Color(252, 245, 224));
         btnHistorial.setOpaque(false);
         btnHistorial.setText("Ver historial de cambios");
         btnHistorial.setToolTipText("");
+        btnHistorial.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHistorialActionPerformed(evt);
+            }
+        });
+
+        buttonGroup1.add(btnComprobante);
+        btnComprobante.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
+        btnComprobante.setForeground(new java.awt.Color(252, 245, 224));
+        btnComprobante.setOpaque(false);
+        btnComprobante.setText("Ver comprobante");
+        btnComprobante.setToolTipText("");
+        btnComprobante.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnComprobanteActionPerformed(evt);
+            }
+        });
 
         btnEjecutar.setBackground(new java.awt.Color(253, 216, 24));
-        btnEjecutar.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnEjecutar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnEjecutar.setForeground(new java.awt.Color(23, 20, 13));
         btnEjecutar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEjecutar.setContentAreaFilled(false);
         btnEjecutar.setOpaque(true);
         btnEjecutar.setText("Ejecutar");
-        btnEjecutar.addActionListener(this::btnEjecutarActionPerformed);
+        btnEjecutar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEjecutarActionPerformed(evt);
+            }
+        });
 
         buttonGroup1.add(btnAdelanto);
-        btnAdelanto.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnAdelanto.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnAdelanto.setForeground(new java.awt.Color(252, 245, 224));
         btnAdelanto.setOpaque(false);
         btnAdelanto.setText("Confirmar adelanto");
         btnAdelanto.setToolTipText("");
-        btnAdelanto.addActionListener(this::btnAdelantoActionPerformed);
+        btnAdelanto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAdelantoActionPerformed(evt);
+            }
+        });
 
         buttonGroup1.add(btnCancelacion);
-        btnCancelacion.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        btnCancelacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         btnCancelacion.setForeground(new java.awt.Color(252, 245, 224));
         btnCancelacion.setOpaque(false);
         btnCancelacion.setText("Registrar cancelación");
         btnCancelacion.setToolTipText("");
-        btnCancelacion.addActionListener(this::btnCancelacionActionPerformed);
+        btnCancelacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCancelacionActionPerformed(evt);
+            }
+        });
 
-        jLabel2.setFont(new java.awt.Font("Poppins Medium", 0, 13)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(252, 245, 224));
         jLabel2.setText("Número correlativo");
 
@@ -348,6 +435,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
                         .addComponent(btnHistorial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addContainerGap())
+                    .addComponent(btnComprobante, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnAdelanto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnCancelacion, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(pnlFormularioLayout.createSequentialGroup()
@@ -373,6 +461,8 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnHistorial)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnComprobante)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAdelanto)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnCancelacion)
@@ -384,17 +474,21 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 .addComponent(txtNumeroCorrelativo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnEjecutar)
-                .addContainerGap(272, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         btnVolver.setBackground(new java.awt.Color(46, 38, 12));
-        btnVolver.setFont(new java.awt.Font("Poppins SemiBold", 0, 13)); // NOI18N
+        btnVolver.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnVolver.setForeground(new java.awt.Color(253, 216, 24));
         btnVolver.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnVolver.setContentAreaFilled(false);
         btnVolver.setOpaque(true);
         btnVolver.setText("<-- Volver");
-        btnVolver.addActionListener(this::btnVolverActionPerformed);
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout pnlOrdenesLayout = new javax.swing.GroupLayout(pnlOrdenes);
         pnlOrdenes.setLayout(pnlOrdenesLayout);
@@ -441,11 +535,21 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnHistorialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistorialActionPerformed
+        accionElegida = btnHistorial;
+    }//GEN-LAST:event_btnHistorialActionPerformed
+
+    private void btnComprobanteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComprobanteActionPerformed
+        accionElegida = btnComprobante;
+    }//GEN-LAST:event_btnComprobanteActionPerformed
+
     private void btnVerificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerificarActionPerformed
+        accionElegida = btnVerificar;
         mostrarOrdenes();
     }//GEN-LAST:event_btnVerificarActionPerformed
 
     private void btnFinalizacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinalizacionActionPerformed
+        accionElegida = btnFinalizacion;
         mostrarOrdenes();
     }//GEN-LAST:event_btnFinalizacionActionPerformed
 
@@ -454,20 +558,23 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEjecutarActionPerformed
 
     private void btnAdelantoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdelantoActionPerformed
+        accionElegida = btnAdelanto;
         mostrarOrdenes();
     }//GEN-LAST:event_btnAdelantoActionPerformed
 
     private void btnCancelacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelacionActionPerformed
+        accionElegida = btnCancelacion;
         mostrarOrdenes();
     }//GEN-LAST:event_btnCancelacionActionPerformed
 
     private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
-        dispose();
+        setVisible(false);
     }//GEN-LAST:event_btnVolverActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton btnAdelanto;
     private javax.swing.JRadioButton btnCancelacion;
+    private javax.swing.JRadioButton btnComprobante;
     private javax.swing.JButton btnEjecutar;
     private javax.swing.JRadioButton btnFinalizacion;
     private javax.swing.JRadioButton btnHistorial;
@@ -484,8 +591,10 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
     private javax.swing.JPanel pnlOrdenes;
     private javax.swing.JPanel pnlTabla;
     private javax.swing.JScrollPane scrEstadoOrden;
+    private javax.swing.JScrollPane scrHistorial;
     private javax.swing.JTable tblHistorial;
     private javax.swing.JTable tblOrdenes;
     private javax.swing.JTextField txtNumeroCorrelativo;
     // End of variables declaration//GEN-END:variables
+
 }

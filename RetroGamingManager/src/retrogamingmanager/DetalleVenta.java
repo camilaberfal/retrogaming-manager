@@ -20,42 +20,32 @@ public class DetalleVenta {
 
     public DetalleVenta(String tipo, String codigo, String nombre, double precioUnitario, int cantidad, String categoria) {
         
-        if (tipo == null || (!tipo.equals("Juguete") && !tipo.equals("Servicio") && !tipo.equals("Paquete"))) {
-            throw new IllegalArgumentException("El tipo debe ser Juguete, Servicio o Paquete.");
-        }
-
-        if (nombre == null || nombre.trim().isEmpty()) {
-            throw new IllegalArgumentException("El nombre es obligatorio.");
-        }
-
-        if (!Double.isFinite(precioUnitario) || precioUnitario < 0) {
-            throw new IllegalArgumentException("El precio no es válido.");
-        }
-
-        if (cantidad <= 0) {
-            throw new IllegalArgumentException("La cantidad debe ser mayor a cero.");
-        }
-
         this.tipo = tipo;
-        this.codigo = codigo == null ? "" : codigo.trim();
-        this.nombre = nombre.trim();
-        this.precioUnitario = FacturacionAutomatica.redondear(precioUnitario);
+        this.codigo = "";
+        if (codigo != null) {
+            this.codigo = codigo;
+        }
+        this.nombre = "";
+        if (nombre != null) {
+            this.nombre = nombre;
+        }
+        this.precioUnitario = precioUnitario;
         this.cantidad = cantidad;
         this.categoria = categoria;
     }
 
-    public static DetalleVenta crearJuguete(String nombre, double precioBase, int cantidad, int antiguedad, double recargoCategoria) {
-        if (antiguedad < 0 || recargoCategoria < 0 || !Double.isFinite(recargoCategoria)) {
-            throw new IllegalArgumentException("Antigüedad o recargo inválido.");
+    String validarDatos() {
+        if (!"Juguete".equals(tipo) && !"Servicio".equals(tipo) && !"Paquete".equals(tipo)) {
+            return "El tipo debe ser Juguete, Servicio o Paquete.";
+        }
+        if (nombre.length() == 0) {
+            return "El nombre del producto es obligatorio.";
         }
 
-        double precio = precioBase;
-
-        if (antiguedad > 30) {
-            precio += precioBase * recargoCategoria;
+        if (cantidad <= 0) {
+            return "La cantidad debe ser mayor a cero.";
         }
-
-        return new DetalleVenta("Juguete", nombre, precio, cantidad);
+        return null;
     }
 
     public String getTipo() {
@@ -83,7 +73,7 @@ public class DetalleVenta {
     }
 
     public double getImporte() {
-        return FacturacionAutomatica.redondear(precioUnitario * cantidad);
+        return precioUnitario * cantidad;
     }
 
 }

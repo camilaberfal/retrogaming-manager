@@ -16,7 +16,6 @@ public class GestionReportesGerenciales {
     }
 
     public ReporteRotacion generarRotacion(Fecha desde, Fecha hasta) {
-        validarPeriodo(desde, hasta);
         return new ReporteRotacion(ordenes, desde, hasta);
     }
 
@@ -25,17 +24,20 @@ public class GestionReportesGerenciales {
     }
 
     public ReporteClientes generarClientesConMasCompras() {
-        return new ReporteClientes(clientes, ordenes);
+        return new ReporteClientes(clientes);
     }
 
     public ReporteIngresos generarIngresos(Fecha desde, Fecha hasta) {
-        validarPeriodo(desde, hasta);
         return new ReporteIngresos(ordenes.getFacturacion(), desde, hasta);
     }
 
-    private void validarPeriodo(Fecha desde, Fecha hasta) {
-        if (desde.enDias() > hasta.enDias()) {
-            throw new IllegalArgumentException("La fecha inicial debe ser anterior o igual a la fecha final.");
+    public String validarPeriodo(Fecha desde, Fecha hasta) {
+        if (desde == null || hasta == null || !desde.esValida() || !hasta.esValida()) {
+            return "Ingresa fechas válidas en formato DD/MM/AAAA.";
         }
+        if (desde.enDias() > hasta.enDias()) {
+            return "La fecha Desde debe ser anterior o igual a Hasta.";
+        }
+        return null;
     }
 }

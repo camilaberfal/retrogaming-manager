@@ -5,9 +5,9 @@ package retrogamingmanager;
  * @author camila
  */
 public class Cambio {
-    private final String empleado;
-    private final String accion;
-    private final String estado;
+    private String empleado;
+    private String accion;
+    private String estado;
 
     public Cambio(String empleado, String accion, String estado) {
         this.empleado = empleado;

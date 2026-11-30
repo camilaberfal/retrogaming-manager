@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
+
 
 
 public class GestionJuguetes {
@@ -36,7 +33,7 @@ public class GestionJuguetes {
     
     public Juguete buscar(String codigo){
         for(int i = 0; i < contador; i++){
-            if(juguetes[i].getCodigo().equalsIgnoreCase(codigo)){
+            if((codigo != null && juguetes[i].getCodigo().equals(codigo))){
                 return juguetes[i];
             }
         }
@@ -67,7 +64,7 @@ public class GestionJuguetes {
     
     public void modificar(String codigoOriginal, Juguete nuevo) {
         for (int i = 0; i < contador; i++) {
-            if (juguetes[i].getCodigo().equalsIgnoreCase(codigoOriginal)) {
+            if ((codigoOriginal != null && juguetes[i].getCodigo().equals(codigoOriginal))) {
 
                 if (validarDatos(nuevo) == false) {
                 return;
@@ -93,7 +90,7 @@ public class GestionJuguetes {
     
     public void eliminar(String codigo) {
         for (int i = 0; i < contador; i++) {
-            if (juguetes[i].getCodigo().equalsIgnoreCase(codigo)) {
+            if ((codigo != null && juguetes[i].getCodigo().equals(codigo))) {
 
                 for (int j = i; j < contador - 1; j++) {
                     juguetes[j] = juguetes[j + 1];
@@ -118,12 +115,12 @@ public class GestionJuguetes {
             return false;
         }
 
-        if (j.getCodigo() == null || j.getCodigo().trim().isEmpty()) {
+        if (j.getCodigo() == null || j.getCodigo().length() == 0) {
             mensaje = "El código es obligatorio.";
             return false;
         }
 
-        if (j.getNombre() == null || j.getNombre().trim().isEmpty()) {
+        if (j.getNombre() == null || j.getNombre().length() == 0) {
             mensaje = "El nombre es obligatorio.";
             return false;
         }
@@ -148,7 +145,7 @@ public class GestionJuguetes {
             return false;
         }
         
-        if (j.getEstado().equalsIgnoreCase("Disponible") == false && j.getEstado().equalsIgnoreCase("Vendido") == false && j.getEstado().equalsIgnoreCase("En Restauración") == false) {
+        if (!j.getEstado().equals("Disponible") && !j.getEstado().equals("Vendido") && !j.getEstado().equals("En Restauración")) {
             mensaje = "El estado ingresado no es válido.";
             return false;
         }

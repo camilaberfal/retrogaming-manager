@@ -3,10 +3,10 @@
 package retrogamingmanager;
 
 public class OrdenVenta {
-    private final int numero;
-    private final double total;
-    private final Fecha fechaEntrega;
-    private final Hora horaEntrega;
+    private int numero;
+    private double total;
+    private Fecha fechaEntrega;
+    private Hora horaEntrega;
     private String tipoOrden = "Venta";
     private String tipoEntrega = "Tienda";
     private String estado = "Pendiente";
@@ -18,28 +18,10 @@ public class OrdenVenta {
     private String dniAlmacenero = "";
     private DetalleVenta[] detalles = new DetalleVenta[0];
     private Fecha fechaFinalizacion;
+    private CuentaVenta cuenta;
+    private DetalleVenta[] inventario = new DetalleVenta[0];
 
     public OrdenVenta(int numero, double total, Fecha fechaEntrega, Hora horaEntrega) {
-        if (numero < 1) {
-            throw new IllegalArgumentException(
-                    "El número de orden debe ser mayor a cero.");
-        }
-
-        if (!Double.isFinite(total) || total <= 0) {
-            throw new IllegalArgumentException(
-                    "El total debe ser mayor a cero y válido.");
-        }
-
-        if (fechaEntrega == null) {
-            throw new IllegalArgumentException(
-                    "Debe ingresar una fecha de entrega.");
-        }
-
-        if (horaEntrega == null) {
-            throw new IllegalArgumentException(
-                    "Debe ingresar una hora de entrega.");
-        }
-
         this.numero = numero;
         this.total = total;
         this.fechaEntrega = fechaEntrega;
@@ -48,14 +30,6 @@ public class OrdenVenta {
     
     public OrdenVenta(int numero, double total, Fecha fechaEntrega, Hora horaEntrega, String tipoOrden, String tipoEntrega) {
         this(numero, total, fechaEntrega, horaEntrega);
-
-        if (tipoOrden == null || (!tipoOrden.equals("Venta") && !tipoOrden.equals("Apartado"))) {
-            throw new IllegalArgumentException("El tipo de orden no es válido.");
-        }
-
-        if (tipoEntrega == null || (!tipoEntrega.equals("Tienda") && !tipoEntrega.equals("Delivery"))) {
-            throw new IllegalArgumentException("El tipo de entrega no es válido.");
-        }
 
         this.tipoOrden = tipoOrden;
         this.tipoEntrega = tipoEntrega;
@@ -75,15 +49,21 @@ public class OrdenVenta {
     }
 
 
-    void registrarDatosDeVenta(String dniVendedor, String dniCliente, DetalleVenta[] detalles) {
+    void registrarDatosDeVenta(String dniVendedor, String dniCliente, CuentaVenta cuenta,
+            DetalleVenta[] inventario) {
         this.dniVendedor = dniVendedor;
         this.dniCliente = dniCliente;
+        this.cuenta = cuenta;
+        this.detalles = cuenta.getDetalles();
+        this.inventario = copiarDetalles(inventario);
+    }
 
-        if (detalles == null) {
-            this.detalles = new DetalleVenta[0];
-        } else {
-            this.detalles = detalles.clone();
-        }
+    CuentaVenta getCuenta() {
+        return cuenta;
+    }
+
+    DetalleVenta[] getInventario() {
+        return copiarDetalles(inventario);
     }
 
     public String getDniVendedor() {
@@ -99,7 +79,7 @@ public class OrdenVenta {
     }
 
     public DetalleVenta[] getDetalles() {
-        return detalles.clone();
+        return copiarDetalles(detalles);
     }
 
     public Fecha getFechaFinalizacion() {
@@ -135,7 +115,10 @@ public class OrdenVenta {
     }
 
     void confirmarAdelanto() {
-        adelanto = Math.round(total * 50) / 100.0;
+        adelanto = total * 0.5;
+        if (cuenta != null) {
+            cuenta.registrarAdelanto(adelanto);
+        }
         estado = "Confirmada";
     }
 
@@ -146,7 +129,7 @@ public class OrdenVenta {
     }
 
     void finalizar() {
-        fechaFinalizacion = Fecha.hoy();
+        fechaFinalizacion = new Fecha();
         estadoJuguetes = "Vendido";
         estado = "Finalizada";
     }
@@ -160,5 +143,12 @@ public class OrdenVenta {
     long minutosHastaEntrega(Fecha fecha, Hora hora) {
         long dias = fechaEntrega.enDias() - fecha.enDias();
         return dias * 1440 + horaEntrega.enMinutos() - hora.enMinutos();
+    }
+    private DetalleVenta[] copiarDetalles(DetalleVenta[] originales) {
+        DetalleVenta[] copia = new DetalleVenta[originales.length];
+        for (int i = 0; i < originales.length; i++) {
+            copia[i] = originales[i];
+        }
+        return copia;
     }
 }

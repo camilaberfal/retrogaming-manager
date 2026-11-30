@@ -14,30 +14,25 @@ public class CuentaVenta {
     double adelanto;
     private double total;
     private double saldo;
-    private boolean dePrueba;
 
     CuentaVenta(int numeroOrden, DetalleVenta[] detalles, double descuento, double envio, double subtotal, double igv, double adelanto) {
         this.numeroOrden = numeroOrden;
-        this.detalles = detalles;
+        this.detalles = copiarDetalles(detalles);
         this.descuento = descuento;
         this.envio = envio;
         this.subtotal = subtotal;
         this.igv = igv;
-        this.adelanto = adelanto;
-        total = FacturacionAutomatica.redondear(subtotal + igv);
-        saldo = FacturacionAutomatica.redondear(total - adelanto);
+        total = subtotal + igv;
+        registrarAdelanto(adelanto);
     }
 
     DetalleVenta[] getDetalles() {
-        return detalles.clone();
+        return copiarDetalles(detalles);
     }
 
-    void marcarComoCuentaDePrueba() {
-        dePrueba = true;
-    }
-
-    boolean esDePrueba() {
-        return dePrueba;
+    void registrarAdelanto(double adelanto) {
+        this.adelanto = adelanto;
+        saldo = total - adelanto;
     }
 
     public double getTotal() {
@@ -48,14 +43,32 @@ public class CuentaVenta {
         return saldo;
     }
 
-    public String obtenerResumenParaPantalla() {
-        String texto = "Orden N.º " + numeroOrden + "\n\n";
-        for (DetalleVenta detalle : detalles) {
-            texto += String.format("%s - %s: %d × S/ %.2f = S/ %.2f%n", detalle.getTipo(), detalle.getNombre(), detalle.getCantidad(), detalle.getPrecioUnitario(), detalle.getImporte());
+    public String[] obtenerResumenParaPantalla() {
+        String[] filas = new String[detalles.length + 10];
+        filas[0] = "Orden N.° " + numeroOrden;
+        filas[1] = "";
+        int fila = 2;
+        for (int indice = 0; indice < detalles.length; indice++) {
+            DetalleVenta detalle = detalles[indice];
+            filas[fila++] = String.format("%s - %s: %d × S/ %.2f = S/ %.2f",
+                    detalle.getTipo(), detalle.getNombre(), detalle.getCantidad(),
+                    detalle.getPrecioUnitario(), detalle.getImporte());
         }
-        texto += String.format("%nDescuento: S/ %.2f%nEnvío: S/ %.2f%nSubtotal: S/ %.2f%n", descuento, envio, subtotal);
-        texto += String.format("IGV: S/ %.2f%nTotal: S/ %.2f%n", igv, getTotal());
-        texto += String.format("Adelanto: S/ %.2f%nSaldo a pagar: S/ %.2f", adelanto, getSaldo());
-        return texto;
+        filas[fila++] = "";
+        filas[fila++] = String.format("Descuento: S/ %.2f", descuento);
+        filas[fila++] = String.format("Envío: S/ %.2f", envio);
+        filas[fila++] = String.format("Subtotal: S/ %.2f", subtotal);
+        filas[fila++] = String.format("IGV: S/ %.2f", igv);
+        filas[fila++] = String.format("Total: S/ %.2f", total);
+        filas[fila++] = String.format("Adelanto: S/ %.2f", adelanto);
+        filas[fila] = String.format("Saldo a pagar: S/ %.2f", saldo);
+        return filas;
+    }
+    private DetalleVenta[] copiarDetalles(DetalleVenta[] originales) {
+        DetalleVenta[] copia = new DetalleVenta[originales.length];
+        for (int i = 0; i < originales.length; i++) {
+            copia[i] = originales[i];
+        }
+        return copia;
     }
 }

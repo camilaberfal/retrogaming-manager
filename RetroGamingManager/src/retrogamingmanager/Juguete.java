@@ -1,8 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package retrogamingmanager;
+
+import java.time.LocalDate;
 
 
 public abstract class Juguete {
@@ -72,7 +70,7 @@ public abstract class Juguete {
     }
     
     public int calcularAntiguedad(){
-        int anioActual = java.util.Calendar.getInstance().get(java.util.Calendar.YEAR);
+        int anioActual = LocalDate.now().getYear();
         return anioActual - anioFabricacion;
     }
     
