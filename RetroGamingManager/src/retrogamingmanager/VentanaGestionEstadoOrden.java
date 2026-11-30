@@ -339,15 +339,16 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlFormulario.setBackground(new java.awt.Color(33, 29, 24));
+        pnlFormulario.setBackground(new java.awt.Color(238, 238, 238));
+        pnlFormulario.setForeground(new java.awt.Color(51, 51, 51));
 
         jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 16)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setForeground(new java.awt.Color(0, 0, 0));
         jLabel8.setText("¿Qué realizarás?");
 
         buttonGroup1.add(btnVerificar);
         btnVerificar.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnVerificar.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerificar.setForeground(new java.awt.Color(0, 0, 0));
         btnVerificar.setText("Verificar el producto");
         btnVerificar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -357,7 +358,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         buttonGroup1.add(btnFinalizacion);
         btnFinalizacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnFinalizacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnFinalizacion.setForeground(new java.awt.Color(0, 0, 0));
         btnFinalizacion.setText("Registrar finalización");
         btnFinalizacion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -367,7 +368,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         buttonGroup1.add(btnHistorial);
         btnHistorial.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnHistorial.setForeground(new java.awt.Color(255, 255, 255));
+        btnHistorial.setForeground(new java.awt.Color(0, 0, 0));
         btnHistorial.setText("Ver historial de cambios");
         btnHistorial.setToolTipText("");
         btnHistorial.addActionListener(new java.awt.event.ActionListener() {
@@ -378,7 +379,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         buttonGroup1.add(btnComprobante);
         btnComprobante.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnComprobante.setForeground(new java.awt.Color(255, 255, 255));
+        btnComprobante.setForeground(new java.awt.Color(0, 0, 0));
         btnComprobante.setText("Ver comprobante");
         btnComprobante.setToolTipText("");
         btnComprobante.addActionListener(new java.awt.event.ActionListener() {
@@ -390,23 +391,23 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         btnEjecutar.setBackground(new java.awt.Color(253, 216, 24));
         btnEjecutar.setFont(new java.awt.Font("Century Gothic", 1, 13)); // NOI18N
         btnEjecutar.setForeground(new java.awt.Color(23, 20, 13));
+        btnEjecutar.setText("Ejecutar");
         btnEjecutar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEjecutar.setOpaque(true);
-        btnEjecutar.setText("Ejecutar");
         btnEjecutar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnEjecutarActionPerformed(evt);
             }
         });
 
-        txtNumeroCorrelativo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
         txtNumeroCorrelativo.setBackground(new java.awt.Color(251, 237, 197));
         txtNumeroCorrelativo.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
         txtNumeroCorrelativo.setForeground(new java.awt.Color(23, 20, 13));
+        txtNumeroCorrelativo.setDisabledTextColor(new java.awt.Color(23, 20, 13));
 
         buttonGroup1.add(btnAdelanto);
         btnAdelanto.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnAdelanto.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdelanto.setForeground(new java.awt.Color(0, 0, 0));
         btnAdelanto.setText("Confirmar adelanto");
         btnAdelanto.setToolTipText("");
         btnAdelanto.addActionListener(new java.awt.event.ActionListener() {
@@ -417,7 +418,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
 
         buttonGroup1.add(btnCancelacion);
         btnCancelacion.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        btnCancelacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnCancelacion.setForeground(new java.awt.Color(0, 0, 0));
         btnCancelacion.setText("Registrar cancelación");
         btnCancelacion.setToolTipText("");
         btnCancelacion.addActionListener(new java.awt.event.ActionListener() {
@@ -427,7 +428,7 @@ public class VentanaGestionEstadoOrden extends javax.swing.JFrame {
         });
 
         jLabel2.setFont(new java.awt.Font("Century Gothic", 0, 13)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(0, 0, 0));
         jLabel2.setText("Número correlativo");
 
         javax.swing.GroupLayout pnlFormularioLayout = new javax.swing.GroupLayout(pnlFormulario);
