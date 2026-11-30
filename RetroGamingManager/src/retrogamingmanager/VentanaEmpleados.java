@@ -40,7 +40,7 @@ public class VentanaEmpleados extends javax.swing.JFrame {
         txtDni.setEnabled(true);
     }
 
-
+    @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 

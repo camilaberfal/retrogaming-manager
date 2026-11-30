@@ -2,7 +2,7 @@ package retrogamingmanager;
 
 /**
  *
- * @author grupo14
+ * @author grupo12
  */
 public class ClasePrincipal {
     public void main() {
