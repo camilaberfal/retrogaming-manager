@@ -30,20 +30,20 @@ public class ClasePrincipal {
         gp.registrar(vendedor);
         gp.registrar(almacenero);
 
-        gc.registrar(new ClienteRegular("70000001", "Carlos", "Mendoza", "987654321", "carlos@mail.com"));
-        gc.registrar(new ClienteRegular("70000002", "Lucia", "Paredes", "987654322", "lucia@mail.com"));
-        ClienteRegular jorge = new ClienteRegular("70000003", "Jorge", "Salas", "987654323", "jorge@mail.com");
+        gc.registrar(new ClienteRegular("44444444", "Carlos", "Mendoza", "987654321", "carlos@mail.com"));
+        gc.registrar(new ClienteRegular("55555555", "Lucia", "Paredes", "987654322", "lucia@mail.com"));
+        ClienteRegular jorge = new ClienteRegular("66666666", "Jorge", "Salas", "987654323", "jorge@mail.com");
         jorge.setComprasFinalizadas(4);
         gc.registrar(jorge);
-        gc.registrar(new ClienteFrecuente("70000004", "Marta", "Rojas", "987654324", "marta@mail.com"));
+        gc.registrar(new ClienteFrecuente("77777777", "Marta", "Rojas", "987654324", "marta@mail.com"));
     }
 
     private void cargarCatalogoDePrueba(GestionJuguetes juguetes, GestionServicios servicios,
             GestionPaquetes paquetes) {
-        Juguete consola = new ConsolaRetro("CON-01", "Nintendo", 1985, 500, 3, "Disponible");
-        Juguete figura = new FiguraAccion("FIG-01", "Batman", 1990, 200, 5, "Disponible");
-        ServicioAdicional caja = new ServicioAdicional("SER-01", "Caja acrílica", 35, 20);
-        ServicioAdicional envio = new ServicioAdicional("SER-02", "Envío express", 25, 15);
+        Juguete consola = new ConsolaRetro("C1", "Nintendo", 1985, 500, 3, "Disponible");
+        Juguete figura = new FiguraAccion("F1", "Batman", 1990, 200, 5, "Disponible");
+        ServicioAdicional caja = new ServicioAdicional("S1", "Caja acrílica", 35, 20);
+        ServicioAdicional envio = new ServicioAdicional("S2", "Envío express", 25, 15);
         juguetes.registrar(consola);
         juguetes.registrar(figura);
         servicios.registrar(caja);
@@ -69,18 +69,18 @@ public class ClasePrincipal {
 
         Empleados vendedor = personal.buscarPorDni("22222222");
         Empleados almacenero = personal.buscarPorDni("33333333");
-        Juguete consola = juguetes.buscar("CON-01");
+        Juguete consola = juguetes.buscar("C1");
         double precio = consola.calcularPrecioVenta();
         Fecha hoy = new Fecha();
         Hora mediodia = new Hora(12, 0);
-        String dniCliente = "70000003";
+        String dniCliente = "66666666";
         String dniVendedor = vendedor.getDNI();
 
         LineaDeOrden[] exceso = {
-            new LineaDeOrden("Juguete", "CON-01", consola.getNombre(), precio, 4, consola.getCategoria())
+            new LineaDeOrden("Juguete", "C1", consola.getNombre(), precio, 4, consola.getCategoria())
         };
         LineaDeOrden[] consolaIndividual = {
-            new LineaDeOrden("Juguete", "CON-01", consola.getNombre(), precio, 1, consola.getCategoria())
+            new LineaDeOrden("Juguete", "C1", consola.getNombre(), precio, 1, consola.getCategoria())
         };
         LineaDeOrden[] repetido = {
             consolaIndividual[0],
@@ -110,7 +110,7 @@ public class ClasePrincipal {
         System.out.println("Caso 6. Confirmar, preparar y finalizar la orden 1.");
         System.out.println(estados.confirmarAdelanto(1, vendedor));
         System.out.println(estados.verificarProducto(1, almacenero));
-        System.out.println("Unidades apartadas esperadas: 1. Resultado: " + ordenes.contarJuguetesApartados("CON-01"));
+        System.out.println("Unidades apartadas esperadas: 1. Resultado: " + ordenes.contarJuguetesApartados("C1"));
         System.out.println(estados.registrarFinalizacion(1, almacenero));
         System.out.println("Stock esperado: 2. Resultado: " + consola.getStock());
         Clientes cliente = clientes.buscarPorDni(dniCliente);
